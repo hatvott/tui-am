@@ -223,4 +223,19 @@ class AppL10nVi extends AppL10n {
 
   @override
   String get catOtherIn => 'Thu khác';
+
+  @override
+  String get tabStats => 'Thống kê';
+
+  @override
+  String get statsByCategory => 'Chi theo danh mục';
+
+  @override
+  String get statsYear => 'Cả năm';
+
+  @override
+  String get statsNoData => 'Chưa có số liệu';
+
+  @override
+  String get statsSaved => 'Tích luỹ năm';
 }

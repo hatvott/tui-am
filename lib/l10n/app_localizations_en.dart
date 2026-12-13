@@ -224,4 +224,19 @@ class AppL10nEn extends AppL10n {
 
   @override
   String get catOtherIn => 'Other income';
+
+  @override
+  String get tabStats => 'Stats';
+
+  @override
+  String get statsByCategory => 'Spending by category';
+
+  @override
+  String get statsYear => 'Whole year';
+
+  @override
+  String get statsNoData => 'No data yet';
+
+  @override
+  String get statsSaved => 'Saved this year';
 }

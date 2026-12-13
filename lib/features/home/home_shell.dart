@@ -4,6 +4,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../core/theme.dart';
 import '../../l10n/app_localizations.dart';
 import '../quick_add/quick_add_screen.dart';
+import '../stats/stats_screen.dart';
 import '../transactions/transactions_screen.dart';
 import 'home_screen.dart';
 
@@ -36,6 +37,7 @@ class _HomeShellState extends ConsumerState<HomeShell> {
         children: [
           HomeScreen(onSeeAll: () => setState(() => _index = 1)),
           const TransactionsScreen(),
+          const StatsScreen(),
         ],
       ),
       bottomNavigationBar: Container(
@@ -56,6 +58,15 @@ class _HomeShellState extends ConsumerState<HomeShell> {
                     label: l.tabHome,
                     selected: _index == 0,
                     onTap: () => setState(() => _index = 0),
+                  ),
+                ),
+                Expanded(
+                  child: _NavItem(
+                    icon: Icons.bar_chart_outlined,
+                    selectedIcon: Icons.bar_chart,
+                    label: l.tabStats,
+                    selected: _index == 2,
+                    onTap: () => setState(() => _index = 2),
                   ),
                 ),
                 Semantics(

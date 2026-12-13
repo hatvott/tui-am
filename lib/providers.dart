@@ -69,3 +69,9 @@ final monthTransactionsProvider = StreamProvider<List<Transaction>>((ref) {
 
 final recentTransactionsProvider = StreamProvider<List<Transaction>>(
     (ref) => ref.watch(databaseProvider).watchTransactions(limit: 5));
+
+final categoryTotalsProvider = StreamProvider<List<CategoryTotal>>(
+    (ref) => ref.watch(databaseProvider).watchCategoryTotals(ref.watch(monthProvider)));
+
+final yearMonthlyProvider = StreamProvider<List<MonthTotals>>((ref) =>
+    ref.watch(databaseProvider).watchYearMonthly(ref.watch(monthProvider).year));

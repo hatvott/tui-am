@@ -69,5 +69,10 @@
   "catOther": "Other",
   "catSalary": "Salary",
   "catBonus": "Bonus",
-  "catOtherIn": "Other income"
+  "catOtherIn": "Other income",
+  "tabStats": "Stats",
+  "statsByCategory": "Spending by category",
+  "statsYear": "Whole year",
+  "statsNoData": "No data yet",
+  "statsSaved": "Saved this year"
 }

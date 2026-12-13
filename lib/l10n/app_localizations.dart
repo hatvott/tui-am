@@ -516,6 +516,36 @@ abstract class AppL10n {
   /// In vi, this message translates to:
   /// **'Thu khác'**
   String get catOtherIn;
+
+  /// No description provided for @tabStats.
+  ///
+  /// In vi, this message translates to:
+  /// **'Thống kê'**
+  String get tabStats;
+
+  /// No description provided for @statsByCategory.
+  ///
+  /// In vi, this message translates to:
+  /// **'Chi theo danh mục'**
+  String get statsByCategory;
+
+  /// No description provided for @statsYear.
+  ///
+  /// In vi, this message translates to:
+  /// **'Cả năm'**
+  String get statsYear;
+
+  /// No description provided for @statsNoData.
+  ///
+  /// In vi, this message translates to:
+  /// **'Chưa có số liệu'**
+  String get statsNoData;
+
+  /// No description provided for @statsSaved.
+  ///
+  /// In vi, this message translates to:
+  /// **'Tích luỹ năm'**
+  String get statsSaved;
 }
 
 class _AppL10nDelegate extends LocalizationsDelegate<AppL10n> {

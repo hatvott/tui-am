@@ -136,4 +136,29 @@ void main() {
       expect(store.data, isEmpty);
     });
   });
+
+  group('thống kê', () {
+    test('chi theo danh mục và thu/chi 12 tháng, bỏ giao dịch đã xoá', () async {
+      final d = memDb();
+      await d.addTransaction(amount: 100000, kind: kindExpense, categoryId: 'seed_food', occurredAt: DateTime(2026, 3, 5));
+      await d.addTransaction(amount: 50000, kind: kindExpense, categoryId: 'seed_food', occurredAt: DateTime(2026, 3, 9));
+      await d.addTransaction(amount: 300000, kind: kindExpense, categoryId: 'seed_bills', occurredAt: DateTime(2026, 3, 10));
+      await d.addTransaction(amount: 9000000, kind: kindIncome, categoryId: 'seed_salary', occurredAt: DateTime(2026, 3, 1));
+      await d.addTransaction(amount: 70000, kind: kindExpense, categoryId: 'seed_food', occurredAt: DateTime(2026, 4, 2));
+      final gone = await d.addTransaction(amount: 999, kind: kindExpense, categoryId: 'seed_food', occurredAt: DateTime(2026, 3, 11));
+      await d.softDelete(gone);
+
+      final cat = await d.watchCategoryTotals(DateTime(2026, 3)).first;
+      expect(cat.map((e) => (e.categoryId, e.total)).toList(),
+          [('seed_bills', 300000), ('seed_food', 150000)]);
+
+      final year = await d.watchYearMonthly(2026).first;
+      expect(year, hasLength(12));
+      expect(year[2].income, 9000000);
+      expect(year[2].expense, 450000);
+      expect(year[3].expense, 70000);
+      expect(year[0].balance, 0);
+      await d.close();
+    });
+  });
 }

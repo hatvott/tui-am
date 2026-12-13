@@ -70,6 +70,12 @@ class MonthTotals {
   int get balance => income - expense;
 }
 
+class CategoryTotal {
+  const CategoryTotal(this.categoryId, this.total);
+  final String categoryId;
+  final int total;
+}
+
 @DriftDatabase(tables: [Categories, Transactions, AppSettings])
 class AppDatabase extends _$AppDatabase {
   AppDatabase(super.e, {this.deviceId = 'local'});
@@ -143,6 +149,49 @@ class AppDatabase extends _$AppDatabase {
         }
       }
       return MonthTotals(income: income, expense: expense);
+    });
+  }
+
+  /// Tổng chi theo danh mục trong tháng, lớn nhất trước.
+  Stream<List<CategoryTotal>> watchCategoryTotals(DateTime month, {int kind = kindExpense}) {
+    final from = DateTime(month.year, month.month);
+    final to = DateTime(month.year, month.month + 1);
+    final sum = transactions.amount.sum();
+    final q = selectOnly(transactions)
+      ..addColumns([transactions.categoryId, sum])
+      ..where(transactions.deletedAt.isNull() &
+          transactions.kind.equals(kind) &
+          transactions.occurredAt.isBiggerOrEqualValue(from) &
+          transactions.occurredAt.isSmallerThanValue(to))
+      ..groupBy([transactions.categoryId])
+      ..orderBy([OrderingTerm.desc(sum)]);
+    return q.watch().map((rows) => [
+          for (final r in rows)
+            CategoryTotal(r.read(transactions.categoryId)!, r.read(sum) ?? 0),
+        ]);
+  }
+
+  /// Thu/chi từng tháng (12 phần tử, tháng 1..12) của [year].
+  Stream<List<MonthTotals>> watchYearMonthly(int year) {
+    final from = DateTime(year);
+    final to = DateTime(year + 1);
+    return (select(transactions)
+          ..where((t) =>
+              t.deletedAt.isNull() &
+              t.occurredAt.isBiggerOrEqualValue(from) &
+              t.occurredAt.isSmallerThanValue(to)))
+        .watch()
+        .map((rows) {
+      final inc = List.filled(12, 0), exp = List.filled(12, 0);
+      for (final t in rows) {
+        final m = t.occurredAt.month - 1;
+        if (t.kind == kindIncome) {
+          inc[m] += t.amount;
+        } else {
+          exp[m] += t.amount;
+        }
+      }
+      return [for (var i = 0; i < 12; i++) MonthTotals(income: inc[i], expense: exp[i])];
     });
   }
 

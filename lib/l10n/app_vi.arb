@@ -83,5 +83,10 @@
   "catOther": "Khác",
   "catSalary": "Lương",
   "catBonus": "Thưởng",
-  "catOtherIn": "Thu khác"
+  "catOtherIn": "Thu khác",
+  "tabStats": "Thống kê",
+  "statsByCategory": "Chi theo danh mục",
+  "statsYear": "Cả năm",
+  "statsNoData": "Chưa có số liệu",
+  "statsSaved": "Tích luỹ năm"
 }
