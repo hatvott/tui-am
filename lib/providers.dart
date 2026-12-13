@@ -5,6 +5,7 @@ import 'core/biometrics.dart';
 import 'core/pin.dart';
 import 'core/prefs.dart';
 import 'core/secure_store.dart';
+import 'core/store.dart';
 import 'core/wealth.dart';
 import 'data/database.dart';
 
@@ -157,3 +158,9 @@ final netWorthProvider = Provider<NetWorth>((ref) {
     borrowed: l.where((x) => !x.loan.lent && x.remaining > 0).fold(0, (s, x) => s + x.remaining),
   );
 });
+
+// ---- Premium ----
+final storeProvider = Provider<Store>((ref) => const OfflineStore());
+
+final premiumProvider = StreamProvider<bool>(
+    (ref) => ref.watch(databaseProvider).watchSetting(premiumKey).map((v) => v == '1'));

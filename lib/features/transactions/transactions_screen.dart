@@ -194,11 +194,11 @@ class _TransactionsScreenState extends ConsumerState<TransactionsScreen> {
           ),
           Padding(
             padding: const EdgeInsets.fromLTRB(16, 2, 16, 0),
-            child: Row(
+            child: Wrap(
+              spacing: 16,
               children: [
                 Text('${l.income} ${formatDong(income, locale: locale, sign: true)}',
                     style: TextStyle(color: c.thu, fontWeight: FontWeight.w700, fontFeatures: tabular)),
-                const SizedBox(width: 16),
                 Text('${l.expense} ${formatDong(-expense, locale: locale)}',
                     style: TextStyle(color: c.chi, fontWeight: FontWeight.w700, fontFeatures: tabular)),
               ],

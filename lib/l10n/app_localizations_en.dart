@@ -124,7 +124,8 @@ class AppL10nEn extends AppL10n {
   String get setupTitle => 'Set a 4-digit code';
 
   @override
-  String get setupSubtitle => 'Used when Face ID or fingerprint is unavailable. Remember it.';
+  String get setupSubtitle =>
+      'Used when Face ID or fingerprint is unavailable. Remember it.';
 
   @override
   String get setupConfirmTitle => 'Enter the code again';
@@ -172,7 +173,8 @@ class AppL10nEn extends AppL10n {
   String get textXLarge => 'Extra large';
 
   @override
-  String get privacyNote => 'Your data is encrypted and stored only on this device.';
+  String get privacyNote =>
+      'Your data is encrypted and stored only on this device.';
 
   @override
   String get dbErrorTitle => 'Cannot open your data';
@@ -307,7 +309,8 @@ class AppL10nEn extends AppL10n {
   }
 
   @override
-  String get setBudgetCta => 'Set a monthly limit to see how much you can spend each day.';
+  String get setBudgetCta =>
+      'Set a monthly limit to see how much you can spend each day.';
 
   @override
   String get setBudget => 'Set a limit';
@@ -507,7 +510,8 @@ class AppL10nEn extends AppL10n {
   String get pasteFromClipboard => 'Paste from clipboard';
 
   @override
-  String get pasteHint => 'Paste one or more balance messages, separated by a blank line.';
+  String get pasteHint =>
+      'Paste one or more balance messages, separated by a blank line.';
 
   @override
   String get readMessages => 'Read';
@@ -593,7 +597,8 @@ class AppL10nEn extends AppL10n {
   String get setAsEmergency => 'This is the emergency fund';
 
   @override
-  String get goalsEmpty => 'Set goals like a motorbike, school fees, a trip, or an emergency fund.';
+  String get goalsEmpty =>
+      'Set goals like a motorbike, school fees, a trip, or an emergency fund.';
 
   @override
   String get assetsTitle => 'Gold, land';
@@ -656,7 +661,8 @@ class AppL10nEn extends AppL10n {
       'Prices are what you enter, for reference only. The app does not fetch prices.';
 
   @override
-  String get assetsEmpty => 'Add gold, land or a house to see your family\'s net worth.';
+  String get assetsEmpty =>
+      'Add gold, land or a house to see your family\'s net worth.';
 
   @override
   String get sold => 'Sold, remove';
@@ -704,7 +710,8 @@ class AppL10nEn extends AppL10n {
   }
 
   @override
-  String get depositsEmpty => 'Add a deposit to track its maturity date and expected interest.';
+  String get depositsEmpty =>
+      'Add a deposit to track its maturity date and expected interest.';
 
   @override
   String get loansTitle => 'Loans';
@@ -757,7 +764,8 @@ class AppL10nEn extends AppL10n {
   String get overdue => 'Overdue';
 
   @override
-  String get loansEmpty => 'Record money lent or borrowed so nothing is forgotten.';
+  String get loansEmpty =>
+      'Record money lent or borrowed so nothing is forgotten.';
 
   @override
   String get loansNote => 'Loans are not counted in monthly income/spending.';
@@ -806,7 +814,8 @@ class AppL10nEn extends AppL10n {
   }
 
   @override
-  String get giftsEmpty => 'Record gifts given and received so you know what to give back.';
+  String get giftsEmpty =>
+      'Record gifts given and received so you know what to give back.';
 
   @override
   String get searchByName => 'Search by name';
@@ -873,13 +882,15 @@ class AppL10nEn extends AppL10n {
   String get errNotBackup => 'This is not a Túi Ấm backup';
 
   @override
-  String get errNewer => 'This file is from a newer Túi Ấm. Update the app and try again.';
+  String get errNewer =>
+      'This file is from a newer Túi Ấm. Update the app and try again.';
 
   @override
   String get passwordMismatch => 'Passwords do not match';
 
   @override
-  String get backupReminder => 'It\'s been a while since your last backup. Make one so you don\'t lose data.';
+  String get backupReminder =>
+      'It\'s been a while since your last backup. Make one so you don\'t lose data.';
 
   @override
   String get backupNow => 'Back up now';
@@ -896,7 +907,7 @@ class AppL10nEn extends AppL10n {
 
   @override
   String get dataPoints =>
-      '• Data stays on this phone, encrypted with a device key.\n• No account, no server, nothing is sent out.\n• Turn on airplane mode and try: everything still works.\n• Only a backup you choose to share leaves the phone, encrypted with your password.';
+      '• Data is stored on this phone, encrypted with a key unique to this device.\n• No account, no server, nothing is sent out.\n• Turn on airplane mode and try it: everything works except buying Premium or support (needs the app store).\n• Files leave the phone only when you tap share: backups are encrypted with your password; Excel/PDF reports are readable, so send them to the right person.';
 
   @override
   String dataCounts(int tx, int cats) {
@@ -914,4 +925,129 @@ class AppL10nEn extends AppL10n {
   String version(String v) {
     return 'Version $v';
   }
+
+  @override
+  String get exportHint =>
+      'Pick a period, then a format. The file is made on this phone; you choose where to save or send it.';
+
+  @override
+  String get periodThisMonth => 'This month';
+
+  @override
+  String get periodLastMonth => 'Last month';
+
+  @override
+  String get periodThisYear => 'This year';
+
+  @override
+  String get periodLastYear => 'Last year';
+
+  @override
+  String exportPreview(int count, String income, String expense) {
+    return '$count entries · In $income · Out $expense';
+  }
+
+  @override
+  String get exportExcel => 'Export Excel';
+
+  @override
+  String get exportPdf => 'Export PDF';
+
+  @override
+  String get exportEmpty => 'No entries in this period';
+
+  @override
+  String get premiumTitle => 'Premium & support';
+
+  @override
+  String get premiumName => 'Túi Ấm Premium';
+
+  @override
+  String get premiumPoints =>
+      '• Excel and PDF reports by month or year\n• Pay once, keep forever, no subscription\n• Logging, stats and backup stay free';
+
+  @override
+  String premiumBuy(String price) {
+    return 'Buy $price';
+  }
+
+  @override
+  String get premiumOwned => 'You have Premium. Thank you!';
+
+  @override
+  String get premiumLocked => 'Premium feature';
+
+  @override
+  String get restorePurchases => 'Restore purchases';
+
+  @override
+  String get storeUnavailable =>
+      'Could not reach the app store. Check your connection and try again.';
+
+  @override
+  String get donateTitle => 'Support the maker';
+
+  @override
+  String get donateBody =>
+      'Túi Ấm is free with no ads. If it helps, you can buy the maker a coffee. Support does not unlock extra features.';
+
+  @override
+  String get thanksDonate => 'Thank you for your support!';
+
+  @override
+  String get premiumUnlocked => 'Premium unlocked. Thank you!';
+
+  @override
+  String get purchaseFailed => 'Purchase did not go through';
+
+  @override
+  String get purchasePending => 'Purchase is pending';
+
+  @override
+  String get devUnlock => 'Unlock Premium for testing (dev build only)';
+
+  @override
+  String get reportTitle => 'Income & spending report';
+
+  @override
+  String get reportSummary => 'Summary';
+
+  @override
+  String get reportTransactions => 'Entries';
+
+  @override
+  String get reportByMonth => 'By month';
+
+  @override
+  String get reportByCategory => 'Spending by group';
+
+  @override
+  String get colDate => 'Date';
+
+  @override
+  String get colType => 'Type';
+
+  @override
+  String get colCategory => 'Group';
+
+  @override
+  String get colAmount => 'Amount';
+
+  @override
+  String get colNote => 'Note';
+
+  @override
+  String get colShare => 'Share';
+
+  @override
+  String get colMonth => 'Month';
+
+  @override
+  String get reportNet => 'Left';
+
+  @override
+  String get reportGenerated => 'Made on';
+
+  @override
+  String get reportFooter => 'Túi Ấm · data stays on this phone';
 }

@@ -1,3 +1,5 @@
+import 'dart:io';
+
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
@@ -6,6 +8,7 @@ import 'core/pin.dart';
 import 'core/prefs.dart';
 import 'core/theme.dart';
 import 'core/secure_store.dart';
+import 'core/store.dart';
 import 'data/database.dart';
 import 'data/backup.dart';
 import 'data/db_open.dart';
@@ -47,6 +50,16 @@ class _AppRootState extends State<_AppRoot> {
   late OpenedDb _opened = widget.opened;
   late (Prefs, bool) _start = widget.start;
   int _generation = 0;
+  late Store _shop = _newStore(_opened.db);
+
+  /// Chỉ điện thoại có cửa hàng; máy khác (desktop, test) dùng bản không kết nối.
+  static Store _newStore(AppDatabase db) => Platform.isIOS || Platform.isAndroid ? IapStore(db) : const OfflineStore();
+
+  @override
+  void dispose() {
+    _shop.dispose();
+    super.dispose();
+  }
 
   Future<void> _restoreFrom(String stagingPath) async {
     final path = _opened.path;
@@ -55,7 +68,9 @@ class _AppRootState extends State<_AppRoot> {
     await replaceDatabaseFile(path, stagingPath);
     final next = await openAppDatabaseFull(widget.store);
     final start = await _prepare(widget.store, next.db);
+    _shop.dispose();
     setState(() {
+      _shop = _newStore(next.db);
       _opened = next;
       _start = start;
       _generation++;
@@ -69,6 +84,7 @@ class _AppRootState extends State<_AppRoot> {
       overrides: [
         secureStoreProvider.overrideWithValue(widget.store),
         databaseProvider.overrideWithValue(_opened.db),
+        storeProvider.overrideWithValue(_shop),
         initialPrefsProvider.overrideWithValue(_start.$1),
         initialHasPinProvider.overrideWithValue(_start.$2),
         dbControlProvider.overrideWithValue(

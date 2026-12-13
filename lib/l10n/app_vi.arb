@@ -597,7 +597,7 @@
   "shareFamily": "Dùng chung với người nhà: gửi tệp và báo mật khẩu riêng (gọi điện, nói trực tiếp); người nhận mở Khôi phục từ tệp.",
   "dataTitle": "Dữ liệu của bạn",
   "dataOnDevice": "Chỉ trên máy",
-  "dataPoints": "• Dữ liệu lưu trên máy này, mã hoá bằng khoá riêng của máy.\n• App không có tài khoản, không có máy chủ, không gửi dữ liệu đi.\n• Bật chế độ máy bay rồi dùng thử: mọi chức năng vẫn chạy.\n• Chỉ khi bạn bấm chia sẻ tệp sao lưu, tệp mới rời máy, và đã được mã hoá bằng mật khẩu.",
+  "dataPoints": "• Dữ liệu lưu trên máy này, mã hoá bằng khoá riêng của máy.\n• App không có tài khoản, không có máy chủ, không gửi dữ liệu đi.\n• Bật chế độ máy bay rồi dùng thử: mọi chức năng vẫn chạy, trừ mua Premium hoặc ủng hộ (cần cửa hàng ứng dụng).\n• Tệp chỉ rời máy khi bạn bấm chia sẻ: tệp sao lưu được mã hoá bằng mật khẩu; báo cáo Excel/PDF là bản đọc được, hãy gửi đúng người.",
   "dataCounts": "{tx} khoản thu chi · {cats} danh mục",
   "@dataCounts": {
     "placeholders": {
@@ -618,5 +618,64 @@
         "type": "String"
       }
     }
-  }
+  },
+  "exportHint": "Chọn kỳ rồi chọn định dạng. Tệp tạo ngay trên máy, bạn tự chọn nơi lưu hoặc gửi.",
+  "periodThisMonth": "Tháng này",
+  "periodLastMonth": "Tháng trước",
+  "periodThisYear": "Năm nay",
+  "periodLastYear": "Năm trước",
+  "exportPreview": "{count} khoản · Thu {income} · Chi {expense}",
+  "@exportPreview": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      },
+      "income": {
+        "type": "String"
+      },
+      "expense": {
+        "type": "String"
+      }
+    }
+  },
+  "exportExcel": "Xuất Excel",
+  "exportPdf": "Xuất PDF",
+  "exportEmpty": "Kỳ này chưa có khoản nào",
+  "premiumTitle": "Premium & ủng hộ",
+  "premiumName": "Túi Ấm Premium",
+  "premiumPoints": "• Xuất báo cáo Excel và PDF theo tháng, theo năm\n• Mua một lần, dùng mãi, không thuê bao\n• Ghi chép, thống kê, sao lưu vẫn miễn phí",
+  "premiumBuy": "Mua {price}",
+  "@premiumBuy": {
+    "placeholders": {
+      "price": {
+        "type": "String"
+      }
+    }
+  },
+  "premiumOwned": "Bạn đã có Premium. Cảm ơn bạn!",
+  "premiumLocked": "Tính năng Premium",
+  "restorePurchases": "Khôi phục giao dịch mua",
+  "storeUnavailable": "Chưa kết nối được cửa hàng ứng dụng. Kiểm tra mạng rồi thử lại.",
+  "donateTitle": "Ủng hộ tác giả",
+  "donateBody": "Túi Ấm miễn phí, không quảng cáo. Thấy hữu ích, bạn có thể mời tác giả ly cà phê. Ủng hộ không mở thêm tính năng.",
+  "thanksDonate": "Cảm ơn bạn đã ủng hộ!",
+  "premiumUnlocked": "Đã mở Premium. Cảm ơn bạn!",
+  "purchaseFailed": "Giao dịch chưa thành công",
+  "purchasePending": "Giao dịch đang chờ xử lý",
+  "devUnlock": "Mở thử Premium (chỉ bản dev)",
+  "reportTitle": "Báo cáo thu chi",
+  "reportSummary": "Tổng hợp",
+  "reportTransactions": "Giao dịch",
+  "reportByMonth": "Theo tháng",
+  "reportByCategory": "Chi theo nhóm",
+  "colDate": "Ngày",
+  "colType": "Loại",
+  "colCategory": "Nhóm",
+  "colAmount": "Số tiền",
+  "colNote": "Ghi chú",
+  "colShare": "Tỷ trọng",
+  "colMonth": "Tháng",
+  "reportNet": "Còn lại",
+  "reportGenerated": "Lập ngày",
+  "reportFooter": "Túi Ấm · dữ liệu chỉ trên máy"
 }

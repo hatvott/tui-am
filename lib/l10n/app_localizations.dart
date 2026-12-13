@@ -62,7 +62,8 @@ import 'app_localizations_vi.dart';
 /// be consistent with the languages listed in the AppL10n.supportedLocales
 /// property.
 abstract class AppL10n {
-  AppL10n(String locale) : localeName = intl.Intl.canonicalizedLocale(locale.toString());
+  AppL10n(String locale)
+    : localeName = intl.Intl.canonicalizedLocale(locale.toString());
 
   final String localeName;
 
@@ -82,15 +83,19 @@ abstract class AppL10n {
   /// Additional delegates can be added by appending to this list in
   /// MaterialApp. This list does not have to be used at all if a custom list
   /// of delegates is preferred or required.
-  static const List<LocalizationsDelegate<dynamic>> localizationsDelegates = <LocalizationsDelegate<dynamic>>[
-    delegate,
-    GlobalMaterialLocalizations.delegate,
-    GlobalCupertinoLocalizations.delegate,
-    GlobalWidgetsLocalizations.delegate,
-  ];
+  static const List<LocalizationsDelegate<dynamic>> localizationsDelegates =
+      <LocalizationsDelegate<dynamic>>[
+        delegate,
+        GlobalMaterialLocalizations.delegate,
+        GlobalCupertinoLocalizations.delegate,
+        GlobalWidgetsLocalizations.delegate,
+      ];
 
   /// A list of this localizations delegate's supported locales.
-  static const List<Locale> supportedLocales = <Locale>[Locale('en'), Locale('vi')];
+  static const List<Locale> supportedLocales = <Locale>[
+    Locale('en'),
+    Locale('vi'),
+  ];
 
   /// No description provided for @appName.
   ///
@@ -1697,7 +1702,7 @@ abstract class AppL10n {
   /// No description provided for @dataPoints.
   ///
   /// In vi, this message translates to:
-  /// **'• Dữ liệu lưu trên máy này, mã hoá bằng khoá riêng của máy.\n• App không có tài khoản, không có máy chủ, không gửi dữ liệu đi.\n• Bật chế độ máy bay rồi dùng thử: mọi chức năng vẫn chạy.\n• Chỉ khi bạn bấm chia sẻ tệp sao lưu, tệp mới rời máy, và đã được mã hoá bằng mật khẩu.'**
+  /// **'• Dữ liệu lưu trên máy này, mã hoá bằng khoá riêng của máy.\n• App không có tài khoản, không có máy chủ, không gửi dữ liệu đi.\n• Bật chế độ máy bay rồi dùng thử: mọi chức năng vẫn chạy, trừ mua Premium hoặc ủng hộ (cần cửa hàng ứng dụng).\n• Tệp chỉ rời máy khi bạn bấm chia sẻ: tệp sao lưu được mã hoá bằng mật khẩu; báo cáo Excel/PDF là bản đọc được, hãy gửi đúng người.'**
   String get dataPoints;
 
   /// No description provided for @dataCounts.
@@ -1723,6 +1728,240 @@ abstract class AppL10n {
   /// In vi, this message translates to:
   /// **'Phiên bản {v}'**
   String version(String v);
+
+  /// No description provided for @exportHint.
+  ///
+  /// In vi, this message translates to:
+  /// **'Chọn kỳ rồi chọn định dạng. Tệp tạo ngay trên máy, bạn tự chọn nơi lưu hoặc gửi.'**
+  String get exportHint;
+
+  /// No description provided for @periodThisMonth.
+  ///
+  /// In vi, this message translates to:
+  /// **'Tháng này'**
+  String get periodThisMonth;
+
+  /// No description provided for @periodLastMonth.
+  ///
+  /// In vi, this message translates to:
+  /// **'Tháng trước'**
+  String get periodLastMonth;
+
+  /// No description provided for @periodThisYear.
+  ///
+  /// In vi, this message translates to:
+  /// **'Năm nay'**
+  String get periodThisYear;
+
+  /// No description provided for @periodLastYear.
+  ///
+  /// In vi, this message translates to:
+  /// **'Năm trước'**
+  String get periodLastYear;
+
+  /// No description provided for @exportPreview.
+  ///
+  /// In vi, this message translates to:
+  /// **'{count} khoản · Thu {income} · Chi {expense}'**
+  String exportPreview(int count, String income, String expense);
+
+  /// No description provided for @exportExcel.
+  ///
+  /// In vi, this message translates to:
+  /// **'Xuất Excel'**
+  String get exportExcel;
+
+  /// No description provided for @exportPdf.
+  ///
+  /// In vi, this message translates to:
+  /// **'Xuất PDF'**
+  String get exportPdf;
+
+  /// No description provided for @exportEmpty.
+  ///
+  /// In vi, this message translates to:
+  /// **'Kỳ này chưa có khoản nào'**
+  String get exportEmpty;
+
+  /// No description provided for @premiumTitle.
+  ///
+  /// In vi, this message translates to:
+  /// **'Premium & ủng hộ'**
+  String get premiumTitle;
+
+  /// No description provided for @premiumName.
+  ///
+  /// In vi, this message translates to:
+  /// **'Túi Ấm Premium'**
+  String get premiumName;
+
+  /// No description provided for @premiumPoints.
+  ///
+  /// In vi, this message translates to:
+  /// **'• Xuất báo cáo Excel và PDF theo tháng, theo năm\n• Mua một lần, dùng mãi, không thuê bao\n• Ghi chép, thống kê, sao lưu vẫn miễn phí'**
+  String get premiumPoints;
+
+  /// No description provided for @premiumBuy.
+  ///
+  /// In vi, this message translates to:
+  /// **'Mua {price}'**
+  String premiumBuy(String price);
+
+  /// No description provided for @premiumOwned.
+  ///
+  /// In vi, this message translates to:
+  /// **'Bạn đã có Premium. Cảm ơn bạn!'**
+  String get premiumOwned;
+
+  /// No description provided for @premiumLocked.
+  ///
+  /// In vi, this message translates to:
+  /// **'Tính năng Premium'**
+  String get premiumLocked;
+
+  /// No description provided for @restorePurchases.
+  ///
+  /// In vi, this message translates to:
+  /// **'Khôi phục giao dịch mua'**
+  String get restorePurchases;
+
+  /// No description provided for @storeUnavailable.
+  ///
+  /// In vi, this message translates to:
+  /// **'Chưa kết nối được cửa hàng ứng dụng. Kiểm tra mạng rồi thử lại.'**
+  String get storeUnavailable;
+
+  /// No description provided for @donateTitle.
+  ///
+  /// In vi, this message translates to:
+  /// **'Ủng hộ tác giả'**
+  String get donateTitle;
+
+  /// No description provided for @donateBody.
+  ///
+  /// In vi, this message translates to:
+  /// **'Túi Ấm miễn phí, không quảng cáo. Thấy hữu ích, bạn có thể mời tác giả ly cà phê. Ủng hộ không mở thêm tính năng.'**
+  String get donateBody;
+
+  /// No description provided for @thanksDonate.
+  ///
+  /// In vi, this message translates to:
+  /// **'Cảm ơn bạn đã ủng hộ!'**
+  String get thanksDonate;
+
+  /// No description provided for @premiumUnlocked.
+  ///
+  /// In vi, this message translates to:
+  /// **'Đã mở Premium. Cảm ơn bạn!'**
+  String get premiumUnlocked;
+
+  /// No description provided for @purchaseFailed.
+  ///
+  /// In vi, this message translates to:
+  /// **'Giao dịch chưa thành công'**
+  String get purchaseFailed;
+
+  /// No description provided for @purchasePending.
+  ///
+  /// In vi, this message translates to:
+  /// **'Giao dịch đang chờ xử lý'**
+  String get purchasePending;
+
+  /// No description provided for @devUnlock.
+  ///
+  /// In vi, this message translates to:
+  /// **'Mở thử Premium (chỉ bản dev)'**
+  String get devUnlock;
+
+  /// No description provided for @reportTitle.
+  ///
+  /// In vi, this message translates to:
+  /// **'Báo cáo thu chi'**
+  String get reportTitle;
+
+  /// No description provided for @reportSummary.
+  ///
+  /// In vi, this message translates to:
+  /// **'Tổng hợp'**
+  String get reportSummary;
+
+  /// No description provided for @reportTransactions.
+  ///
+  /// In vi, this message translates to:
+  /// **'Giao dịch'**
+  String get reportTransactions;
+
+  /// No description provided for @reportByMonth.
+  ///
+  /// In vi, this message translates to:
+  /// **'Theo tháng'**
+  String get reportByMonth;
+
+  /// No description provided for @reportByCategory.
+  ///
+  /// In vi, this message translates to:
+  /// **'Chi theo nhóm'**
+  String get reportByCategory;
+
+  /// No description provided for @colDate.
+  ///
+  /// In vi, this message translates to:
+  /// **'Ngày'**
+  String get colDate;
+
+  /// No description provided for @colType.
+  ///
+  /// In vi, this message translates to:
+  /// **'Loại'**
+  String get colType;
+
+  /// No description provided for @colCategory.
+  ///
+  /// In vi, this message translates to:
+  /// **'Nhóm'**
+  String get colCategory;
+
+  /// No description provided for @colAmount.
+  ///
+  /// In vi, this message translates to:
+  /// **'Số tiền'**
+  String get colAmount;
+
+  /// No description provided for @colNote.
+  ///
+  /// In vi, this message translates to:
+  /// **'Ghi chú'**
+  String get colNote;
+
+  /// No description provided for @colShare.
+  ///
+  /// In vi, this message translates to:
+  /// **'Tỷ trọng'**
+  String get colShare;
+
+  /// No description provided for @colMonth.
+  ///
+  /// In vi, this message translates to:
+  /// **'Tháng'**
+  String get colMonth;
+
+  /// No description provided for @reportNet.
+  ///
+  /// In vi, this message translates to:
+  /// **'Còn lại'**
+  String get reportNet;
+
+  /// No description provided for @reportGenerated.
+  ///
+  /// In vi, this message translates to:
+  /// **'Lập ngày'**
+  String get reportGenerated;
+
+  /// No description provided for @reportFooter.
+  ///
+  /// In vi, this message translates to:
+  /// **'Túi Ấm · dữ liệu chỉ trên máy'**
+  String get reportFooter;
 }
 
 class _AppL10nDelegate extends LocalizationsDelegate<AppL10n> {
@@ -1734,7 +1973,8 @@ class _AppL10nDelegate extends LocalizationsDelegate<AppL10n> {
   }
 
   @override
-  bool isSupported(Locale locale) => <String>['en', 'vi'].contains(locale.languageCode);
+  bool isSupported(Locale locale) =>
+      <String>['en', 'vi'].contains(locale.languageCode);
 
   @override
   bool shouldReload(_AppL10nDelegate old) => false;

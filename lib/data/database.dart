@@ -324,6 +324,12 @@ class AppDatabase extends _$AppDatabase {
     return q.watch();
   }
 
+  /// Đọc một lần các khoản trong [from, to) (xuất báo cáo).
+  Future<List<Transaction>> transactionsBetween(DateTime from, DateTime to) => (select(transactions)
+        ..where((t) => t.deletedAt.isNull() & t.occurredAt.isBiggerOrEqualValue(from) & t.occurredAt.isSmallerThanValue(to))
+        ..orderBy([(t) => OrderingTerm.asc(t.occurredAt), (t) => OrderingTerm.asc(t.createdAt)]))
+      .get();
+
   Stream<MonthTotals> watchMonthTotals(DateTime month) => _monthTotalsQuery(month).watch().map(_toTotals);
 
   /// Đọc một lần (không giữ luồng theo dõi).

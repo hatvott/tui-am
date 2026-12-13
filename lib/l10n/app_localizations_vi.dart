@@ -124,7 +124,8 @@ class AppL10nVi extends AppL10n {
   String get setupTitle => 'Đặt mã 4 số';
 
   @override
-  String get setupSubtitle => 'Mã dùng khi không mở được bằng Face ID hoặc vân tay. Nhớ kỹ mã này.';
+  String get setupSubtitle =>
+      'Mã dùng khi không mở được bằng Face ID hoặc vân tay. Nhớ kỹ mã này.';
 
   @override
   String get setupConfirmTitle => 'Nhập lại mã';
@@ -178,7 +179,8 @@ class AppL10nVi extends AppL10n {
   String get dbErrorTitle => 'Không mở được dữ liệu';
 
   @override
-  String get dbErrorBody => 'Khoá mã hoá của dữ liệu trên máy này không còn. Hãy khôi phục từ file sao lưu.';
+  String get dbErrorBody =>
+      'Khoá mã hoá của dữ liệu trên máy này không còn. Hãy khôi phục từ file sao lưu.';
 
   @override
   String get catFood => 'Ăn uống';
@@ -241,7 +243,8 @@ class AppL10nVi extends AppL10n {
   String get recurring => 'Khoản định kỳ';
 
   @override
-  String get recurringEmpty => 'Chưa có khoản định kỳ. Thêm lương, tiền nhà... để app tự ghi mỗi tháng.';
+  String get recurringEmpty =>
+      'Chưa có khoản định kỳ. Thêm lương, tiền nhà... để app tự ghi mỗi tháng.';
 
   @override
   String get recurringAdd => 'Thêm khoản định kỳ';
@@ -305,7 +308,8 @@ class AppL10nVi extends AppL10n {
   }
 
   @override
-  String get setBudgetCta => 'Đặt hạn mức chi tháng để biết mỗi ngày còn tiêu được bao nhiêu.';
+  String get setBudgetCta =>
+      'Đặt hạn mức chi tháng để biết mỗi ngày còn tiêu được bao nhiêu.';
 
   @override
   String get setBudget => 'Đặt hạn mức';
@@ -505,7 +509,8 @@ class AppL10nVi extends AppL10n {
   String get pasteFromClipboard => 'Dán từ bộ nhớ tạm';
 
   @override
-  String get pasteHint => 'Dán một hoặc nhiều tin biến động số dư. Mỗi tin cách nhau một dòng trống.';
+  String get pasteHint =>
+      'Dán một hoặc nhiều tin biến động số dư. Mỗi tin cách nhau một dòng trống.';
 
   @override
   String get readMessages => 'Đọc tin';
@@ -529,7 +534,8 @@ class AppL10nVi extends AppL10n {
       'Chưa có khoản nào chờ. Sao chép tin biến động số dư từ SMS hoặc app ngân hàng rồi dán vào đây.';
 
   @override
-  String get pendingPrivacy => 'Tin chỉ được đọc trên máy. App không lưu số tài khoản và nguyên văn tin.';
+  String get pendingPrivacy =>
+      'Tin chỉ được đọc trên máy. App không lưu số tài khoản và nguyên văn tin.';
 
   @override
   String get clipboardEmpty => 'Bộ nhớ tạm đang trống';
@@ -590,7 +596,8 @@ class AppL10nVi extends AppL10n {
   String get setAsEmergency => 'Đây là quỹ khẩn cấp';
 
   @override
-  String get goalsEmpty => 'Đặt mục tiêu như xe máy, học phí, du lịch, hoặc quỹ khẩn cấp 3–6 tháng chi.';
+  String get goalsEmpty =>
+      'Đặt mục tiêu như xe máy, học phí, du lịch, hoặc quỹ khẩn cấp 3–6 tháng chi.';
 
   @override
   String get assetsTitle => 'Vàng, đất';
@@ -649,10 +656,12 @@ class AppL10nVi extends AppL10n {
   }
 
   @override
-  String get priceDisclaimer => 'Giá do bạn nhập, chỉ để tham khảo. App không tự lấy giá.';
+  String get priceDisclaimer =>
+      'Giá do bạn nhập, chỉ để tham khảo. App không tự lấy giá.';
 
   @override
-  String get assetsEmpty => 'Ghi vàng, đất, nhà để thấy tài sản ròng của cả nhà.';
+  String get assetsEmpty =>
+      'Ghi vàng, đất, nhà để thấy tài sản ròng của cả nhà.';
 
   @override
   String get sold => 'Đã bán, bỏ khỏi sổ';
@@ -700,7 +709,8 @@ class AppL10nVi extends AppL10n {
   }
 
   @override
-  String get depositsEmpty => 'Ghi sổ tiết kiệm để app nhắc ngày đáo hạn và tính lãi dự kiến.';
+  String get depositsEmpty =>
+      'Ghi sổ tiết kiệm để app nhắc ngày đáo hạn và tính lãi dự kiến.';
 
   @override
   String get loansTitle => 'Vay, cho vay';
@@ -753,7 +763,8 @@ class AppL10nVi extends AppL10n {
   String get overdue => 'Quá hạn';
 
   @override
-  String get loansEmpty => 'Ghi khoản cho người thân vay hoặc mình vay để không quên.';
+  String get loansEmpty =>
+      'Ghi khoản cho người thân vay hoặc mình vay để không quên.';
 
   @override
   String get loansNote => 'Khoản vay không tính vào thu chi tháng.';
@@ -802,7 +813,8 @@ class AppL10nVi extends AppL10n {
   }
 
   @override
-  String get giftsEmpty => 'Ghi mừng cưới, đám hiếu đi và nhận, để lần sau biết nên mừng lại bao nhiêu.';
+  String get giftsEmpty =>
+      'Ghi mừng cưới, đám hiếu đi và nhận, để lần sau biết nên mừng lại bao nhiêu.';
 
   @override
   String get searchByName => 'Tìm theo tên';
@@ -869,7 +881,8 @@ class AppL10nVi extends AppL10n {
   String get errNotBackup => 'Đây không phải tệp sao lưu Túi Ấm';
 
   @override
-  String get errNewer => 'Tệp tạo từ bản Túi Ấm mới hơn. Cập nhật app rồi thử lại.';
+  String get errNewer =>
+      'Tệp tạo từ bản Túi Ấm mới hơn. Cập nhật app rồi thử lại.';
 
   @override
   String get passwordMismatch => 'Hai mật khẩu không khớp';
@@ -893,7 +906,7 @@ class AppL10nVi extends AppL10n {
 
   @override
   String get dataPoints =>
-      '• Dữ liệu lưu trên máy này, mã hoá bằng khoá riêng của máy.\n• App không có tài khoản, không có máy chủ, không gửi dữ liệu đi.\n• Bật chế độ máy bay rồi dùng thử: mọi chức năng vẫn chạy.\n• Chỉ khi bạn bấm chia sẻ tệp sao lưu, tệp mới rời máy, và đã được mã hoá bằng mật khẩu.';
+      '• Dữ liệu lưu trên máy này, mã hoá bằng khoá riêng của máy.\n• App không có tài khoản, không có máy chủ, không gửi dữ liệu đi.\n• Bật chế độ máy bay rồi dùng thử: mọi chức năng vẫn chạy, trừ mua Premium hoặc ủng hộ (cần cửa hàng ứng dụng).\n• Tệp chỉ rời máy khi bạn bấm chia sẻ: tệp sao lưu được mã hoá bằng mật khẩu; báo cáo Excel/PDF là bản đọc được, hãy gửi đúng người.';
 
   @override
   String dataCounts(int tx, int cats) {
@@ -911,4 +924,129 @@ class AppL10nVi extends AppL10n {
   String version(String v) {
     return 'Phiên bản $v';
   }
+
+  @override
+  String get exportHint =>
+      'Chọn kỳ rồi chọn định dạng. Tệp tạo ngay trên máy, bạn tự chọn nơi lưu hoặc gửi.';
+
+  @override
+  String get periodThisMonth => 'Tháng này';
+
+  @override
+  String get periodLastMonth => 'Tháng trước';
+
+  @override
+  String get periodThisYear => 'Năm nay';
+
+  @override
+  String get periodLastYear => 'Năm trước';
+
+  @override
+  String exportPreview(int count, String income, String expense) {
+    return '$count khoản · Thu $income · Chi $expense';
+  }
+
+  @override
+  String get exportExcel => 'Xuất Excel';
+
+  @override
+  String get exportPdf => 'Xuất PDF';
+
+  @override
+  String get exportEmpty => 'Kỳ này chưa có khoản nào';
+
+  @override
+  String get premiumTitle => 'Premium & ủng hộ';
+
+  @override
+  String get premiumName => 'Túi Ấm Premium';
+
+  @override
+  String get premiumPoints =>
+      '• Xuất báo cáo Excel và PDF theo tháng, theo năm\n• Mua một lần, dùng mãi, không thuê bao\n• Ghi chép, thống kê, sao lưu vẫn miễn phí';
+
+  @override
+  String premiumBuy(String price) {
+    return 'Mua $price';
+  }
+
+  @override
+  String get premiumOwned => 'Bạn đã có Premium. Cảm ơn bạn!';
+
+  @override
+  String get premiumLocked => 'Tính năng Premium';
+
+  @override
+  String get restorePurchases => 'Khôi phục giao dịch mua';
+
+  @override
+  String get storeUnavailable =>
+      'Chưa kết nối được cửa hàng ứng dụng. Kiểm tra mạng rồi thử lại.';
+
+  @override
+  String get donateTitle => 'Ủng hộ tác giả';
+
+  @override
+  String get donateBody =>
+      'Túi Ấm miễn phí, không quảng cáo. Thấy hữu ích, bạn có thể mời tác giả ly cà phê. Ủng hộ không mở thêm tính năng.';
+
+  @override
+  String get thanksDonate => 'Cảm ơn bạn đã ủng hộ!';
+
+  @override
+  String get premiumUnlocked => 'Đã mở Premium. Cảm ơn bạn!';
+
+  @override
+  String get purchaseFailed => 'Giao dịch chưa thành công';
+
+  @override
+  String get purchasePending => 'Giao dịch đang chờ xử lý';
+
+  @override
+  String get devUnlock => 'Mở thử Premium (chỉ bản dev)';
+
+  @override
+  String get reportTitle => 'Báo cáo thu chi';
+
+  @override
+  String get reportSummary => 'Tổng hợp';
+
+  @override
+  String get reportTransactions => 'Giao dịch';
+
+  @override
+  String get reportByMonth => 'Theo tháng';
+
+  @override
+  String get reportByCategory => 'Chi theo nhóm';
+
+  @override
+  String get colDate => 'Ngày';
+
+  @override
+  String get colType => 'Loại';
+
+  @override
+  String get colCategory => 'Nhóm';
+
+  @override
+  String get colAmount => 'Số tiền';
+
+  @override
+  String get colNote => 'Ghi chú';
+
+  @override
+  String get colShare => 'Tỷ trọng';
+
+  @override
+  String get colMonth => 'Tháng';
+
+  @override
+  String get reportNet => 'Còn lại';
+
+  @override
+  String get reportGenerated => 'Lập ngày';
+
+  @override
+  String get reportFooter => 'Túi Ấm · dữ liệu chỉ trên máy';
 }

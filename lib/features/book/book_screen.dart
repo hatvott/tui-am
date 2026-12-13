@@ -10,6 +10,7 @@ import '../../providers.dart';
 import '../../ui/common.dart';
 import '../budget/budget_screen.dart';
 import '../categories/categories_screen.dart';
+import '../export/export_screen.dart';
 import '../pending/pending_screen.dart';
 import '../settings/recurring_screen.dart';
 import 'assets_screen.dart';
@@ -86,7 +87,12 @@ class BookScreen extends ConsumerWidget {
         sub: l.itemCount(recurrings.length),
         onTap: () => push(const RecurringScreen()),
       ),
-      _Tile(icon: Icons.download_outlined, title: l.bookExport, sub: '${l.exportSub} · ${l.comingSoon}'),
+      _Tile(
+        icon: Icons.download_outlined,
+        title: l.bookExport,
+        sub: l.exportSub,
+        onTap: () => Navigator.of(context).push(MaterialPageRoute<void>(builder: (_) => const ExportScreen())),
+      ),
       _Tile(
         icon: Icons.flag_outlined,
         title: l.budgetsShort,

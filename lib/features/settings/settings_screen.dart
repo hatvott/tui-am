@@ -6,6 +6,8 @@ import '../../core/theme.dart';
 import '../../l10n/app_localizations.dart';
 import '../../providers.dart';
 import '../about/data_screen.dart';
+import '../export/export_screen.dart';
+import '../premium/premium_screen.dart';
 import '../backup/backup_screen.dart';
 import '../budget/budget_screen.dart';
 import '../categories/categories_screen.dart';
@@ -110,6 +112,23 @@ class SettingsScreen extends ConsumerWidget {
               onTap: () => Navigator.of(
                 context,
               ).push(MaterialPageRoute<void>(builder: (_) => const RecurringScreen())),
+            ),
+            ListTile(
+              contentPadding: EdgeInsets.zero,
+              leading: const Icon(Icons.download_outlined),
+              title: Text(l.bookExport),
+              subtitle: Text(l.exportSub),
+              trailing: const Icon(Icons.chevron_right),
+              onTap: () => Navigator.of(context)
+                  .push(MaterialPageRoute<void>(builder: (_) => const ExportScreen())),
+            ),
+            ListTile(
+              contentPadding: EdgeInsets.zero,
+              leading: const Icon(Icons.workspace_premium_outlined),
+              title: Text(l.premiumTitle),
+              trailing: const Icon(Icons.chevron_right),
+              onTap: () => Navigator.of(context)
+                  .push(MaterialPageRoute<void>(builder: (_) => const PremiumScreen())),
             ),
             ListTile(
               contentPadding: EdgeInsets.zero,

@@ -102,6 +102,8 @@ Future<void> run(WidgetTester t, {required ThemeMode mode, required String suffi
   await t.pumpAndSettle();
   await t.tap(find.bySemanticsLabel('Giao dịch').first);
   await shot(t, '03_giao_dich$suffix');
+  await t.dragUntilVisible(find.text('Học phí bé'), find.byType(ListView).hitTestable().last, const Offset(0, -200));
+  await t.pumpAndSettle();
   await t.tap(find.text('Học phí bé').first);
   await shot(t, '03b_sua_khoan$suffix');
   await t.tap(find.byTooltip('Đóng'));
@@ -116,6 +118,13 @@ Future<void> run(WidgetTester t, {required ThemeMode mode, required String suffi
   await shot(t, '04_thong_ke$suffix');
   await t.tap(find.bySemanticsLabel('Sổ').first);
   await shot(t, '06_so$suffix');
+  if (textScale != 1.0) {
+    // Chữ lớn: chỉ cần các màn chính.
+    await t.pumpWidget(const SizedBox());
+    await t.runAsync(() => Future<void>.delayed(const Duration(milliseconds: 100)));
+    await t.pump(const Duration(milliseconds: 10));
+    return;
+  }
   await t.tap(find.text('Vàng, đất').last);
   await shot(t, '09_vang_dat$suffix');
   await t.tap(find.byType(BackButton));
@@ -132,16 +141,40 @@ Future<void> run(WidgetTester t, {required ThemeMode mode, required String suffi
   await t.tap(find.byType(BackButton));
   await t.pumpAndSettle();
   await t.scrollUntilVisible(find.text('Chờ xác nhận').last, 200);
-  await t.tap(find.text('Chờ xác nhận').last);
+  await t.dragUntilVisible(find.text('Danh mục').last, find.byType(Scrollable).hitTestable().first, const Offset(0, -200));
+  await t.pumpAndSettle();
+  await t.tap(find.text('Chờ xác nhận').hitTestable().last);
   await shot(t, '11_cho_xac_nhan$suffix');
+  await t.tap(find.byType(BackButton));
+  await t.pumpAndSettle();
+  await t.scrollUntilVisible(find.text('Xuất báo cáo').last, 200);
+  await t.tap(find.text('Xuất báo cáo').hitTestable().last);
+  await t.runAsync(() => Future<void>.delayed(const Duration(milliseconds: 200)));
+  await shot(t, '12_xuat_bao_cao$suffix');
+  await t.tap(find.text('Xuất PDF'));
+  await t.runAsync(() => Future<void>.delayed(const Duration(milliseconds: 100)));
+  await shot(t, '13_premium$suffix');
+  await t.tap(find.byType(BackButton));
+  await t.pumpAndSettle();
   await t.tap(find.byType(BackButton));
   await t.pumpAndSettle();
   await t.tap(find.bySemanticsLabel('Trang chủ').first);
   await t.pumpAndSettle();
   await t.tap(find.byTooltip('Cài đặt'));
   await shot(t, '05_cai_dat$suffix');
+  await t.scrollUntilVisible(find.text('Dữ liệu của bạn · Giới thiệu'), 200);
+  await t.tap(find.text('Sao lưu, khôi phục'));
+  await t.runAsync(() => Future<void>.delayed(const Duration(milliseconds: 100)));
+  await shot(t, '14_sao_luu$suffix');
+  await t.tap(find.byType(BackButton));
+  await t.pumpAndSettle();
+  await t.tap(find.text('Dữ liệu của bạn · Giới thiệu'));
+  await t.runAsync(() => Future<void>.delayed(const Duration(milliseconds: 200)));
+  await shot(t, '15_du_lieu$suffix');
   await t.runAsync(() => Future<void>.delayed(const Duration(milliseconds: 200)));
   await t.pumpWidget(const SizedBox());
+  await t.runAsync(() => Future<void>.delayed(const Duration(milliseconds: 100)));
+  await t.pump(const Duration(milliseconds: 10));
 }
 
 void main() {

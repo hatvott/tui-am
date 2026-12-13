@@ -1,6 +1,11 @@
-<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools">
+    <!-- Cam kết offline: Play Billing kéo theo datatransport (gửi nhật ký chẩn đoán về Google) cần INTERNET.
+         Gỡ quyền mạng; mua hàng vẫn đi qua ứng dụng Play Store (IPC), không cần mạng trong app. -->
+    <uses-permission android:name="android.permission.INTERNET" tools:node="remove" />
+    <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" tools:node="remove" />
     <application
-        android:label="tuiam"
+        android:label="Túi Ấm"
         android:name="${applicationName}"
         android:icon="@mipmap/ic_launcher">
         <activity
