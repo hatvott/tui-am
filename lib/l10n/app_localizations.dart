@@ -62,8 +62,7 @@ import 'app_localizations_vi.dart';
 /// be consistent with the languages listed in the AppL10n.supportedLocales
 /// property.
 abstract class AppL10n {
-  AppL10n(String locale)
-    : localeName = intl.Intl.canonicalizedLocale(locale.toString());
+  AppL10n(String locale) : localeName = intl.Intl.canonicalizedLocale(locale.toString());
 
   final String localeName;
 
@@ -83,19 +82,15 @@ abstract class AppL10n {
   /// Additional delegates can be added by appending to this list in
   /// MaterialApp. This list does not have to be used at all if a custom list
   /// of delegates is preferred or required.
-  static const List<LocalizationsDelegate<dynamic>> localizationsDelegates =
-      <LocalizationsDelegate<dynamic>>[
-        delegate,
-        GlobalMaterialLocalizations.delegate,
-        GlobalCupertinoLocalizations.delegate,
-        GlobalWidgetsLocalizations.delegate,
-      ];
+  static const List<LocalizationsDelegate<dynamic>> localizationsDelegates = <LocalizationsDelegate<dynamic>>[
+    delegate,
+    GlobalMaterialLocalizations.delegate,
+    GlobalCupertinoLocalizations.delegate,
+    GlobalWidgetsLocalizations.delegate,
+  ];
 
   /// A list of this localizations delegate's supported locales.
-  static const List<Locale> supportedLocales = <Locale>[
-    Locale('en'),
-    Locale('vi'),
-  ];
+  static const List<Locale> supportedLocales = <Locale>[Locale('en'), Locale('vi')];
 
   /// No description provided for @appName.
   ///
@@ -1560,6 +1555,174 @@ abstract class AppL10n {
   /// In vi, this message translates to:
   /// **'{rate}%/năm · {term} tháng · gửi {date}'**
   String depositLine(String rate, String term, String date);
+
+  /// No description provided for @budgetsShort.
+  ///
+  /// In vi, this message translates to:
+  /// **'Hạn mức'**
+  String get budgetsShort;
+
+  /// No description provided for @backupTitle.
+  ///
+  /// In vi, this message translates to:
+  /// **'Sao lưu, khôi phục'**
+  String get backupTitle;
+
+  /// No description provided for @backupIntro.
+  ///
+  /// In vi, this message translates to:
+  /// **'Tệp sao lưu được mã hoá bằng mật khẩu bạn đặt. Bạn tự chọn nơi cất (Zalo Cloud của mình, Drive, email cho chính mình…). Quên mật khẩu thì không mở được tệp.'**
+  String get backupIntro;
+
+  /// No description provided for @backupPassword.
+  ///
+  /// In vi, this message translates to:
+  /// **'Mật khẩu tệp (ít nhất 6 ký tự)'**
+  String get backupPassword;
+
+  /// No description provided for @backupPassword2.
+  ///
+  /// In vi, this message translates to:
+  /// **'Nhập lại mật khẩu'**
+  String get backupPassword2;
+
+  /// No description provided for @createBackup.
+  ///
+  /// In vi, this message translates to:
+  /// **'Tạo và chia sẻ tệp sao lưu'**
+  String get createBackup;
+
+  /// No description provided for @lastBackup.
+  ///
+  /// In vi, this message translates to:
+  /// **'Lần sao lưu gần nhất: {date}'**
+  String lastBackup(String date);
+
+  /// No description provided for @neverBackup.
+  ///
+  /// In vi, this message translates to:
+  /// **'Chưa sao lưu lần nào'**
+  String get neverBackup;
+
+  /// No description provided for @restoreTitle.
+  ///
+  /// In vi, this message translates to:
+  /// **'Khôi phục từ tệp'**
+  String get restoreTitle;
+
+  /// No description provided for @restorePick.
+  ///
+  /// In vi, this message translates to:
+  /// **'Chọn tệp sao lưu'**
+  String get restorePick;
+
+  /// No description provided for @restorePasswordAsk.
+  ///
+  /// In vi, this message translates to:
+  /// **'Mật khẩu của tệp'**
+  String get restorePasswordAsk;
+
+  /// No description provided for @restoreConfirm.
+  ///
+  /// In vi, this message translates to:
+  /// **'Tệp có {count} khoản, mới nhất ngày {date}. Toàn bộ dữ liệu trên máy này sẽ được thay bằng dữ liệu trong tệp.'**
+  String restoreConfirm(int count, String date);
+
+  /// No description provided for @restoreDo.
+  ///
+  /// In vi, this message translates to:
+  /// **'Khôi phục'**
+  String get restoreDo;
+
+  /// No description provided for @restoreDone.
+  ///
+  /// In vi, this message translates to:
+  /// **'Đã khôi phục dữ liệu'**
+  String get restoreDone;
+
+  /// No description provided for @errWrongPassword.
+  ///
+  /// In vi, this message translates to:
+  /// **'Sai mật khẩu hoặc tệp hỏng'**
+  String get errWrongPassword;
+
+  /// No description provided for @errNotBackup.
+  ///
+  /// In vi, this message translates to:
+  /// **'Đây không phải tệp sao lưu Túi Ấm'**
+  String get errNotBackup;
+
+  /// No description provided for @errNewer.
+  ///
+  /// In vi, this message translates to:
+  /// **'Tệp tạo từ bản Túi Ấm mới hơn. Cập nhật app rồi thử lại.'**
+  String get errNewer;
+
+  /// No description provided for @passwordMismatch.
+  ///
+  /// In vi, this message translates to:
+  /// **'Hai mật khẩu không khớp'**
+  String get passwordMismatch;
+
+  /// No description provided for @backupReminder.
+  ///
+  /// In vi, this message translates to:
+  /// **'Đã lâu chưa sao lưu. Tạo tệp sao lưu để không mất dữ liệu khi đổi hay mất máy.'**
+  String get backupReminder;
+
+  /// No description provided for @backupNow.
+  ///
+  /// In vi, this message translates to:
+  /// **'Sao lưu ngay'**
+  String get backupNow;
+
+  /// No description provided for @shareFamily.
+  ///
+  /// In vi, this message translates to:
+  /// **'Dùng chung với người nhà: gửi tệp và báo mật khẩu riêng (gọi điện, nói trực tiếp); người nhận mở Khôi phục từ tệp.'**
+  String get shareFamily;
+
+  /// No description provided for @dataTitle.
+  ///
+  /// In vi, this message translates to:
+  /// **'Dữ liệu của bạn'**
+  String get dataTitle;
+
+  /// No description provided for @dataOnDevice.
+  ///
+  /// In vi, this message translates to:
+  /// **'Chỉ trên máy'**
+  String get dataOnDevice;
+
+  /// No description provided for @dataPoints.
+  ///
+  /// In vi, this message translates to:
+  /// **'• Dữ liệu lưu trên máy này, mã hoá bằng khoá riêng của máy.\n• App không có tài khoản, không có máy chủ, không gửi dữ liệu đi.\n• Bật chế độ máy bay rồi dùng thử: mọi chức năng vẫn chạy.\n• Chỉ khi bạn bấm chia sẻ tệp sao lưu, tệp mới rời máy, và đã được mã hoá bằng mật khẩu.'**
+  String get dataPoints;
+
+  /// No description provided for @dataCounts.
+  ///
+  /// In vi, this message translates to:
+  /// **'{tx} khoản thu chi · {cats} danh mục'**
+  String dataCounts(int tx, int cats);
+
+  /// No description provided for @aboutTitle.
+  ///
+  /// In vi, this message translates to:
+  /// **'Giới thiệu'**
+  String get aboutTitle;
+
+  /// No description provided for @aboutBody.
+  ///
+  /// In vi, this message translates to:
+  /// **'Túi Ấm giúp gia đình ghi thu chi nhanh, biết tháng này còn được tiêu bao nhiêu và thấy tài sản tích luỹ theo thời gian.'**
+  String get aboutBody;
+
+  /// No description provided for @version.
+  ///
+  /// In vi, this message translates to:
+  /// **'Phiên bản {v}'**
+  String version(String v);
 }
 
 class _AppL10nDelegate extends LocalizationsDelegate<AppL10n> {
@@ -1571,8 +1734,7 @@ class _AppL10nDelegate extends LocalizationsDelegate<AppL10n> {
   }
 
   @override
-  bool isSupported(Locale locale) =>
-      <String>['en', 'vi'].contains(locale.languageCode);
+  bool isSupported(Locale locale) => <String>['en', 'vi'].contains(locale.languageCode);
 
   @override
   bool shouldReload(_AppL10nDelegate old) => false;

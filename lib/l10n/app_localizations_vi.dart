@@ -124,8 +124,7 @@ class AppL10nVi extends AppL10n {
   String get setupTitle => 'Đặt mã 4 số';
 
   @override
-  String get setupSubtitle =>
-      'Mã dùng khi không mở được bằng Face ID hoặc vân tay. Nhớ kỹ mã này.';
+  String get setupSubtitle => 'Mã dùng khi không mở được bằng Face ID hoặc vân tay. Nhớ kỹ mã này.';
 
   @override
   String get setupConfirmTitle => 'Nhập lại mã';
@@ -179,8 +178,7 @@ class AppL10nVi extends AppL10n {
   String get dbErrorTitle => 'Không mở được dữ liệu';
 
   @override
-  String get dbErrorBody =>
-      'Khoá mã hoá của dữ liệu trên máy này không còn. Hãy khôi phục từ file sao lưu.';
+  String get dbErrorBody => 'Khoá mã hoá của dữ liệu trên máy này không còn. Hãy khôi phục từ file sao lưu.';
 
   @override
   String get catFood => 'Ăn uống';
@@ -243,8 +241,7 @@ class AppL10nVi extends AppL10n {
   String get recurring => 'Khoản định kỳ';
 
   @override
-  String get recurringEmpty =>
-      'Chưa có khoản định kỳ. Thêm lương, tiền nhà... để app tự ghi mỗi tháng.';
+  String get recurringEmpty => 'Chưa có khoản định kỳ. Thêm lương, tiền nhà... để app tự ghi mỗi tháng.';
 
   @override
   String get recurringAdd => 'Thêm khoản định kỳ';
@@ -308,8 +305,7 @@ class AppL10nVi extends AppL10n {
   }
 
   @override
-  String get setBudgetCta =>
-      'Đặt hạn mức chi tháng để biết mỗi ngày còn tiêu được bao nhiêu.';
+  String get setBudgetCta => 'Đặt hạn mức chi tháng để biết mỗi ngày còn tiêu được bao nhiêu.';
 
   @override
   String get setBudget => 'Đặt hạn mức';
@@ -509,8 +505,7 @@ class AppL10nVi extends AppL10n {
   String get pasteFromClipboard => 'Dán từ bộ nhớ tạm';
 
   @override
-  String get pasteHint =>
-      'Dán một hoặc nhiều tin biến động số dư. Mỗi tin cách nhau một dòng trống.';
+  String get pasteHint => 'Dán một hoặc nhiều tin biến động số dư. Mỗi tin cách nhau một dòng trống.';
 
   @override
   String get readMessages => 'Đọc tin';
@@ -534,8 +529,7 @@ class AppL10nVi extends AppL10n {
       'Chưa có khoản nào chờ. Sao chép tin biến động số dư từ SMS hoặc app ngân hàng rồi dán vào đây.';
 
   @override
-  String get pendingPrivacy =>
-      'Tin chỉ được đọc trên máy. App không lưu số tài khoản và nguyên văn tin.';
+  String get pendingPrivacy => 'Tin chỉ được đọc trên máy. App không lưu số tài khoản và nguyên văn tin.';
 
   @override
   String get clipboardEmpty => 'Bộ nhớ tạm đang trống';
@@ -596,8 +590,7 @@ class AppL10nVi extends AppL10n {
   String get setAsEmergency => 'Đây là quỹ khẩn cấp';
 
   @override
-  String get goalsEmpty =>
-      'Đặt mục tiêu như xe máy, học phí, du lịch, hoặc quỹ khẩn cấp 3–6 tháng chi.';
+  String get goalsEmpty => 'Đặt mục tiêu như xe máy, học phí, du lịch, hoặc quỹ khẩn cấp 3–6 tháng chi.';
 
   @override
   String get assetsTitle => 'Vàng, đất';
@@ -656,12 +649,10 @@ class AppL10nVi extends AppL10n {
   }
 
   @override
-  String get priceDisclaimer =>
-      'Giá do bạn nhập, chỉ để tham khảo. App không tự lấy giá.';
+  String get priceDisclaimer => 'Giá do bạn nhập, chỉ để tham khảo. App không tự lấy giá.';
 
   @override
-  String get assetsEmpty =>
-      'Ghi vàng, đất, nhà để thấy tài sản ròng của cả nhà.';
+  String get assetsEmpty => 'Ghi vàng, đất, nhà để thấy tài sản ròng của cả nhà.';
 
   @override
   String get sold => 'Đã bán, bỏ khỏi sổ';
@@ -709,8 +700,7 @@ class AppL10nVi extends AppL10n {
   }
 
   @override
-  String get depositsEmpty =>
-      'Ghi sổ tiết kiệm để app nhắc ngày đáo hạn và tính lãi dự kiến.';
+  String get depositsEmpty => 'Ghi sổ tiết kiệm để app nhắc ngày đáo hạn và tính lãi dự kiến.';
 
   @override
   String get loansTitle => 'Vay, cho vay';
@@ -763,8 +753,7 @@ class AppL10nVi extends AppL10n {
   String get overdue => 'Quá hạn';
 
   @override
-  String get loansEmpty =>
-      'Ghi khoản cho người thân vay hoặc mình vay để không quên.';
+  String get loansEmpty => 'Ghi khoản cho người thân vay hoặc mình vay để không quên.';
 
   @override
   String get loansNote => 'Khoản vay không tính vào thu chi tháng.';
@@ -813,8 +802,7 @@ class AppL10nVi extends AppL10n {
   }
 
   @override
-  String get giftsEmpty =>
-      'Ghi mừng cưới, đám hiếu đi và nhận, để lần sau biết nên mừng lại bao nhiêu.';
+  String get giftsEmpty => 'Ghi mừng cưới, đám hiếu đi và nhận, để lần sau biết nên mừng lại bao nhiêu.';
 
   @override
   String get searchByName => 'Tìm theo tên';
@@ -825,5 +813,102 @@ class AppL10nVi extends AppL10n {
   @override
   String depositLine(String rate, String term, String date) {
     return '$rate%/năm · $term tháng · gửi $date';
+  }
+
+  @override
+  String get budgetsShort => 'Hạn mức';
+
+  @override
+  String get backupTitle => 'Sao lưu, khôi phục';
+
+  @override
+  String get backupIntro =>
+      'Tệp sao lưu được mã hoá bằng mật khẩu bạn đặt. Bạn tự chọn nơi cất (Zalo Cloud của mình, Drive, email cho chính mình…). Quên mật khẩu thì không mở được tệp.';
+
+  @override
+  String get backupPassword => 'Mật khẩu tệp (ít nhất 6 ký tự)';
+
+  @override
+  String get backupPassword2 => 'Nhập lại mật khẩu';
+
+  @override
+  String get createBackup => 'Tạo và chia sẻ tệp sao lưu';
+
+  @override
+  String lastBackup(String date) {
+    return 'Lần sao lưu gần nhất: $date';
+  }
+
+  @override
+  String get neverBackup => 'Chưa sao lưu lần nào';
+
+  @override
+  String get restoreTitle => 'Khôi phục từ tệp';
+
+  @override
+  String get restorePick => 'Chọn tệp sao lưu';
+
+  @override
+  String get restorePasswordAsk => 'Mật khẩu của tệp';
+
+  @override
+  String restoreConfirm(int count, String date) {
+    return 'Tệp có $count khoản, mới nhất ngày $date. Toàn bộ dữ liệu trên máy này sẽ được thay bằng dữ liệu trong tệp.';
+  }
+
+  @override
+  String get restoreDo => 'Khôi phục';
+
+  @override
+  String get restoreDone => 'Đã khôi phục dữ liệu';
+
+  @override
+  String get errWrongPassword => 'Sai mật khẩu hoặc tệp hỏng';
+
+  @override
+  String get errNotBackup => 'Đây không phải tệp sao lưu Túi Ấm';
+
+  @override
+  String get errNewer => 'Tệp tạo từ bản Túi Ấm mới hơn. Cập nhật app rồi thử lại.';
+
+  @override
+  String get passwordMismatch => 'Hai mật khẩu không khớp';
+
+  @override
+  String get backupReminder =>
+      'Đã lâu chưa sao lưu. Tạo tệp sao lưu để không mất dữ liệu khi đổi hay mất máy.';
+
+  @override
+  String get backupNow => 'Sao lưu ngay';
+
+  @override
+  String get shareFamily =>
+      'Dùng chung với người nhà: gửi tệp và báo mật khẩu riêng (gọi điện, nói trực tiếp); người nhận mở Khôi phục từ tệp.';
+
+  @override
+  String get dataTitle => 'Dữ liệu của bạn';
+
+  @override
+  String get dataOnDevice => 'Chỉ trên máy';
+
+  @override
+  String get dataPoints =>
+      '• Dữ liệu lưu trên máy này, mã hoá bằng khoá riêng của máy.\n• App không có tài khoản, không có máy chủ, không gửi dữ liệu đi.\n• Bật chế độ máy bay rồi dùng thử: mọi chức năng vẫn chạy.\n• Chỉ khi bạn bấm chia sẻ tệp sao lưu, tệp mới rời máy, và đã được mã hoá bằng mật khẩu.';
+
+  @override
+  String dataCounts(int tx, int cats) {
+    return '$tx khoản thu chi · $cats danh mục';
+  }
+
+  @override
+  String get aboutTitle => 'Giới thiệu';
+
+  @override
+  String get aboutBody =>
+      'Túi Ấm giúp gia đình ghi thu chi nhanh, biết tháng này còn được tiêu bao nhiêu và thấy tài sản tích luỹ theo thời gian.';
+
+  @override
+  String version(String v) {
+    return 'Phiên bản $v';
   }
 }

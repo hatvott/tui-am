@@ -55,21 +55,29 @@ void applyDbKey(Database db, String hexKey) {
 }
 
 // Hàm cấp cao nhất để gửi sang isolate nền được.
-void Function(Database) _keySetup(String hexKey) => (db) => applyDbKey(db, hexKey);
+void Function(Database) _keySetup(String hexKey) =>
+    (db) => applyDbKey(db, hexKey);
+
+/// DB đã mở kèm khoá và đường dẫn (để sao lưu, khôi phục).
+class OpenedDb {
+  const OpenedDb(this.db, {this.key, this.path});
+  final AppDatabase db;
+  final String? key;
+  final String? path;
+}
 
 /// Mở DB thật: file trong thư mục riêng (iOS loại khỏi sao lưu ở AppDelegate).
-Future<AppDatabase> openAppDatabase(SecureStore store) async {
+Future<AppDatabase> openAppDatabase(SecureStore store) async => (await openAppDatabaseFull(store)).db;
+
+Future<OpenedDb> openAppDatabaseFull(SecureStore store) async {
   final deviceId = await loadOrCreateDeviceId(store);
   if (kIsWeb) {
     // Web chỉ để xem thử khi phát triển: không mã hoá, dữ liệu trong IndexedDB.
     final executor = driftDatabase(
       name: 'tuiam',
-      web: DriftWebOptions(
-        sqlite3Wasm: Uri.parse('sqlite3.wasm'),
-        driftWorker: Uri.parse('drift_worker.js'),
-      ),
+      web: DriftWebOptions(sqlite3Wasm: Uri.parse('sqlite3.wasm'), driftWorker: Uri.parse('drift_worker.js')),
     );
-    return AppDatabase(executor, deviceId: deviceId);
+    return OpenedDb(AppDatabase(executor, deviceId: deviceId));
   }
   final support = await getApplicationSupportDirectory();
   final dir = Directory(p.join(support.path, 'db'));
@@ -77,5 +85,9 @@ Future<AppDatabase> openAppDatabase(SecureStore store) async {
   final file = File(p.join(dir.path, dbFileName));
   final key = await loadOrCreateDbKey(store, dbFileExists: await file.exists());
   final executor = NativeDatabase.createInBackground(file, setup: _keySetup(key));
-  return AppDatabase(executor, deviceId: deviceId);
+  return OpenedDb(
+    AppDatabase(executor, deviceId: deviceId),
+    key: key,
+    path: file.path,
+  );
 }

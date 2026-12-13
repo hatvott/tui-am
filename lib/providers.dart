@@ -13,10 +13,21 @@ final secureStoreProvider = Provider<SecureStore>((ref) => throw UnimplementedEr
 final databaseProvider = Provider<AppDatabase>((ref) => throw UnimplementedError());
 final initialHasPinProvider = Provider<bool>((ref) => false);
 final initialPrefsProvider = Provider<Prefs>((ref) => const Prefs());
+
+/// Điều khiển DB đang mở: khoá, đường dẫn tệp, và mở lại sau khi khôi phục.
+class DbControl {
+  const DbControl({this.deviceKey, this.dbPath, this.restoreFrom});
+  final String? deviceKey;
+  final String? dbPath;
+
+  /// Đóng DB, thay bằng tệp đã chuẩn bị ở [stagingPath], mở lại toàn app.
+  final Future<void> Function(String stagingPath)? restoreFrom;
+}
+
+final dbControlProvider = Provider<DbControl>((ref) => const DbControl());
 final biometricsProvider = Provider<Biometrics>((ref) => PlatformBiometrics());
 
-final pinServiceProvider =
-    Provider<PinService>((ref) => PinService(ref.watch(secureStoreProvider)));
+final pinServiceProvider = Provider<PinService>((ref) => PinService(ref.watch(secureStoreProvider)));
 
 class PrefsNotifier extends Notifier<Prefs> {
   @override
@@ -43,7 +54,8 @@ class PrefsNotifier extends Notifier<Prefs> {
 final prefsProvider = NotifierProvider<PrefsNotifier, Prefs>(PrefsNotifier.new);
 
 final categoriesProvider = StreamProvider<List<Category>>(
-    (ref) => ref.watch(databaseProvider).watchCategories());
+  (ref) => ref.watch(databaseProvider).watchCategories(),
+);
 
 /// Tháng đang xem (ngày 1, giờ 0).
 class MonthNotifier extends Notifier<DateTime> {
@@ -59,7 +71,8 @@ class MonthNotifier extends Notifier<DateTime> {
 final monthProvider = NotifierProvider<MonthNotifier, DateTime>(MonthNotifier.new);
 
 final monthTotalsProvider = StreamProvider<MonthTotals>(
-    (ref) => ref.watch(databaseProvider).watchMonthTotals(ref.watch(monthProvider)));
+  (ref) => ref.watch(databaseProvider).watchMonthTotals(ref.watch(monthProvider)),
+);
 
 /// Tháng hiện tại theo đồng hồ máy (Trang chủ, Nhập nhanh luôn dùng tháng này).
 final thisMonthProvider = Provider<DateTime>((ref) {
@@ -68,17 +81,19 @@ final thisMonthProvider = Provider<DateTime>((ref) {
 });
 
 final monthTotalsForProvider = StreamProvider.family<MonthTotals, DateTime>(
-    (ref, m) => ref.watch(databaseProvider).watchMonthTotals(m));
+  (ref, m) => ref.watch(databaseProvider).watchMonthTotals(m),
+);
 
 final categoryTotalsForProvider = StreamProvider.family<List<CategoryTotal>, DateTime>(
-    (ref, m) => ref.watch(databaseProvider).watchCategoryTotals(m));
+  (ref, m) => ref.watch(databaseProvider).watchCategoryTotals(m),
+);
 
-final budgetsProvider =
-    StreamProvider<Map<String, int>>((ref) => ref.watch(databaseProvider).watchBudgets());
+final budgetsProvider = StreamProvider<Map<String, int>>((ref) => ref.watch(databaseProvider).watchBudgets());
 
 /// Mọi giao dịch (dùng khi tìm kiếm).
-final allTransactionsProvider =
-    StreamProvider<List<Transaction>>((ref) => ref.watch(databaseProvider).watchTransactions());
+final allTransactionsProvider = StreamProvider<List<Transaction>>(
+  (ref) => ref.watch(databaseProvider).watchTransactions(),
+);
 
 /// Mẫu nhanh, tính lại mỗi khi có giao dịch mới.
 final templatesProvider = FutureProvider<List<QuickTemplate>>((ref) {
@@ -88,30 +103,33 @@ final templatesProvider = FutureProvider<List<QuickTemplate>>((ref) {
 
 final monthTransactionsProvider = StreamProvider<List<Transaction>>((ref) {
   final m = ref.watch(monthProvider);
-  return ref
-      .watch(databaseProvider)
-      .watchTransactions(from: m, to: DateTime(m.year, m.month + 1));
+  return ref.watch(databaseProvider).watchTransactions(from: m, to: DateTime(m.year, m.month + 1));
 });
 
 final recentTransactionsProvider = StreamProvider<List<Transaction>>(
-    (ref) => ref.watch(databaseProvider).watchTransactions(limit: 5));
+  (ref) => ref.watch(databaseProvider).watchTransactions(limit: 5),
+);
 
 final categoryTotalsProvider = StreamProvider<List<CategoryTotal>>(
-    (ref) => ref.watch(databaseProvider).watchCategoryTotals(ref.watch(monthProvider)));
+  (ref) => ref.watch(databaseProvider).watchCategoryTotals(ref.watch(monthProvider)),
+);
 
-final yearMonthlyProvider = StreamProvider<List<MonthTotals>>((ref) =>
-    ref.watch(databaseProvider).watchYearMonthly(ref.watch(monthProvider).year));
+final yearMonthlyProvider = StreamProvider<List<MonthTotals>>(
+  (ref) => ref.watch(databaseProvider).watchYearMonthly(ref.watch(monthProvider).year),
+);
 
-final recurringsProvider =
-    StreamProvider<List<Recurring>>((ref) => ref.watch(databaseProvider).watchRecurrings());
+final recurringsProvider = StreamProvider<List<Recurring>>(
+  (ref) => ref.watch(databaseProvider).watchRecurrings(),
+);
 
-final pendingsProvider =
-    StreamProvider<List<Pending>>((ref) => ref.watch(databaseProvider).watchPendings());
+final pendingsProvider = StreamProvider<List<Pending>>((ref) => ref.watch(databaseProvider).watchPendings());
 
 // ---- Sổ ----
 final assetsProvider = StreamProvider<List<Asset>>((ref) => ref.watch(databaseProvider).watchAssets());
 final depositsProvider = StreamProvider<List<Deposit>>((ref) => ref.watch(databaseProvider).watchDeposits());
-final loansProvider = StreamProvider<List<LoanWithRemaining>>((ref) => ref.watch(databaseProvider).watchLoans());
+final loansProvider = StreamProvider<List<LoanWithRemaining>>(
+  (ref) => ref.watch(databaseProvider).watchLoans(),
+);
 final giftsProvider = StreamProvider<List<Gift>>((ref) => ref.watch(databaseProvider).watchGifts());
 final goalsProvider = StreamProvider<List<Goal>>((ref) => ref.watch(databaseProvider).watchGoals());
 
@@ -130,7 +148,11 @@ final netWorthProvider = Provider<NetWorth>((ref) {
     assets: a.fold(0, (s, x) => s + assetValue(x.quantity, x.unitPrice)),
     deposits: d
         .where((x) => x.closedAt == null)
-        .fold(0, (s, x) => s + x.principal + depositAccrued(x.principal, x.ratePercent, x.startDate, x.termMonths, today)),
+        .fold(
+          0,
+          (s, x) =>
+              s + x.principal + depositAccrued(x.principal, x.ratePercent, x.startDate, x.termMonths, today),
+        ),
     lent: l.where((x) => x.loan.lent && x.remaining > 0).fold(0, (s, x) => s + x.remaining),
     borrowed: l.where((x) => !x.loan.lent && x.remaining > 0).fold(0, (s, x) => s + x.remaining),
   );

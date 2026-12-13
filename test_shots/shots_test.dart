@@ -62,6 +62,16 @@ Future<void> run(WidgetTester t, {required ThemeMode mode, required String suffi
     await db.setBudget('seed_kids', 4000000);
     await db.setBudget('seed_bills', 2000000);
     await db.setBudget('seed_food', 5000000);
+    // Sổ (số minh hoạ)
+    await db.addAsset(type: assetGold, name: 'Vàng cưới 9999', quantity: 10, unit: 'chi', unitPrice: 8350000, cost: 52000000);
+    await db.addAsset(type: assetLand, name: 'Đất quê nội', quantity: 1, unit: '', unitPrice: 720000000, cost: 450000000);
+    await db.addDeposit(bank: 'Vietcombank', principal: 100000000, ratePercent: 5.2, termMonths: 6, startDate: DateTime(now.year, now.month - 5, 20));
+    await db.addLoan(person: 'Chú Tư', lent: true, amount: 5000000, date: DateTime(now.year, now.month - 2, 1), dueDate: DateTime(now.year, now.month + 1, 1));
+    await db.addGift(person: 'Lan', event: 'wedding', given: false, amount: 500000, date: DateTime(now.year - 1, 5, 1));
+    await db.addGift(person: 'Anh Hùng', event: 'housewarming', given: true, amount: 300000, date: DateTime(now.year, now.month - 1, 8));
+    await db.addGoal(name: 'Quỹ khẩn cấp', target: 90000000, saved: 48000000, emergency: true);
+    await db.addGoal(name: 'Xe máy cho con', target: 35000000, saved: 14000000);
+    await db.addPendingsFromText('VCB: TK 0011001234567 -250,000 VND luc ${now.day}/${now.month}/${now.year} 07:30. SD 9,750,000 VND. ND: grabfood com trua', now: now);
   });
   await t.pumpWidget(ProviderScope(
     overrides: [
@@ -106,12 +116,24 @@ Future<void> run(WidgetTester t, {required ThemeMode mode, required String suffi
   await shot(t, '04_thong_ke$suffix');
   await t.tap(find.bySemanticsLabel('Sổ').first);
   await shot(t, '06_so$suffix');
-  await t.tap(find.text('Hạn mức chi tháng'));
-  await shot(t, '07_han_muc$suffix');
+  await t.tap(find.text('Vàng, đất').last);
+  await shot(t, '09_vang_dat$suffix');
   await t.tap(find.byType(BackButton));
   await t.pumpAndSettle();
-  await t.tap(find.text('Danh mục').last);
-  await shot(t, '08_danh_muc$suffix');
+  await t.tap(find.text('Hiếu hỷ').last);
+  await t.pumpAndSettle();
+  await t.tap(find.text('Thêm khoản hiếu hỷ'));
+  await t.pumpAndSettle();
+  await t.enterText(find.widgetWithText(TextField, 'Người'), 'Lan');
+  await t.runAsync(() => Future<void>.delayed(const Duration(milliseconds: 200)));
+  await shot(t, '10_hieu_hy$suffix');
+  await t.tap(find.text('Huỷ'));
+  await t.pumpAndSettle();
+  await t.tap(find.byType(BackButton));
+  await t.pumpAndSettle();
+  await t.scrollUntilVisible(find.text('Chờ xác nhận').last, 200);
+  await t.tap(find.text('Chờ xác nhận').last);
+  await shot(t, '11_cho_xac_nhan$suffix');
   await t.tap(find.byType(BackButton));
   await t.pumpAndSettle();
   await t.tap(find.bySemanticsLabel('Trang chủ').first);

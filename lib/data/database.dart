@@ -76,7 +76,8 @@ class Recurrings extends Table {
   TextColumn get categoryId => text().references(Categories, #id)();
   TextColumn get note => text().withDefault(const Constant(''))();
   // Ngày trong tháng 1..31; tháng ngắn hơn thì lấy ngày cuối tháng.
-  IntColumn get dayOfMonth => integer().check(const CustomExpression<bool>('day_of_month BETWEEN 1 AND 31'))();
+  IntColumn get dayOfMonth =>
+      integer().check(const CustomExpression<bool>('day_of_month BETWEEN 1 AND 31'))();
   // Tháng đã sinh giao dịch gần nhất, dạng năm*12+(tháng-1); null = chưa lần nào.
   IntColumn get lastMonthIndex => integer().nullable()();
   // Tháng bắt đầu áp dụng (cùng dạng).
@@ -113,7 +114,6 @@ const seedCategories = <(String, int)>[
   ('bonus', kindIncome),
   ('otherIn', kindIncome),
 ];
-
 
 // ---- Sổ (Mốc 3) ----
 
@@ -222,7 +222,12 @@ const String totalBudgetKey = '_total';
 
 /// Mẫu nhanh: khoản hay lặp lại (ghi chú + số tiền + danh mục).
 class QuickTemplate {
-  const QuickTemplate({required this.note, required this.amount, required this.kind, required this.categoryId});
+  const QuickTemplate({
+    required this.note,
+    required this.amount,
+    required this.kind,
+    required this.categoryId,
+  });
   final String note;
   final int amount;
   final int kind;
@@ -242,7 +247,22 @@ class CategoryTotal {
   final int total;
 }
 
-@DriftDatabase(tables: [Categories, Transactions, AppSettings, Recurrings, Budgets, Pendings, Assets, Deposits, Loans, LoanPayments, Gifts, Goals])
+@DriftDatabase(
+  tables: [
+    Categories,
+    Transactions,
+    AppSettings,
+    Recurrings,
+    Budgets,
+    Pendings,
+    Assets,
+    Deposits,
+    Loans,
+    LoanPayments,
+    Gifts,
+    Goals,
+  ],
+)
 class AppDatabase extends _$AppDatabase {
   AppDatabase(super.e, {this.deviceId = 'local'});
 
@@ -254,42 +274,41 @@ class AppDatabase extends _$AppDatabase {
 
   @override
   MigrationStrategy get migration => MigrationStrategy(
-        onCreate: (m) async {
-          await m.createAll();
-          await batch((b) {
-            b.insertAll(categories, [
-              for (var i = 0; i < seedCategories.length; i++)
-                CategoriesCompanion.insert(
-                  id: 'seed_${seedCategories[i].$1}',
-                  code: Value(seedCategories[i].$1),
-                  kind: seedCategories[i].$2,
-                  sortOrder: i,
-                ),
-            ]);
-          });
-        },
-        onUpgrade: (m, from, to) async {
-          if (from < 2) await m.createTable(recurrings);
-          if (from < 3) {
-            await m.addColumn(categories, categories.icon);
-            await m.addColumn(categories, categories.hidden);
-            await m.createTable(budgets);
-          }
-          if (from < 4) await m.createTable(pendings);
-          if (from < 5) {
-            for (final TableInfo t in [assets, deposits, loans, loanPayments, gifts, goals]) {
-              await m.createTable(t);
-            }
-          }
-        },
-        beforeOpen: (details) async {
-          await customStatement('PRAGMA foreign_keys = ON');
-        },
-      );
+    onCreate: (m) async {
+      await m.createAll();
+      await batch((b) {
+        b.insertAll(categories, [
+          for (var i = 0; i < seedCategories.length; i++)
+            CategoriesCompanion.insert(
+              id: 'seed_${seedCategories[i].$1}',
+              code: Value(seedCategories[i].$1),
+              kind: seedCategories[i].$2,
+              sortOrder: i,
+            ),
+        ]);
+      });
+    },
+    onUpgrade: (m, from, to) async {
+      if (from < 2) await m.createTable(recurrings);
+      if (from < 3) {
+        await m.addColumn(categories, categories.icon);
+        await m.addColumn(categories, categories.hidden);
+        await m.createTable(budgets);
+      }
+      if (from < 4) await m.createTable(pendings);
+      if (from < 5) {
+        for (final TableInfo t in [assets, deposits, loans, loanPayments, gifts, goals]) {
+          await m.createTable(t);
+        }
+      }
+    },
+    beforeOpen: (details) async {
+      await customStatement('PRAGMA foreign_keys = ON');
+    },
+  );
 
-  Stream<List<Category>> watchCategories() => (select(categories)
-        ..orderBy([(c) => OrderingTerm.asc(c.sortOrder)]))
-      .watch();
+  Stream<List<Category>> watchCategories() =>
+      (select(categories)..orderBy([(c) => OrderingTerm.asc(c.sortOrder)])).watch();
 
   /// Giao dịch chưa xoá trong [from, to), mới nhất trước.
   Stream<List<Transaction>> watchTransactions({DateTime? from, DateTime? to, int? limit}) {
@@ -300,36 +319,43 @@ class AppDatabase extends _$AppDatabase {
         if (to != null) w = w & t.occurredAt.isSmallerThanValue(to);
         return w;
       })
-      ..orderBy([
-        (t) => OrderingTerm.desc(t.occurredAt),
-        (t) => OrderingTerm.desc(t.createdAt),
-      ]);
+      ..orderBy([(t) => OrderingTerm.desc(t.occurredAt), (t) => OrderingTerm.desc(t.createdAt)]);
     if (limit != null) q.limit(limit);
     return q.watch();
   }
 
-  Stream<MonthTotals> watchMonthTotals(DateTime month) {
+  Stream<MonthTotals> watchMonthTotals(DateTime month) => _monthTotalsQuery(month).watch().map(_toTotals);
+
+  /// Đọc một lần (không giữ luồng theo dõi).
+  Future<MonthTotals> monthTotals(DateTime month) async => _toTotals(await _monthTotalsQuery(month).get());
+
+  JoinedSelectStatement<HasResultSet, dynamic> _monthTotalsQuery(DateTime month) {
     final from = DateTime(month.year, month.month);
     final to = DateTime(month.year, month.month + 1);
     final sum = transactions.amount.sum();
     final q = selectOnly(transactions)
       ..addColumns([transactions.kind, sum])
-      ..where(transactions.deletedAt.isNull() &
-          transactions.occurredAt.isBiggerOrEqualValue(from) &
-          transactions.occurredAt.isSmallerThanValue(to))
+      ..where(
+        transactions.deletedAt.isNull() &
+            transactions.occurredAt.isBiggerOrEqualValue(from) &
+            transactions.occurredAt.isSmallerThanValue(to),
+      )
       ..groupBy([transactions.kind]);
-    return q.watch().map((rows) {
-      var income = 0, expense = 0;
-      for (final r in rows) {
-        final v = r.read(sum) ?? 0;
-        if (r.read(transactions.kind) == kindIncome) {
-          income = v;
-        } else {
-          expense = v;
-        }
+    return q;
+  }
+
+  MonthTotals _toTotals(List<TypedResult> rows) {
+    final sum = transactions.amount.sum();
+    var income = 0, expense = 0;
+    for (final r in rows) {
+      final v = r.read(sum) ?? 0;
+      if (r.read(transactions.kind) == kindIncome) {
+        income = v;
+      } else {
+        expense = v;
       }
-      return MonthTotals(income: income, expense: expense);
-    });
+    }
+    return MonthTotals(income: income, expense: expense);
   }
 
   /// Tổng chi theo danh mục trong tháng, lớn nhất trước.
@@ -339,45 +365,47 @@ class AppDatabase extends _$AppDatabase {
     final sum = transactions.amount.sum();
     final q = selectOnly(transactions)
       ..addColumns([transactions.categoryId, sum])
-      ..where(transactions.deletedAt.isNull() &
-          transactions.kind.equals(kind) &
-          transactions.occurredAt.isBiggerOrEqualValue(from) &
-          transactions.occurredAt.isSmallerThanValue(to))
+      ..where(
+        transactions.deletedAt.isNull() &
+            transactions.kind.equals(kind) &
+            transactions.occurredAt.isBiggerOrEqualValue(from) &
+            transactions.occurredAt.isSmallerThanValue(to),
+      )
       ..groupBy([transactions.categoryId])
       ..orderBy([OrderingTerm.desc(sum)]);
-    return q.watch().map((rows) => [
-          for (final r in rows)
-            CategoryTotal(r.read(transactions.categoryId)!, r.read(sum) ?? 0),
-        ]);
+    return q.watch().map(
+      (rows) => [for (final r in rows) CategoryTotal(r.read(transactions.categoryId)!, r.read(sum) ?? 0)],
+    );
   }
 
   /// Thu/chi từng tháng (12 phần tử, tháng 1..12) của [year].
   Stream<List<MonthTotals>> watchYearMonthly(int year) {
     final from = DateTime(year);
     final to = DateTime(year + 1);
-    return (select(transactions)
-          ..where((t) =>
+    return (select(transactions)..where(
+          (t) =>
               t.deletedAt.isNull() &
               t.occurredAt.isBiggerOrEqualValue(from) &
-              t.occurredAt.isSmallerThanValue(to)))
+              t.occurredAt.isSmallerThanValue(to),
+        ))
         .watch()
         .map((rows) {
-      final inc = List.filled(12, 0), exp = List.filled(12, 0);
-      for (final t in rows) {
-        final m = t.occurredAt.month - 1;
-        if (t.kind == kindIncome) {
-          inc[m] += t.amount;
-        } else {
-          exp[m] += t.amount;
-        }
-      }
-      return [for (var i = 0; i < 12; i++) MonthTotals(income: inc[i], expense: exp[i])];
-    });
+          final inc = List.filled(12, 0), exp = List.filled(12, 0);
+          for (final t in rows) {
+            final m = t.occurredAt.month - 1;
+            if (t.kind == kindIncome) {
+              inc[m] += t.amount;
+            } else {
+              exp[m] += t.amount;
+            }
+          }
+          return [for (var i = 0; i < 12; i++) MonthTotals(income: inc[i], expense: exp[i])];
+        });
   }
 
-  Stream<List<Recurring>> watchRecurrings() => (select(recurrings)
-        ..orderBy([(r) => OrderingTerm.asc(r.dayOfMonth), (r) => OrderingTerm.asc(r.createdAt)]))
-      .watch();
+  Stream<List<Recurring>> watchRecurrings() => (select(
+    recurrings,
+  )..orderBy([(r) => OrderingTerm.asc(r.dayOfMonth), (r) => OrderingTerm.asc(r.createdAt)])).watch();
 
   Future<String> addRecurring({
     required int amount,
@@ -391,21 +419,22 @@ class AppDatabase extends _$AppDatabase {
     if (dayOfMonth < 1 || dayOfMonth > 31) throw ArgumentError.value(dayOfMonth, 'dayOfMonth');
     final t = now ?? DateTime.now();
     final id = _newId();
-    await into(recurrings).insert(RecurringsCompanion.insert(
-      id: id,
-      amount: amount,
-      kind: kind,
-      categoryId: categoryId,
-      note: Value(note.trim()),
-      dayOfMonth: dayOfMonth,
-      startMonthIndex: t.year * 12 + t.month - 1,
-      createdAt: t,
-    ));
+    await into(recurrings).insert(
+      RecurringsCompanion.insert(
+        id: id,
+        amount: amount,
+        kind: kind,
+        categoryId: categoryId,
+        note: Value(note.trim()),
+        dayOfMonth: dayOfMonth,
+        startMonthIndex: t.year * 12 + t.month - 1,
+        createdAt: t,
+      ),
+    );
     return id;
   }
 
-  Future<void> deleteRecurring(String id) =>
-      (delete(recurrings)..where((r) => r.id.equals(id))).go();
+  Future<void> deleteRecurring(String id) => (delete(recurrings)..where((r) => r.id.equals(id))).go();
 
   /// Sinh giao dịch cho mọi tháng đã đến hạn (từ tháng bắt đầu đến [now]); mỗi tháng đúng 1 lần.
   /// Trả về số giao dịch đã tạo. Chạy khi mở app, không cần dịch vụ nền.
@@ -438,8 +467,9 @@ class AppDatabase extends _$AppDatabase {
           created++;
         }
         if (last != r.lastMonthIndex) {
-          await (update(recurrings)..where((x) => x.id.equals(r.id)))
-              .write(RecurringsCompanion(lastMonthIndex: Value(last)));
+          await (update(
+            recurrings,
+          )..where((x) => x.id.equals(r.id))).write(RecurringsCompanion(lastMonthIndex: Value(last)));
         }
       }
     });
@@ -457,17 +487,19 @@ class AppDatabase extends _$AppDatabase {
     if (amount <= 0) throw ArgumentError.value(amount, 'amount', 'phải > 0');
     final t = now ?? DateTime.now();
     final id = _newId();
-    await into(transactions).insert(TransactionsCompanion.insert(
-      id: id,
-      amount: amount,
-      kind: kind,
-      categoryId: categoryId,
-      note: Value(note.trim()),
-      occurredAt: occurredAt ?? t,
-      createdAt: t,
-      updatedAt: t,
-      deviceId: deviceId,
-    ));
+    await into(transactions).insert(
+      TransactionsCompanion.insert(
+        id: id,
+        amount: amount,
+        kind: kind,
+        categoryId: categoryId,
+        note: Value(note.trim()),
+        occurredAt: occurredAt ?? t,
+        createdAt: t,
+        updatedAt: t,
+        deviceId: deviceId,
+      ),
+    );
     return id;
   }
 
@@ -481,14 +513,16 @@ class AppDatabase extends _$AppDatabase {
     DateTime? now,
   }) async {
     if (amount <= 0) throw ArgumentError.value(amount, 'amount', 'phải > 0');
-    await (update(transactions)..where((t) => t.id.equals(id))).write(TransactionsCompanion(
-      amount: Value(amount),
-      kind: Value(kind),
-      categoryId: Value(categoryId),
-      note: Value(note.trim()),
-      occurredAt: occurredAt == null ? const Value.absent() : Value(occurredAt),
-      updatedAt: Value(now ?? DateTime.now()),
-    ));
+    await (update(transactions)..where((t) => t.id.equals(id))).write(
+      TransactionsCompanion(
+        amount: Value(amount),
+        kind: Value(kind),
+        categoryId: Value(categoryId),
+        note: Value(note.trim()),
+        occurredAt: occurredAt == null ? const Value.absent() : Value(occurredAt),
+        updatedAt: Value(now ?? DateTime.now()),
+      ),
+    );
   }
 
   // ---- Danh mục ----
@@ -499,23 +533,27 @@ class AppDatabase extends _$AppDatabase {
     final maxOrder = categories.sortOrder.max();
     final row = await (selectOnly(categories)..addColumns([maxOrder])).getSingle();
     final id = _newId();
-    await into(categories).insert(CategoriesCompanion.insert(
-      id: id,
-      name: Value(n),
-      kind: kind,
-      sortOrder: (row.read(maxOrder) ?? 0) + 1,
-      icon: Value(icon),
-    ));
+    await into(categories).insert(
+      CategoriesCompanion.insert(
+        id: id,
+        name: Value(n),
+        kind: kind,
+        sortOrder: (row.read(maxOrder) ?? 0) + 1,
+        icon: Value(icon),
+      ),
+    );
     return id;
   }
 
   Future<void> updateCategory(String id, {String? name, String? icon}) {
     final n = name?.trim();
     if (n != null && n.isEmpty) throw ArgumentError.value(name, 'name', 'không được rỗng');
-    return (update(categories)..where((c) => c.id.equals(id))).write(CategoriesCompanion(
-      name: n == null ? const Value.absent() : Value(n),
-      icon: icon == null ? const Value.absent() : Value(icon),
-    ));
+    return (update(categories)..where((c) => c.id.equals(id))).write(
+      CategoriesCompanion(
+        name: n == null ? const Value.absent() : Value(n),
+        icon: icon == null ? const Value.absent() : Value(icon),
+      ),
+    );
   }
 
   Future<void> setCategoryHidden(String id, bool hidden) =>
@@ -540,14 +578,17 @@ class AppDatabase extends _$AppDatabase {
     final from = DateTime(now.year, now.month - 3);
     final to = DateTime(now.year, now.month);
     final sum = transactions.amount.sum();
-    final rows = await (selectOnly(transactions)
-          ..addColumns([transactions.categoryId, sum])
-          ..where(transactions.deletedAt.isNull() &
-              transactions.kind.equals(kindExpense) &
-              transactions.occurredAt.isBiggerOrEqualValue(from) &
-              transactions.occurredAt.isSmallerThanValue(to))
-          ..groupBy([transactions.categoryId]))
-        .get();
+    final rows =
+        await (selectOnly(transactions)
+              ..addColumns([transactions.categoryId, sum])
+              ..where(
+                transactions.deletedAt.isNull() &
+                    transactions.kind.equals(kindExpense) &
+                    transactions.occurredAt.isBiggerOrEqualValue(from) &
+                    transactions.occurredAt.isSmallerThanValue(to),
+              )
+              ..groupBy([transactions.categoryId]))
+            .get();
     int roundUp(int v) => ((v + 99999) ~/ 100000) * 100000;
     final out = <String, int>{};
     var total = 0;
@@ -561,11 +602,13 @@ class AppDatabase extends _$AppDatabase {
     return out;
   }
 
-
   // ---- Sổ: tài sản ----
 
   Stream<List<Asset>> watchAssets() =>
-      (select(assets)..where((a) => a.soldAt.isNull())..orderBy([(a) => OrderingTerm.asc(a.createdAt)])).watch();
+      (select(assets)
+            ..where((a) => a.soldAt.isNull())
+            ..orderBy([(a) => OrderingTerm.asc(a.createdAt)]))
+          .watch();
 
   Future<String> addAsset({
     required String type,
@@ -581,45 +624,58 @@ class AppDatabase extends _$AppDatabase {
     if (quantity <= 0 || unitPrice < 0) throw ArgumentError('số lượng/giá không hợp lệ');
     final t = now ?? DateTime.now();
     final id = _newId();
-    await into(assets).insert(AssetsCompanion.insert(
-      id: id,
-      type: type,
-      name: name.trim(),
-      quantity: quantity,
-      unit: Value(unit),
-      unitPrice: unitPrice,
-      cost: Value(cost),
-      note: Value(note.trim()),
-      priceUpdatedAt: t,
-      createdAt: t,
-    ));
+    await into(assets).insert(
+      AssetsCompanion.insert(
+        id: id,
+        type: type,
+        name: name.trim(),
+        quantity: quantity,
+        unit: Value(unit),
+        unitPrice: unitPrice,
+        cost: Value(cost),
+        note: Value(note.trim()),
+        priceUpdatedAt: t,
+        createdAt: t,
+      ),
+    );
     return id;
   }
 
-  Future<void> updateAsset(String id,
-          {String? name, double? quantity, int? unitPrice, int? cost, String? note, DateTime? now}) =>
-      (update(assets)..where((a) => a.id.equals(id))).write(AssetsCompanion(
-        name: name == null ? const Value.absent() : Value(name.trim()),
-        quantity: quantity == null ? const Value.absent() : Value(quantity),
-        unitPrice: unitPrice == null ? const Value.absent() : Value(unitPrice),
-        cost: cost == null ? const Value.absent() : Value(cost),
-        note: note == null ? const Value.absent() : Value(note.trim()),
-        priceUpdatedAt: unitPrice == null ? const Value.absent() : Value(now ?? DateTime.now()),
-      ));
+  Future<void> updateAsset(
+    String id, {
+    String? name,
+    double? quantity,
+    int? unitPrice,
+    int? cost,
+    String? note,
+    DateTime? now,
+  }) => (update(assets)..where((a) => a.id.equals(id))).write(
+    AssetsCompanion(
+      name: name == null ? const Value.absent() : Value(name.trim()),
+      quantity: quantity == null ? const Value.absent() : Value(quantity),
+      unitPrice: unitPrice == null ? const Value.absent() : Value(unitPrice),
+      cost: cost == null ? const Value.absent() : Value(cost),
+      note: note == null ? const Value.absent() : Value(note.trim()),
+      priceUpdatedAt: unitPrice == null ? const Value.absent() : Value(now ?? DateTime.now()),
+    ),
+  );
 
   /// Cập nhật giá vàng một đơn vị cho mọi tài sản vàng cùng đơn vị. Trả số tài sản đã cập nhật.
   Future<int> updateGoldPrice(String unit, int unitPrice, {DateTime? now}) =>
       (update(assets)..where((a) => a.type.equals(assetGold) & a.unit.equals(unit) & a.soldAt.isNull()))
           .write(AssetsCompanion(unitPrice: Value(unitPrice), priceUpdatedAt: Value(now ?? DateTime.now())));
 
-  Future<void> removeAsset(String id, {DateTime? now}) => (update(assets)..where((a) => a.id.equals(id)))
-      .write(AssetsCompanion(soldAt: Value(now ?? DateTime.now())));
+  Future<void> removeAsset(String id, {DateTime? now}) => (update(
+    assets,
+  )..where((a) => a.id.equals(id))).write(AssetsCompanion(soldAt: Value(now ?? DateTime.now())));
 
   // ---- Sổ: tiết kiệm ngân hàng ----
 
-  Stream<List<Deposit>> watchDeposits() => (select(deposits)
-        ..orderBy([(d) => OrderingTerm.asc(d.closedAt.isNotNull()), (d) => OrderingTerm.asc(d.startDate)]))
-      .watch();
+  Stream<List<Deposit>> watchDeposits() =>
+      (select(
+            deposits,
+          )..orderBy([(d) => OrderingTerm.asc(d.closedAt.isNotNull()), (d) => OrderingTerm.asc(d.startDate)]))
+          .watch();
 
   Future<String> addDeposit({
     required String bank,
@@ -630,23 +686,28 @@ class AppDatabase extends _$AppDatabase {
     String note = '',
     DateTime? now,
   }) async {
-    if (principal <= 0 || ratePercent < 0 || termMonths <= 0) throw ArgumentError('sổ tiết kiệm không hợp lệ');
+    if (principal <= 0 || ratePercent < 0 || termMonths <= 0) {
+      throw ArgumentError('sổ tiết kiệm không hợp lệ');
+    }
     final id = _newId();
-    await into(deposits).insert(DepositsCompanion.insert(
-      id: id,
-      bank: bank.trim(),
-      principal: principal,
-      ratePercent: ratePercent,
-      termMonths: termMonths,
-      startDate: startDate,
-      note: Value(note.trim()),
-      createdAt: now ?? DateTime.now(),
-    ));
+    await into(deposits).insert(
+      DepositsCompanion.insert(
+        id: id,
+        bank: bank.trim(),
+        principal: principal,
+        ratePercent: ratePercent,
+        termMonths: termMonths,
+        startDate: startDate,
+        note: Value(note.trim()),
+        createdAt: now ?? DateTime.now(),
+      ),
+    );
     return id;
   }
 
-  Future<void> closeDeposit(String id, {DateTime? now}) =>
-      (update(deposits)..where((d) => d.id.equals(id))).write(DepositsCompanion(closedAt: Value(now ?? DateTime.now())));
+  Future<void> closeDeposit(String id, {DateTime? now}) => (update(
+    deposits,
+  )..where((d) => d.id.equals(id))).write(DepositsCompanion(closedAt: Value(now ?? DateTime.now())));
 
   Future<void> deleteDeposit(String id) => (delete(deposits)..where((d) => d.id.equals(id))).go();
 
@@ -658,13 +719,16 @@ class AppDatabase extends _$AppDatabase {
       ..addColumns([paid])
       ..groupBy([loans.id])
       ..orderBy([OrderingTerm.asc(loans.closedAt.isNotNull()), OrderingTerm.desc(loans.date)]);
-    return q.watch().map((rows) => [for (final r in rows) LoanWithRemaining(r.readTable(loans), r.read(paid) ?? 0)]);
+    return q.watch().map(
+      (rows) => [for (final r in rows) LoanWithRemaining(r.readTable(loans), r.read(paid) ?? 0)],
+    );
   }
 
-  Stream<List<LoanPayment>> watchLoanPayments(String loanId) => (select(loanPayments)
-        ..where((p) => p.loanId.equals(loanId))
-        ..orderBy([(p) => OrderingTerm.desc(p.date)]))
-      .watch();
+  Stream<List<LoanPayment>> watchLoanPayments(String loanId) =>
+      (select(loanPayments)
+            ..where((p) => p.loanId.equals(loanId))
+            ..orderBy([(p) => OrderingTerm.desc(p.date)]))
+          .watch();
 
   Future<String> addLoan({
     required String person,
@@ -677,16 +741,18 @@ class AppDatabase extends _$AppDatabase {
   }) async {
     if (person.trim().isEmpty || amount <= 0) throw ArgumentError('khoản vay không hợp lệ');
     final id = _newId();
-    await into(loans).insert(LoansCompanion.insert(
-      id: id,
-      person: person.trim(),
-      lent: lent,
-      amount: amount,
-      date: date,
-      dueDate: Value(dueDate),
-      note: Value(note.trim()),
-      createdAt: now ?? DateTime.now(),
-    ));
+    await into(loans).insert(
+      LoansCompanion.insert(
+        id: id,
+        person: person.trim(),
+        lent: lent,
+        amount: amount,
+        date: date,
+        dueDate: Value(dueDate),
+        note: Value(note.trim()),
+        createdAt: now ?? DateTime.now(),
+      ),
+    );
     return id;
   }
 
@@ -695,14 +761,16 @@ class AppDatabase extends _$AppDatabase {
     if (amount <= 0) throw ArgumentError.value(amount, 'amount');
     final d = date ?? DateTime.now();
     await transaction(() async {
-      await into(loanPayments)
-          .insert(LoanPaymentsCompanion.insert(id: _newId(), loanId: loanId, amount: amount, date: d));
+      await into(
+        loanPayments,
+      ).insert(LoanPaymentsCompanion.insert(id: _newId(), loanId: loanId, amount: amount, date: d));
       final loan = await (select(loans)..where((l) => l.id.equals(loanId))).getSingle();
       final sum = loanPayments.amount.sum();
-      final row = await (selectOnly(loanPayments)
-            ..addColumns([sum])
-            ..where(loanPayments.loanId.equals(loanId)))
-          .getSingle();
+      final row =
+          await (selectOnly(loanPayments)
+                ..addColumns([sum])
+                ..where(loanPayments.loanId.equals(loanId)))
+              .getSingle();
       if ((row.read(sum) ?? 0) >= loan.amount && loan.closedAt == null) {
         await (update(loans)..where((l) => l.id.equals(loanId))).write(LoansCompanion(closedAt: Value(d)));
       }
@@ -710,14 +778,15 @@ class AppDatabase extends _$AppDatabase {
   }
 
   Future<void> deleteLoan(String id) => transaction(() async {
-        await (delete(loanPayments)..where((p) => p.loanId.equals(id))).go();
-        await (delete(loans)..where((l) => l.id.equals(id))).go();
-      });
+    await (delete(loanPayments)..where((p) => p.loanId.equals(id))).go();
+    await (delete(loans)..where((l) => l.id.equals(id))).go();
+  });
 
   // ---- Sổ: hiếu hỷ ----
 
-  Stream<List<Gift>> watchGifts() =>
-      (select(gifts)..orderBy([(g) => OrderingTerm.desc(g.date), (g) => OrderingTerm.desc(g.createdAt)])).watch();
+  Stream<List<Gift>> watchGifts() => (select(
+    gifts,
+  )..orderBy([(g) => OrderingTerm.desc(g.date), (g) => OrderingTerm.desc(g.createdAt)])).watch();
 
   /// [alsoTransaction]: ghi luôn vào thu chi (đi -> chi Hiếu hỷ, nhận -> Thu khác).
   Future<String> addGift({
@@ -744,17 +813,19 @@ class AppDatabase extends _$AppDatabase {
         );
       }
       final id = _newId();
-      await into(gifts).insert(GiftsCompanion.insert(
-        id: id,
-        person: person.trim(),
-        event: event,
-        given: given,
-        amount: amount,
-        date: date,
-        note: Value(note.trim()),
-        transactionId: Value(txId),
-        createdAt: now ?? DateTime.now(),
-      ));
+      await into(gifts).insert(
+        GiftsCompanion.insert(
+          id: id,
+          person: person.trim(),
+          event: event,
+          given: given,
+          amount: amount,
+          date: date,
+          note: Value(note.trim()),
+          transactionId: Value(txId),
+          createdAt: now ?? DateTime.now(),
+        ),
+      );
       return id;
     });
   }
@@ -763,86 +834,97 @@ class AppDatabase extends _$AppDatabase {
   Future<Gift?> lastGiftFrom(String person) async {
     final key = foldVi(person);
     if (key.isEmpty) return null;
-    final rows = await (select(gifts)
-          ..where((g) => g.given.equals(false))
-          ..orderBy([(g) => OrderingTerm.desc(g.date)]))
-        .get();
+    final rows =
+        await (select(gifts)
+              ..where((g) => g.given.equals(false))
+              ..orderBy([(g) => OrderingTerm.desc(g.date)]))
+            .get();
     return rows.where((g) => foldVi(g.person) == key).firstOrNull;
   }
 
   Future<void> deleteGift(String id) => transaction(() async {
-        final g = await (select(gifts)..where((x) => x.id.equals(id))).getSingleOrNull();
-        if (g?.transactionId != null) await softDelete(g!.transactionId!);
-        await (delete(gifts)..where((x) => x.id.equals(id))).go();
-      });
+    final g = await (select(gifts)..where((x) => x.id.equals(id))).getSingleOrNull();
+    if (g?.transactionId != null) await softDelete(g!.transactionId!);
+    await (delete(gifts)..where((x) => x.id.equals(id))).go();
+  });
 
   // ---- Sổ: mục tiêu, quỹ khẩn cấp ----
 
-  Stream<List<Goal>> watchGoals() => (select(goals)
-        ..orderBy([(g) => OrderingTerm.desc(g.emergency), (g) => OrderingTerm.asc(g.createdAt)]))
-      .watch();
+  Stream<List<Goal>> watchGoals() => (select(
+    goals,
+  )..orderBy([(g) => OrderingTerm.desc(g.emergency), (g) => OrderingTerm.asc(g.createdAt)])).watch();
 
-  Future<String> addGoal({required String name, required int target, int saved = 0, bool emergency = false, DateTime? now}) {
+  Future<String> addGoal({
+    required String name,
+    required int target,
+    int saved = 0,
+    bool emergency = false,
+    DateTime? now,
+  }) {
     if (name.trim().isEmpty || target <= 0) throw ArgumentError('mục tiêu không hợp lệ');
     return transaction(() async {
       if (emergency) await update(goals).write(const GoalsCompanion(emergency: Value(false)));
       final id = _newId();
-      await into(goals).insert(GoalsCompanion.insert(
-        id: id,
-        name: name.trim(),
-        target: target,
-        saved: Value(saved),
-        emergency: Value(emergency),
-        createdAt: now ?? DateTime.now(),
-      ));
+      await into(goals).insert(
+        GoalsCompanion.insert(
+          id: id,
+          name: name.trim(),
+          target: target,
+          saved: Value(saved),
+          emergency: Value(emergency),
+          createdAt: now ?? DateTime.now(),
+        ),
+      );
       return id;
     });
   }
 
   Future<void> addToGoal(String id, int amount) => customUpdate(
-        'UPDATE goals SET saved = MAX(0, saved + ?) WHERE id = ?',
-        variables: [Variable.withInt(amount), Variable.withString(id)],
-        updates: {goals},
-      );
+    'UPDATE goals SET saved = MAX(0, saved + ?) WHERE id = ?',
+    variables: [Variable.withInt(amount), Variable.withString(id)],
+    updates: {goals},
+  );
 
   Future<void> updateGoal(String id, {String? name, int? target}) =>
-      (update(goals)..where((g) => g.id.equals(id))).write(GoalsCompanion(
-        name: name == null ? const Value.absent() : Value(name.trim()),
-        target: target == null ? const Value.absent() : Value(target),
-      ));
+      (update(goals)..where((g) => g.id.equals(id))).write(
+        GoalsCompanion(
+          name: name == null ? const Value.absent() : Value(name.trim()),
+          target: target == null ? const Value.absent() : Value(target),
+        ),
+      );
 
   Future<void> deleteGoal(String id) => (delete(goals)..where((g) => g.id.equals(id))).go();
 
-  /// Chi trung bình mỗi tháng của 3 tháng đủ trước [now].
+  /// Chi trung bình mỗi tháng của 3 tháng đủ trước [now], chỉ chia cho số tháng có ghi chép
+  /// (người mới dùng 1 tháng thì lấy đúng tháng đó).
   Future<int> avgMonthlyExpense(DateTime now) async {
-    final from = DateTime(now.year, now.month - 3);
-    final to = DateTime(now.year, now.month);
-    final sum = transactions.amount.sum();
-    final row = await (selectOnly(transactions)
-          ..addColumns([sum])
-          ..where(transactions.deletedAt.isNull() &
-              transactions.kind.equals(kindExpense) &
-              transactions.occurredAt.isBiggerOrEqualValue(from) &
-              transactions.occurredAt.isSmallerThanValue(to)))
-        .getSingle();
-    return (row.read(sum) ?? 0) ~/ 3;
+    var total = 0, months = 0;
+    for (var i = 1; i <= 3; i++) {
+      final m = DateTime(now.year, now.month - i);
+      final t = await monthTotals(m);
+      if (t.expense > 0) {
+        total += t.expense;
+        months++;
+      }
+    }
+    return months == 0 ? 0 : total ~/ months;
   }
 
   // ---- Chờ xác nhận ----
 
-  Stream<List<Pending>> watchPendings() => (select(pendings)
-        ..orderBy([(p) => OrderingTerm.desc(p.occurredAt)]))
-      .watch();
+  Stream<List<Pending>> watchPendings() =>
+      (select(pendings)..orderBy([(p) => OrderingTerm.desc(p.occurredAt)])).watch();
 
   /// Danh mục người dùng đã chọn lần gần nhất cho cùng ghi chú (học theo lựa chọn, trên máy).
   Future<String?> categoryForNote(String note, int kind) async {
     final n = note.trim().toLowerCase();
     if (n.isEmpty) return null;
-    final row = await (select(transactions)
-          ..where((t) => t.deletedAt.isNull() & t.kind.equals(kind) & t.note.lower().equals(n))
-          ..orderBy([(t) => OrderingTerm.desc(t.createdAt)])
-          ..limit(1))
-        .getSingleOrNull();
+    final row =
+        await (select(transactions)
+              ..where((t) => t.deletedAt.isNull() & t.kind.equals(kind) & t.note.lower().equals(n))
+              ..orderBy([(t) => OrderingTerm.desc(t.createdAt)])
+              ..limit(1))
+            .getSingleOrNull();
     return row?.categoryId;
   }
 
@@ -852,7 +934,9 @@ class AppDatabase extends _$AppDatabase {
     if (learned != null) return learned;
     final code = suggestCategoryCode(note);
     if (code != null) {
-      final c = await (select(categories)..where((c) => c.code.equals(code) & c.kind.equals(kind))).getSingleOrNull();
+      final c = await (select(
+        categories,
+      )..where((c) => c.code.equals(code) & c.kind.equals(kind))).getSingleOrNull();
       if (c != null) return c.id;
     }
     return kind == kindExpense ? 'seed_other' : 'seed_otherIn';
@@ -860,7 +944,10 @@ class AppDatabase extends _$AppDatabase {
 
   /// Đọc một hoặc nhiều tin dán vào; tin là giao dịch thì thêm vào Chờ xác nhận.
   /// Bỏ tin trùng (cùng số tiền, chiều, thời điểm với khoản đã ghi hoặc đang chờ).
-  Future<({int added, int duplicate, int rejected})> addPendingsFromText(String pasted, {DateTime? now}) async {
+  Future<({int added, int duplicate, int rejected})> addPendingsFromText(
+    String pasted, {
+    DateTime? now,
+  }) async {
     final t = now ?? DateTime.now();
     var added = 0, dup = 0, rej = 0;
     for (final msg in splitMessages(pasted)) {
@@ -872,43 +959,55 @@ class AppDatabase extends _$AppDatabase {
       final kind = p.income! ? kindIncome : kindExpense;
       final when = p.time ?? t;
       bool same(DateTime a) => a.difference(when).inMinutes.abs() < 1;
-      final txs = await (select(transactions)
-            ..where((x) => x.deletedAt.isNull() & x.amount.equals(p.amount!) & x.kind.equals(kind)))
-          .get();
-      final pend = await (select(pendings)..where((x) => x.amount.equals(p.amount!) & x.kind.equals(kind))).get();
+      final txs = await (select(
+        transactions,
+      )..where((x) => x.deletedAt.isNull() & x.amount.equals(p.amount!) & x.kind.equals(kind))).get();
+      final pend = await (select(
+        pendings,
+      )..where((x) => x.amount.equals(p.amount!) & x.kind.equals(kind))).get();
       if (p.time != null && (txs.any((x) => same(x.occurredAt)) || pend.any((x) => same(x.occurredAt)))) {
         dup++;
         continue;
       }
       final note = (p.content ?? '').trim();
-      await into(pendings).insert(PendingsCompanion.insert(
-        id: _newId(),
-        amount: p.amount!,
-        kind: kind,
-        categoryId: await suggestCategoryId(note, kind),
-        note: Value(note.length > 120 ? note.substring(0, 120) : note),
-        occurredAt: when,
-        createdAt: t,
-      ));
+      await into(pendings).insert(
+        PendingsCompanion.insert(
+          id: _newId(),
+          amount: p.amount!,
+          kind: kind,
+          categoryId: await suggestCategoryId(note, kind),
+          note: Value(note.length > 120 ? note.substring(0, 120) : note),
+          occurredAt: when,
+          createdAt: t,
+        ),
+      );
       added++;
     }
     return (added: added, duplicate: dup, rejected: rej);
   }
 
   Future<void> updatePending(String id, {String? categoryId, String? note}) =>
-      (update(pendings)..where((p) => p.id.equals(id))).write(PendingsCompanion(
-        categoryId: categoryId == null ? const Value.absent() : Value(categoryId),
-        note: note == null ? const Value.absent() : Value(note.trim()),
-      ));
+      (update(pendings)..where((p) => p.id.equals(id))).write(
+        PendingsCompanion(
+          categoryId: categoryId == null ? const Value.absent() : Value(categoryId),
+          note: note == null ? const Value.absent() : Value(note.trim()),
+        ),
+      );
 
   /// Ghi khoản chờ thành giao dịch (giữ thời điểm trong tin) rồi xoá khỏi danh sách chờ.
   Future<String> confirmPending(String id, {DateTime? now}) => transaction(() async {
-        final p = await (select(pendings)..where((x) => x.id.equals(id))).getSingle();
-        final txId = await addTransaction(
-            amount: p.amount, kind: p.kind, categoryId: p.categoryId, note: p.note, occurredAt: p.occurredAt, now: now);
-        await (delete(pendings)..where((x) => x.id.equals(id))).go();
-        return txId;
-      });
+    final p = await (select(pendings)..where((x) => x.id.equals(id))).getSingle();
+    final txId = await addTransaction(
+      amount: p.amount,
+      kind: p.kind,
+      categoryId: p.categoryId,
+      note: p.note,
+      occurredAt: p.occurredAt,
+      now: now,
+    );
+    await (delete(pendings)..where((x) => x.id.equals(id))).go();
+    return txId;
+  });
 
   Future<void> dismissPending(String id) => (delete(pendings)..where((x) => x.id.equals(id))).go();
 
@@ -918,23 +1017,25 @@ class AppDatabase extends _$AppDatabase {
   /// nhiều lần nhất trước, tối đa [limit].
   Future<List<QuickTemplate>> suggestTemplates({DateTime? now, int limit = 8}) async {
     final t = now ?? DateTime.now();
-    final rows = await (select(transactions)
-          ..where((x) =>
-              x.deletedAt.isNull() &
-              x.note.equals('').not() &
-              x.occurredAt.isBiggerOrEqualValue(t.subtract(const Duration(days: 90))))
-          ..orderBy([(x) => OrderingTerm.desc(x.occurredAt)]))
-        .get();
+    final rows =
+        await (select(transactions)
+              ..where(
+                (x) =>
+                    x.deletedAt.isNull() &
+                    x.note.equals('').not() &
+                    x.occurredAt.isBiggerOrEqualValue(t.subtract(const Duration(days: 90))),
+              )
+              ..orderBy([(x) => OrderingTerm.desc(x.occurredAt)]))
+            .get();
     final counts = <String, int>{};
     final first = <String, QuickTemplate>{};
     for (final r in rows) {
       final key = '${r.kind}|${r.amount}|${r.categoryId}|${r.note.toLowerCase()}';
       counts[key] = (counts[key] ?? 0) + 1;
-      first.putIfAbsent(key, () => QuickTemplate(
-          note: r.note,
-          amount: r.amount,
-          kind: r.kind,
-          categoryId: r.categoryId));
+      first.putIfAbsent(
+        key,
+        () => QuickTemplate(note: r.note, amount: r.amount, kind: r.kind, categoryId: r.categoryId),
+      );
     }
     final keys = counts.keys.where((k) => counts[k]! >= 2).toList()
       ..sort((a, b) => counts[b]!.compareTo(counts[a]!));
@@ -949,21 +1050,17 @@ class AppDatabase extends _$AppDatabase {
         ),
       );
 
-  Future<void> restore(String id, {DateTime? now}) =>
-      (update(transactions)..where((t) => t.id.equals(id))).write(
-        TransactionsCompanion(
-          deletedAt: const Value(null),
-          updatedAt: Value(now ?? DateTime.now()),
-        ),
-      );
+  Future<void> restore(String id, {DateTime? now}) => (update(transactions)..where((t) => t.id.equals(id)))
+      .write(TransactionsCompanion(deletedAt: const Value(null), updatedAt: Value(now ?? DateTime.now())));
 
   /// Danh mục dùng gần nhất cho [kind] (mặc định khi mở Nhập nhanh), null nếu chưa có.
   Future<String?> lastCategoryId(int kind) async {
-    final row = await (select(transactions)
-          ..where((t) => t.kind.equals(kind) & t.deletedAt.isNull())
-          ..orderBy([(t) => OrderingTerm.desc(t.createdAt)])
-          ..limit(1))
-        .getSingleOrNull();
+    final row =
+        await (select(transactions)
+              ..where((t) => t.kind.equals(kind) & t.deletedAt.isNull())
+              ..orderBy([(t) => OrderingTerm.desc(t.createdAt)])
+              ..limit(1))
+            .getSingleOrNull();
     return row?.categoryId;
   }
 
@@ -972,8 +1069,11 @@ class AppDatabase extends _$AppDatabase {
     return row?.value;
   }
 
-  Future<void> setSetting(String key, String value) => into(appSettings)
-      .insertOnConflictUpdate(AppSettingsCompanion.insert(key: key, value: value));
+  Stream<String?> watchSetting(String key) =>
+      (select(appSettings)..where((s) => s.key.equals(key))).watchSingleOrNull().map((r) => r?.value);
+
+  Future<void> setSetting(String key, String value) =>
+      into(appSettings).insertOnConflictUpdate(AppSettingsCompanion.insert(key: key, value: value));
 
   Future<Map<String, String>> allSettings() async {
     final rows = await select(appSettings).get();

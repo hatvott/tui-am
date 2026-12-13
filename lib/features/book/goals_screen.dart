@@ -46,44 +46,66 @@ class GoalsScreen extends ConsumerWidget {
                 child: Card(
                   child: Padding(
                     padding: const EdgeInsets.all(16),
-                    child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
-                      Row(children: [
-                        Expanded(
-                          child: Text(g.emergency ? '${l.emergencyFund} · ${g.name}' : g.name,
-                              style: const TextStyle(fontSize: 17, fontWeight: FontWeight.w700)),
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.stretch,
+                      children: [
+                        Row(
+                          children: [
+                            Expanded(
+                              child: Text(
+                                g.emergency ? '${l.emergencyFund} · ${g.name}' : g.name,
+                                style: const TextStyle(fontSize: 17, fontWeight: FontWeight.w700),
+                              ),
+                            ),
+                            Text(
+                              g.emergency && emergencyMonths(g.saved, avg) != null
+                                  ? l.emergencyMonths(
+                                      emergencyMonths(g.saved, avg)!.toString().replaceAll('.', ','),
+                                    )
+                                  : l.goalProgress(
+                                      formatDong(g.saved, locale: locale).replaceAll('đ', ''),
+                                      money(g.target),
+                                    ),
+                              style: TextStyle(color: c.mute, fontFeatures: tabular),
+                            ),
+                          ],
                         ),
-                        Text(
-                          g.emergency && emergencyMonths(g.saved, avg) != null
-                              ? l.emergencyMonths(emergencyMonths(g.saved, avg)!.toString().replaceAll('.', ','))
-                              : l.goalProgress(formatDong(g.saved, locale: locale).replaceAll('đ', ''), money(g.target)),
-                          style: TextStyle(color: c.mute, fontFeatures: tabular),
+                        const SizedBox(height: 8),
+                        Meter(
+                          value: g.emergency && emergencyMonths(g.saved, avg) != null
+                              ? emergencyMonths(g.saved, avg)! / 6
+                              : g.saved / g.target,
+                          color: g.emergency ? c.thu : null,
+                          height: 12,
                         ),
-                      ]),
-                      const SizedBox(height: 8),
-                      Meter(value: g.saved / g.target, color: g.emergency ? c.thu : null, height: 12),
-                      const SizedBox(height: 4),
-                      Row(children: [
-                        Expanded(
-                          child: Text(money(g.saved),
-                              style: const TextStyle(fontWeight: FontWeight.w800, fontFeatures: tabular)),
+                        const SizedBox(height: 4),
+                        Row(
+                          children: [
+                            Expanded(
+                              child: Text(
+                                money(g.saved),
+                                style: const TextStyle(fontWeight: FontWeight.w800, fontFeatures: tabular),
+                              ),
+                            ),
+                            TextButton(
+                              onPressed: () async {
+                                final v = await askAmount(context, title: l.withdraw);
+                                if (v != null && v > 0) await db.addToGoal(g.id, -v);
+                              },
+                              child: Text(l.withdraw),
+                            ),
+                            FilledButton(
+                              style: FilledButton.styleFrom(minimumSize: const Size(0, 44)),
+                              onPressed: () async {
+                                final v = await askAmount(context, title: l.addMoney);
+                                if (v != null && v > 0) await db.addToGoal(g.id, v);
+                              },
+                              child: Text(l.addMoney),
+                            ),
+                          ],
                         ),
-                        TextButton(
-                          onPressed: () async {
-                            final v = await askAmount(context, title: l.withdraw);
-                            if (v != null && v > 0) await db.addToGoal(g.id, -v);
-                          },
-                          child: Text(l.withdraw),
-                        ),
-                        FilledButton(
-                          style: FilledButton.styleFrom(minimumSize: const Size(0, 44)),
-                          onPressed: () async {
-                            final v = await askAmount(context, title: l.addMoney);
-                            if (v != null && v > 0) await db.addToGoal(g.id, v);
-                          },
-                          child: Text(l.addMoney),
-                        ),
-                      ]),
-                    ]),
+                      ],
+                    ),
                   ),
                 ),
               ),
@@ -93,7 +115,12 @@ class GoalsScreen extends ConsumerWidget {
     );
   }
 
-  Future<void> _form(BuildContext context, WidgetRef ref, {required bool suggestEmergency, required int avg}) {
+  Future<void> _form(
+    BuildContext context,
+    WidgetRef ref, {
+    required bool suggestEmergency,
+    required int avg,
+  }) {
     final l = AppL10n.of(context);
     var emergency = suggestEmergency;
     final name = TextEditingController(text: suggestEmergency ? l.emergencyFund : '');
@@ -103,13 +130,20 @@ class GoalsScreen extends ConsumerWidget {
       context,
       title: l.addGoal,
       canSave: () => name.text.trim().isNotEmpty && (parseAmount(target.text) ?? 0) > 0,
-      onSave: () => ref.read(databaseProvider).addGoal(
-          name: name.text,
-          target: parseAmount(target.text)!,
-          saved: parseAmount(saved.text) ?? 0,
-          emergency: emergency),
+      onSave: () => ref
+          .read(databaseProvider)
+          .addGoal(
+            name: name.text,
+            target: parseAmount(target.text)!,
+            saved: parseAmount(saved.text) ?? 0,
+            emergency: emergency,
+          ),
       fields: (ctx, setState) => [
-        TextField(controller: name, decoration: InputDecoration(labelText: l.goalName), onChanged: (_) => setState(() {})),
+        TextField(
+          controller: name,
+          decoration: InputDecoration(labelText: l.goalName),
+          onChanged: (_) => setState(() {}),
+        ),
         MoneyField(controller: target, label: l.goalTarget, onChanged: () => setState(() {})),
         MoneyField(controller: saved, label: l.goalSaved, onChanged: () => setState(() {})),
         SwitchListTile(

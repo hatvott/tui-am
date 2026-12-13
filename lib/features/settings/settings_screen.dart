@@ -5,6 +5,8 @@ import '../../core/prefs.dart';
 import '../../core/theme.dart';
 import '../../l10n/app_localizations.dart';
 import '../../providers.dart';
+import '../about/data_screen.dart';
+import '../backup/backup_screen.dart';
 import '../budget/budget_screen.dart';
 import '../categories/categories_screen.dart';
 import 'recurring_screen.dart';
@@ -20,30 +22,30 @@ class SettingsScreen extends ConsumerWidget {
     final c = context.colors;
 
     Widget section(String title, Widget child) => Padding(
-          padding: const EdgeInsets.only(bottom: 20),
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              Text(title, style: Theme.of(context).textTheme.titleMedium),
-              const SizedBox(height: 8),
-              child,
-            ],
-          ),
-        );
+      padding: const EdgeInsets.only(bottom: 20),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Text(title, style: Theme.of(context).textTheme.titleMedium),
+          const SizedBox(height: 8),
+          child,
+        ],
+      ),
+    );
 
     Widget choices<T>(List<(T, String)> items, T current, void Function(T) onPick) => Wrap(
-          spacing: 8,
-          runSpacing: 8,
-          children: [
-            for (final it in items)
-              ChoiceChip(
-                selected: it.$1 == current,
-                showCheckmark: false,
-                label: Text(it.$2),
-                onSelected: (_) => onPick(it.$1),
-              ),
-          ],
-        );
+      spacing: 8,
+      runSpacing: 8,
+      children: [
+        for (final it in items)
+          ChoiceChip(
+            selected: it.$1 == current,
+            showCheckmark: false,
+            label: Text(it.$2),
+            onSelected: (_) => onPick(it.$1),
+          ),
+      ],
+    );
 
     return Scaffold(
       appBar: AppBar(title: Text(l.settings)),
@@ -74,7 +76,11 @@ class SettingsScreen extends ConsumerWidget {
             section(
               l.textSize,
               choices<double>(
-                [(kTextScales[0], l.textNormal), (kTextScales[1], l.textLarge), (kTextScales[2], l.textXLarge)],
+                [
+                  (kTextScales[0], l.textNormal),
+                  (kTextScales[1], l.textLarge),
+                  (kTextScales[2], l.textXLarge),
+                ],
                 prefs.textScale,
                 n.setTextScale,
               ),
@@ -84,24 +90,42 @@ class SettingsScreen extends ConsumerWidget {
               leading: const Icon(Icons.flag_outlined),
               title: Text(l.budgets),
               trailing: const Icon(Icons.chevron_right),
-              onTap: () => Navigator.of(context)
-                  .push(MaterialPageRoute<void>(builder: (_) => const BudgetScreen())),
+              onTap: () =>
+                  Navigator.of(context).push(MaterialPageRoute<void>(builder: (_) => const BudgetScreen())),
             ),
             ListTile(
               contentPadding: EdgeInsets.zero,
               leading: const Icon(Icons.category_outlined),
               title: Text(l.categories),
               trailing: const Icon(Icons.chevron_right),
-              onTap: () => Navigator.of(context)
-                  .push(MaterialPageRoute<void>(builder: (_) => const CategoriesScreen())),
+              onTap: () => Navigator.of(
+                context,
+              ).push(MaterialPageRoute<void>(builder: (_) => const CategoriesScreen())),
             ),
             ListTile(
               contentPadding: EdgeInsets.zero,
               leading: const Icon(Icons.event_repeat_outlined),
               title: Text(l.recurring),
               trailing: const Icon(Icons.chevron_right),
-              onTap: () => Navigator.of(context)
-                  .push(MaterialPageRoute<void>(builder: (_) => const RecurringScreen())),
+              onTap: () => Navigator.of(
+                context,
+              ).push(MaterialPageRoute<void>(builder: (_) => const RecurringScreen())),
+            ),
+            ListTile(
+              contentPadding: EdgeInsets.zero,
+              leading: const Icon(Icons.backup_outlined),
+              title: Text(l.backupTitle),
+              trailing: const Icon(Icons.chevron_right),
+              onTap: () =>
+                  Navigator.of(context).push(MaterialPageRoute<void>(builder: (_) => const BackupScreen())),
+            ),
+            ListTile(
+              contentPadding: EdgeInsets.zero,
+              leading: const Icon(Icons.verified_user_outlined),
+              title: Text('${l.dataTitle} · ${l.aboutTitle}'),
+              trailing: const Icon(Icons.chevron_right),
+              onTap: () =>
+                  Navigator.of(context).push(MaterialPageRoute<void>(builder: (_) => const DataScreen())),
             ),
             const SizedBox(height: 12),
             Row(

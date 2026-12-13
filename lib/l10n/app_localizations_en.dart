@@ -124,8 +124,7 @@ class AppL10nEn extends AppL10n {
   String get setupTitle => 'Set a 4-digit code';
 
   @override
-  String get setupSubtitle =>
-      'Used when Face ID or fingerprint is unavailable. Remember it.';
+  String get setupSubtitle => 'Used when Face ID or fingerprint is unavailable. Remember it.';
 
   @override
   String get setupConfirmTitle => 'Enter the code again';
@@ -173,8 +172,7 @@ class AppL10nEn extends AppL10n {
   String get textXLarge => 'Extra large';
 
   @override
-  String get privacyNote =>
-      'Your data is encrypted and stored only on this device.';
+  String get privacyNote => 'Your data is encrypted and stored only on this device.';
 
   @override
   String get dbErrorTitle => 'Cannot open your data';
@@ -309,8 +307,7 @@ class AppL10nEn extends AppL10n {
   }
 
   @override
-  String get setBudgetCta =>
-      'Set a monthly limit to see how much you can spend each day.';
+  String get setBudgetCta => 'Set a monthly limit to see how much you can spend each day.';
 
   @override
   String get setBudget => 'Set a limit';
@@ -510,8 +507,7 @@ class AppL10nEn extends AppL10n {
   String get pasteFromClipboard => 'Paste from clipboard';
 
   @override
-  String get pasteHint =>
-      'Paste one or more balance messages, separated by a blank line.';
+  String get pasteHint => 'Paste one or more balance messages, separated by a blank line.';
 
   @override
   String get readMessages => 'Read';
@@ -597,8 +593,7 @@ class AppL10nEn extends AppL10n {
   String get setAsEmergency => 'This is the emergency fund';
 
   @override
-  String get goalsEmpty =>
-      'Set goals like a motorbike, school fees, a trip, or an emergency fund.';
+  String get goalsEmpty => 'Set goals like a motorbike, school fees, a trip, or an emergency fund.';
 
   @override
   String get assetsTitle => 'Gold, land';
@@ -661,8 +656,7 @@ class AppL10nEn extends AppL10n {
       'Prices are what you enter, for reference only. The app does not fetch prices.';
 
   @override
-  String get assetsEmpty =>
-      'Add gold, land or a house to see your family\'s net worth.';
+  String get assetsEmpty => 'Add gold, land or a house to see your family\'s net worth.';
 
   @override
   String get sold => 'Sold, remove';
@@ -710,8 +704,7 @@ class AppL10nEn extends AppL10n {
   }
 
   @override
-  String get depositsEmpty =>
-      'Add a deposit to track its maturity date and expected interest.';
+  String get depositsEmpty => 'Add a deposit to track its maturity date and expected interest.';
 
   @override
   String get loansTitle => 'Loans';
@@ -764,8 +757,7 @@ class AppL10nEn extends AppL10n {
   String get overdue => 'Overdue';
 
   @override
-  String get loansEmpty =>
-      'Record money lent or borrowed so nothing is forgotten.';
+  String get loansEmpty => 'Record money lent or borrowed so nothing is forgotten.';
 
   @override
   String get loansNote => 'Loans are not counted in monthly income/spending.';
@@ -814,8 +806,7 @@ class AppL10nEn extends AppL10n {
   }
 
   @override
-  String get giftsEmpty =>
-      'Record gifts given and received so you know what to give back.';
+  String get giftsEmpty => 'Record gifts given and received so you know what to give back.';
 
   @override
   String get searchByName => 'Search by name';
@@ -826,5 +817,101 @@ class AppL10nEn extends AppL10n {
   @override
   String depositLine(String rate, String term, String date) {
     return '$rate%/yr · $term months · from $date';
+  }
+
+  @override
+  String get budgetsShort => 'Limits';
+
+  @override
+  String get backupTitle => 'Backup, restore';
+
+  @override
+  String get backupIntro =>
+      'The backup file is encrypted with a password you choose. You decide where to keep it. Without the password the file cannot be opened.';
+
+  @override
+  String get backupPassword => 'File password (at least 6 characters)';
+
+  @override
+  String get backupPassword2 => 'Repeat password';
+
+  @override
+  String get createBackup => 'Create and share backup';
+
+  @override
+  String lastBackup(String date) {
+    return 'Last backup: $date';
+  }
+
+  @override
+  String get neverBackup => 'No backup yet';
+
+  @override
+  String get restoreTitle => 'Restore from file';
+
+  @override
+  String get restorePick => 'Choose backup file';
+
+  @override
+  String get restorePasswordAsk => 'File password';
+
+  @override
+  String restoreConfirm(int count, String date) {
+    return 'The file has $count entries, latest on $date. All data on this phone will be replaced.';
+  }
+
+  @override
+  String get restoreDo => 'Restore';
+
+  @override
+  String get restoreDone => 'Data restored';
+
+  @override
+  String get errWrongPassword => 'Wrong password or damaged file';
+
+  @override
+  String get errNotBackup => 'This is not a Túi Ấm backup';
+
+  @override
+  String get errNewer => 'This file is from a newer Túi Ấm. Update the app and try again.';
+
+  @override
+  String get passwordMismatch => 'Passwords do not match';
+
+  @override
+  String get backupReminder => 'It\'s been a while since your last backup. Make one so you don\'t lose data.';
+
+  @override
+  String get backupNow => 'Back up now';
+
+  @override
+  String get shareFamily =>
+      'Share with family: send the file and tell them the password separately; they choose Restore from file.';
+
+  @override
+  String get dataTitle => 'Your data';
+
+  @override
+  String get dataOnDevice => 'On this phone only';
+
+  @override
+  String get dataPoints =>
+      '• Data stays on this phone, encrypted with a device key.\n• No account, no server, nothing is sent out.\n• Turn on airplane mode and try: everything still works.\n• Only a backup you choose to share leaves the phone, encrypted with your password.';
+
+  @override
+  String dataCounts(int tx, int cats) {
+    return '$tx entries · $cats categories';
+  }
+
+  @override
+  String get aboutTitle => 'About';
+
+  @override
+  String get aboutBody =>
+      'Túi Ấm helps families record spending quickly, know what\'s left this month and watch savings grow.';
+
+  @override
+  String version(String v) {
+    return 'Version $v';
   }
 }

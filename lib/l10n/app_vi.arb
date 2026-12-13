@@ -556,5 +556,67 @@
         "type": "String"
       }
     }
+  },
+  "budgetsShort": "Hạn mức",
+  "backupTitle": "Sao lưu, khôi phục",
+  "backupIntro": "Tệp sao lưu được mã hoá bằng mật khẩu bạn đặt. Bạn tự chọn nơi cất (Zalo Cloud của mình, Drive, email cho chính mình…). Quên mật khẩu thì không mở được tệp.",
+  "backupPassword": "Mật khẩu tệp (ít nhất 6 ký tự)",
+  "backupPassword2": "Nhập lại mật khẩu",
+  "createBackup": "Tạo và chia sẻ tệp sao lưu",
+  "lastBackup": "Lần sao lưu gần nhất: {date}",
+  "@lastBackup": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "neverBackup": "Chưa sao lưu lần nào",
+  "restoreTitle": "Khôi phục từ tệp",
+  "restorePick": "Chọn tệp sao lưu",
+  "restorePasswordAsk": "Mật khẩu của tệp",
+  "restoreConfirm": "Tệp có {count} khoản, mới nhất ngày {date}. Toàn bộ dữ liệu trên máy này sẽ được thay bằng dữ liệu trong tệp.",
+  "@restoreConfirm": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      },
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "restoreDo": "Khôi phục",
+  "restoreDone": "Đã khôi phục dữ liệu",
+  "errWrongPassword": "Sai mật khẩu hoặc tệp hỏng",
+  "errNotBackup": "Đây không phải tệp sao lưu Túi Ấm",
+  "errNewer": "Tệp tạo từ bản Túi Ấm mới hơn. Cập nhật app rồi thử lại.",
+  "passwordMismatch": "Hai mật khẩu không khớp",
+  "backupReminder": "Đã lâu chưa sao lưu. Tạo tệp sao lưu để không mất dữ liệu khi đổi hay mất máy.",
+  "backupNow": "Sao lưu ngay",
+  "shareFamily": "Dùng chung với người nhà: gửi tệp và báo mật khẩu riêng (gọi điện, nói trực tiếp); người nhận mở Khôi phục từ tệp.",
+  "dataTitle": "Dữ liệu của bạn",
+  "dataOnDevice": "Chỉ trên máy",
+  "dataPoints": "• Dữ liệu lưu trên máy này, mã hoá bằng khoá riêng của máy.\n• App không có tài khoản, không có máy chủ, không gửi dữ liệu đi.\n• Bật chế độ máy bay rồi dùng thử: mọi chức năng vẫn chạy.\n• Chỉ khi bạn bấm chia sẻ tệp sao lưu, tệp mới rời máy, và đã được mã hoá bằng mật khẩu.",
+  "dataCounts": "{tx} khoản thu chi · {cats} danh mục",
+  "@dataCounts": {
+    "placeholders": {
+      "tx": {
+        "type": "int"
+      },
+      "cats": {
+        "type": "int"
+      }
+    }
+  },
+  "aboutTitle": "Giới thiệu",
+  "aboutBody": "Túi Ấm giúp gia đình ghi thu chi nhanh, biết tháng này còn được tiêu bao nhiêu và thấy tài sản tích luỹ theo thời gian.",
+  "version": "Phiên bản {v}",
+  "@version": {
+    "placeholders": {
+      "v": {
+        "type": "String"
+      }
+    }
   }
 }

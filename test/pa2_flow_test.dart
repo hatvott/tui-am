@@ -35,22 +35,38 @@ void main() {
     final now = DateTime.now();
     final first = DateTime(now.year, now.month, 1, 9);
     await t.runAsync(() async {
-      await db.addTransaction(amount: 45000, kind: kindExpense, categoryId: 'seed_food', note: 'Cà phê', occurredAt: first, now: first);
-      await db.addTransaction(amount: 1000000, kind: kindExpense, categoryId: 'seed_kids', note: 'Học phí', occurredAt: first, now: first);
+      await db.addTransaction(
+        amount: 45000,
+        kind: kindExpense,
+        categoryId: 'seed_food',
+        note: 'Cà phê',
+        occurredAt: first,
+        now: first,
+      );
+      await db.addTransaction(
+        amount: 1000000,
+        kind: kindExpense,
+        categoryId: 'seed_kids',
+        note: 'Học phí',
+        occurredAt: first,
+        now: first,
+      );
       await db.setBudget(null, 10000000);
       await db.setBudget('seed_kids', 1200000);
     });
 
-    await t.pumpWidget(ProviderScope(
-      overrides: [
-        secureStoreProvider.overrideWithValue(MemorySecureStore()),
-        databaseProvider.overrideWithValue(db),
-        initialPrefsProvider.overrideWithValue(const Prefs(languageCode: 'vi')),
-        initialHasPinProvider.overrideWithValue(false),
-        biometricsProvider.overrideWithValue(FakeBiometrics(available: false)),
-      ],
-      child: const TuiAmApp(),
-    ));
+    await t.pumpWidget(
+      ProviderScope(
+        overrides: [
+          secureStoreProvider.overrideWithValue(MemorySecureStore()),
+          databaseProvider.overrideWithValue(db),
+          initialPrefsProvider.overrideWithValue(const Prefs(languageCode: 'vi')),
+          initialHasPinProvider.overrideWithValue(false),
+          biometricsProvider.overrideWithValue(FakeBiometrics(available: false)),
+        ],
+        child: const TuiAmApp(),
+      ),
+    );
     await t.pumpAndSettle();
     await tapKeys(t, '1234');
     await t.pumpAndSettle();
@@ -83,7 +99,9 @@ void main() {
     expect(find.text('50.000đ'), findsWidgets);
     await t.tap(find.text('Lưu thay đổi'));
     await settle(t);
-    final rows = await t.runAsync(() => (db.select(db.transactions)..where((x) => x.note.equals('Cà phê'))).get());
+    final rows = await t.runAsync(
+      () => (db.select(db.transactions)..where((x) => x.note.equals('Cà phê'))).get(),
+    );
     expect(rows!.single.amount, 50000);
 
     // Mở nhập mới: nhóm Con cái báo vượt/còn hạn mức
@@ -120,7 +138,7 @@ void main() {
     // Tab Sổ
     await t.tap(find.bySemanticsLabel('Sổ').first);
     await t.pumpAndSettle();
-    expect(find.text('Hạn mức chi tháng'), findsOneWidget);
+    expect(find.text('Hạn mức'), findsOneWidget);
     expect(find.text('2 nhóm có hạn mức'), findsOneWidget);
 
     await t.pumpWidget(const SizedBox());

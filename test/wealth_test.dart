@@ -32,9 +32,30 @@ void main() {
     tearDown(() => db.close());
 
     test('tài sản: thêm vàng, cập nhật giá vàng cho mọi tài sản cùng loại', () async {
-      await db.addAsset(type: assetGold, name: 'Nhẫn tròn', quantity: 2, unit: 'chi', unitPrice: 8000000, cost: 15000000);
-      await db.addAsset(type: assetGold, name: 'Vàng cưới', quantity: 5, unit: 'chi', unitPrice: 8000000, cost: 30000000);
-      await db.addAsset(type: assetLand, name: 'Đất quê', quantity: 1, unit: '', unitPrice: 800000000, cost: 500000000);
+      await db.addAsset(
+        type: assetGold,
+        name: 'Nhẫn tròn',
+        quantity: 2,
+        unit: 'chi',
+        unitPrice: 8000000,
+        cost: 15000000,
+      );
+      await db.addAsset(
+        type: assetGold,
+        name: 'Vàng cưới',
+        quantity: 5,
+        unit: 'chi',
+        unitPrice: 8000000,
+        cost: 30000000,
+      );
+      await db.addAsset(
+        type: assetLand,
+        name: 'Đất quê',
+        quantity: 1,
+        unit: '',
+        unitPrice: 800000000,
+        cost: 500000000,
+      );
       expect(await db.updateGoldPrice('chi', 8350000, now: DateTime(2026, 12, 13)), 2);
       final a = await db.watchAssets().first;
       expect(a.where((x) => x.type == assetGold).map((x) => x.unitPrice).toSet(), {8350000});
@@ -43,14 +64,24 @@ void main() {
 
     test('sổ tiết kiệm: thêm, tất toán', () async {
       final id = await db.addDeposit(
-          bank: 'Vietcombank', principal: 100000000, ratePercent: 5.5, termMonths: 6, startDate: DateTime(2026, 9, 15));
+        bank: 'Vietcombank',
+        principal: 100000000,
+        ratePercent: 5.5,
+        termMonths: 6,
+        startDate: DateTime(2026, 9, 15),
+      );
       expect((await db.watchDeposits().first).single.bank, 'Vietcombank');
       await db.closeDeposit(id, now: DateTime(2027, 3, 15));
       expect((await db.watchDeposits().first).single.closedAt, DateTime(2027, 3, 15));
     });
 
     test('vay: trả dần đến hết thì đóng', () async {
-      final id = await db.addLoan(person: 'Anh Tuấn', lent: true, amount: 5000000, date: DateTime(2026, 10, 1));
+      final id = await db.addLoan(
+        person: 'Anh Tuấn',
+        lent: true,
+        amount: 5000000,
+        date: DateTime(2026, 10, 1),
+      );
       await db.addLoanPayment(id, 2000000, date: DateTime(2026, 11, 1));
       var l = await db.watchLoans().first;
       expect(l.single.remaining, 3000000);
@@ -61,9 +92,21 @@ void main() {
     });
 
     test('hiếu hỷ: ghi cả vào thu chi, lần trước theo người (không dấu), xoá thì xoá cả giao dịch', () async {
-      await db.addGift(person: 'Lan', event: 'wedding', given: false, amount: 500000, date: DateTime(2025, 5, 1));
+      await db.addGift(
+        person: 'Lan',
+        event: 'wedding',
+        given: false,
+        amount: 500000,
+        date: DateTime(2025, 5, 1),
+      );
       final id = await db.addGift(
-          person: 'Lan', event: 'newborn', given: true, amount: 300000, date: DateTime(2026, 12, 1), alsoTransaction: true);
+        person: 'Lan',
+        event: 'newborn',
+        given: true,
+        amount: 300000,
+        date: DateTime(2026, 12, 1),
+        alsoTransaction: true,
+      );
       final last = await db.lastGiftFrom('lan');
       expect((last!.amount, last.given), (500000, false));
       final tx = await db.watchTransactions().first;
@@ -86,9 +129,17 @@ void main() {
 
     test('chi trung bình 3 tháng đủ trước', () async {
       for (final (m, v) in [(9, 12000000), (10, 15000000), (11, 18000000)]) {
-        await db.addTransaction(amount: v, kind: kindExpense, categoryId: 'seed_food', occurredAt: DateTime(2026, m, 3));
+        await db.addTransaction(
+          amount: v,
+          kind: kindExpense,
+          categoryId: 'seed_food',
+          occurredAt: DateTime(2026, m, 3),
+        );
       }
       expect(await db.avgMonthlyExpense(DateTime(2026, 12, 13)), 15000000);
+      // chỉ có 1 tháng ghi chép trong 3 tháng: lấy đúng tháng đó
+      expect(await db.avgMonthlyExpense(DateTime(2026, 10, 2)), 12000000);
+      expect(await db.avgMonthlyExpense(DateTime(2026, 9, 2)), 0);
     });
   });
 }
