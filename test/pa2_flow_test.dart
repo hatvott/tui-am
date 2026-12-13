@@ -92,8 +92,15 @@ void main() {
     await t.tap(find.bySemanticsLabel('Con cái').last);
     await t.pump();
     expect(find.textContaining('Con cái còn 200.000đ'), findsOneWidget);
-    await t.tap(find.byTooltip('Đóng'));
-    await t.pumpAndSettle();
+    // Ghi 200.000 vào Con cái: chạm mốc 100% hạn mức -> nhắc nhẹ
+    await tapKeys(t, '2');
+    await t.tap(find.text('000').first);
+    await tapKeys(t, '00');
+    await t.pump();
+    expect(find.textContaining('Con cái còn 0đ'), findsOneWidget);
+    await t.tap(find.text('Lưu khoản chi'));
+    await settle(t);
+    expect(find.text('Đã lưu · Con cái đã dùng 100% hạn mức tháng'), findsOneWidget);
 
     // Tìm không dấu ở tab Giao dịch
     await t.tap(find.bySemanticsLabel('Giao dịch').first);

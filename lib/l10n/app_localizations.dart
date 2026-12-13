@@ -990,6 +990,96 @@ abstract class AppL10n {
   /// In vi, this message translates to:
   /// **'Bỏ lọc'**
   String get clearFilter;
+
+  /// No description provided for @pendingTitle.
+  ///
+  /// In vi, this message translates to:
+  /// **'Chờ xác nhận'**
+  String get pendingTitle;
+
+  /// No description provided for @pendingBanner.
+  ///
+  /// In vi, this message translates to:
+  /// **'{count} khoản chờ xác nhận'**
+  String pendingBanner(int count);
+
+  /// No description provided for @view.
+  ///
+  /// In vi, this message translates to:
+  /// **'Xem'**
+  String get view;
+
+  /// No description provided for @pasteBank.
+  ///
+  /// In vi, this message translates to:
+  /// **'Dán tin ngân hàng'**
+  String get pasteBank;
+
+  /// No description provided for @pasteFromClipboard.
+  ///
+  /// In vi, this message translates to:
+  /// **'Dán từ bộ nhớ tạm'**
+  String get pasteFromClipboard;
+
+  /// No description provided for @pasteHint.
+  ///
+  /// In vi, this message translates to:
+  /// **'Dán một hoặc nhiều tin biến động số dư. Mỗi tin cách nhau một dòng trống.'**
+  String get pasteHint;
+
+  /// No description provided for @readMessages.
+  ///
+  /// In vi, this message translates to:
+  /// **'Đọc tin'**
+  String get readMessages;
+
+  /// No description provided for @pasteResult.
+  ///
+  /// In vi, this message translates to:
+  /// **'Nhận {added} khoản · bỏ {skipped} tin trùng hoặc không phải giao dịch'**
+  String pasteResult(int added, int skipped);
+
+  /// No description provided for @confirm.
+  ///
+  /// In vi, this message translates to:
+  /// **'Ghi'**
+  String get confirm;
+
+  /// No description provided for @dismiss.
+  ///
+  /// In vi, this message translates to:
+  /// **'Bỏ'**
+  String get dismiss;
+
+  /// No description provided for @confirmAll.
+  ///
+  /// In vi, this message translates to:
+  /// **'Ghi tất cả'**
+  String get confirmAll;
+
+  /// No description provided for @pendingEmpty.
+  ///
+  /// In vi, this message translates to:
+  /// **'Chưa có khoản nào chờ. Sao chép tin biến động số dư từ SMS hoặc app ngân hàng rồi dán vào đây.'**
+  String get pendingEmpty;
+
+  /// No description provided for @pendingPrivacy.
+  ///
+  /// In vi, this message translates to:
+  /// **'Tin chỉ được đọc trên máy. App không lưu số tài khoản và nguyên văn tin.'**
+  String get pendingPrivacy;
+
+  /// No description provided for @clipboardEmpty.
+  ///
+  /// In vi, this message translates to:
+  /// **'Bộ nhớ tạm đang trống'**
+  String get clipboardEmpty;
+
+  /// No description provided for @budgetNudge.
+  ///
+  /// In vi, this message translates to:
+  /// **'Đã lưu · {name} đã dùng {pct}% hạn mức tháng'**
+  String budgetNudge(String name, int pct);
 }
 
 class _AppL10nDelegate extends LocalizationsDelegate<AppL10n> {

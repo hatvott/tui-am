@@ -8,6 +8,7 @@ import '../../providers.dart';
 import '../../ui/common.dart';
 import '../budget/budget_screen.dart';
 import '../categories/categories_screen.dart';
+import '../pending/pending_screen.dart';
 import '../settings/recurring_screen.dart';
 
 /// Tab Sổ: lối vào các sổ của gia đình. Tài sản ròng, vàng/đất, tiết kiệm, vay, hiếu hỷ, mục tiêu
@@ -30,6 +31,11 @@ class BookScreen extends ConsumerWidget {
           title: l.recurring,
           sub: l.itemCount(recurrings.length),
           onTap: () => push(const RecurringScreen())),
+      _Tile(
+          icon: Icons.inbox_outlined,
+          title: l.pendingTitle,
+          sub: l.itemCount(ref.watch(pendingsProvider).value?.length ?? 0),
+          onTap: () => push(const PendingScreen())),
       _Tile(icon: Icons.paid_outlined, title: l.bookGoldLand, sub: l.comingSoon),
       _Tile(icon: Icons.account_balance_outlined, title: l.bookSavings, sub: l.comingSoon),
       _Tile(icon: Icons.swap_horiz, title: l.bookLoans, sub: l.comingSoon),

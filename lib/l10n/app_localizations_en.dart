@@ -491,4 +491,58 @@ class AppL10nEn extends AppL10n {
 
   @override
   String get clearFilter => 'Clear filter';
+
+  @override
+  String get pendingTitle => 'To confirm';
+
+  @override
+  String pendingBanner(int count) {
+    return '$count entries to confirm';
+  }
+
+  @override
+  String get view => 'View';
+
+  @override
+  String get pasteBank => 'Paste bank message';
+
+  @override
+  String get pasteFromClipboard => 'Paste from clipboard';
+
+  @override
+  String get pasteHint =>
+      'Paste one or more balance messages, separated by a blank line.';
+
+  @override
+  String get readMessages => 'Read';
+
+  @override
+  String pasteResult(int added, int skipped) {
+    return 'Got $added · skipped $skipped duplicates or non-transactions';
+  }
+
+  @override
+  String get confirm => 'Save';
+
+  @override
+  String get dismiss => 'Skip';
+
+  @override
+  String get confirmAll => 'Save all';
+
+  @override
+  String get pendingEmpty =>
+      'Nothing to confirm. Copy a balance message from SMS or your bank app and paste it here.';
+
+  @override
+  String get pendingPrivacy =>
+      'Messages are read on this phone only. Account numbers and the full text are not stored.';
+
+  @override
+  String get clipboardEmpty => 'Clipboard is empty';
+
+  @override
+  String budgetNudge(String name, int pct) {
+    return 'Saved · $name has used $pct% of this month\'s limit';
+  }
 }

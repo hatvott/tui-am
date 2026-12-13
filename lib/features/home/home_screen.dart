@@ -11,6 +11,7 @@ import '../../l10n/app_localizations.dart';
 import '../../providers.dart';
 import '../../ui/common.dart';
 import '../budget/budget_screen.dart';
+import '../pending/pending_screen.dart';
 import '../quick_add/quick_add_screen.dart';
 import '../settings/settings_screen.dart';
 import '../transactions/transaction_tile.dart';
@@ -53,6 +54,7 @@ class HomeScreen extends ConsumerWidget {
     ]..sort((a, b) => a.$2.compareTo(b.$2));
 
     final total = budgets[totalBudgetKey];
+    final pendingCount = ref.watch(pendingsProvider).value?.length ?? 0;
 
     return SafeArea(
       child: ListView(
@@ -87,6 +89,29 @@ class HomeScreen extends ConsumerWidget {
                       ? _Stat(label: l.savedLabel, value: money(totals.balance), color: null)
                       : _Stat(label: l.expense, value: money(-totals.expense), color: c.chi),
                 ),
+                if (pendingCount > 0) ...[
+                  const SizedBox(height: 12),
+                  Material(
+                    color: c.coin.withValues(alpha: 0.28),
+                    borderRadius: BorderRadius.circular(kRadius),
+                    child: InkWell(
+                      borderRadius: BorderRadius.circular(kRadius),
+                      onTap: () => Navigator.of(context)
+                          .push(MaterialPageRoute<void>(builder: (_) => const PendingScreen())),
+                      child: Padding(
+                        padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 14),
+                        child: Row(children: [
+                          const Icon(Icons.inbox_outlined),
+                          const SizedBox(width: 12),
+                          Expanded(
+                              child: Text(l.pendingBanner(pendingCount),
+                                  style: const TextStyle(fontWeight: FontWeight.w700))),
+                          Text(l.view, style: const TextStyle(fontWeight: FontWeight.w700)),
+                        ]),
+                      ),
+                    ),
+                  ),
+                ],
                 if (groups.isNotEmpty) ...[
                   SectionTitle(l.mainGroups,
                       action: TextButton(

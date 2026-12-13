@@ -278,5 +278,47 @@
   },
   "noResults": "Không tìm thấy khoản nào",
   "filterCategory": "Lọc danh mục",
-  "clearFilter": "Bỏ lọc"
+  "clearFilter": "Bỏ lọc",
+  "pendingTitle": "Chờ xác nhận",
+  "pendingBanner": "{count} khoản chờ xác nhận",
+  "@pendingBanner": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "view": "Xem",
+  "pasteBank": "Dán tin ngân hàng",
+  "pasteFromClipboard": "Dán từ bộ nhớ tạm",
+  "pasteHint": "Dán một hoặc nhiều tin biến động số dư. Mỗi tin cách nhau một dòng trống.",
+  "readMessages": "Đọc tin",
+  "pasteResult": "Nhận {added} khoản · bỏ {skipped} tin trùng hoặc không phải giao dịch",
+  "@pasteResult": {
+    "placeholders": {
+      "added": {
+        "type": "int"
+      },
+      "skipped": {
+        "type": "int"
+      }
+    }
+  },
+  "confirm": "Ghi",
+  "dismiss": "Bỏ",
+  "confirmAll": "Ghi tất cả",
+  "pendingEmpty": "Chưa có khoản nào chờ. Sao chép tin biến động số dư từ SMS hoặc app ngân hàng rồi dán vào đây.",
+  "pendingPrivacy": "Tin chỉ được đọc trên máy. App không lưu số tài khoản và nguyên văn tin.",
+  "clipboardEmpty": "Bộ nhớ tạm đang trống",
+  "budgetNudge": "Đã lưu · {name} đã dùng {pct}% hạn mức tháng",
+  "@budgetNudge": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "pct": {
+        "type": "int"
+      }
+    }
+  }
 }

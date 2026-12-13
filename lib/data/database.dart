@@ -2,6 +2,9 @@ import 'dart:math';
 
 import 'package:drift/drift.dart';
 
+import '../core/bank_parse.dart';
+import '../core/category_suggest.dart';
+
 part 'database.g.dart';
 
 /// 0 = chi, 1 = thu.
@@ -30,6 +33,21 @@ class Budgets extends Table {
 
   @override
   Set<Column> get primaryKey => {categoryId};
+}
+
+/// Khoản chờ xác nhận (bóc từ tin ngân hàng dán vào). Không lưu nguyên văn tin, không lưu số tài khoản.
+class Pendings extends Table {
+  TextColumn get id => text()();
+  IntColumn get amount => integer().check(const CustomExpression<bool>('amount > 0'))();
+  IntColumn get kind => integer()();
+  TextColumn get categoryId => text().references(Categories, #id)();
+  TextColumn get note => text().withDefault(const Constant(''))();
+  DateTimeColumn get occurredAt => dateTime()();
+  TextColumn get source => text().withDefault(const Constant('paste'))();
+  DateTimeColumn get createdAt => dateTime()();
+
+  @override
+  Set<Column> get primaryKey => {id};
 }
 
 class Transactions extends Table {
@@ -119,7 +137,7 @@ class CategoryTotal {
   final int total;
 }
 
-@DriftDatabase(tables: [Categories, Transactions, AppSettings, Recurrings, Budgets])
+@DriftDatabase(tables: [Categories, Transactions, AppSettings, Recurrings, Budgets, Pendings])
 class AppDatabase extends _$AppDatabase {
   AppDatabase(super.e, {this.deviceId = 'local'});
 
@@ -127,7 +145,7 @@ class AppDatabase extends _$AppDatabase {
   final String deviceId;
 
   @override
-  int get schemaVersion => 3;
+  int get schemaVersion => 4;
 
   @override
   MigrationStrategy get migration => MigrationStrategy(
@@ -152,6 +170,7 @@ class AppDatabase extends _$AppDatabase {
             await m.addColumn(categories, categories.hidden);
             await m.createTable(budgets);
           }
+          if (from < 4) await m.createTable(pendings);
         },
         beforeOpen: (details) async {
           await customStatement('PRAGMA foreign_keys = ON');
@@ -431,6 +450,90 @@ class AppDatabase extends _$AppDatabase {
     if (total > 0) out[totalBudgetKey] = roundUp(total);
     return out;
   }
+
+  // ---- Chờ xác nhận ----
+
+  Stream<List<Pending>> watchPendings() => (select(pendings)
+        ..orderBy([(p) => OrderingTerm.desc(p.occurredAt)]))
+      .watch();
+
+  /// Danh mục người dùng đã chọn lần gần nhất cho cùng ghi chú (học theo lựa chọn, trên máy).
+  Future<String?> categoryForNote(String note, int kind) async {
+    final n = note.trim().toLowerCase();
+    if (n.isEmpty) return null;
+    final row = await (select(transactions)
+          ..where((t) => t.deletedAt.isNull() & t.kind.equals(kind) & t.note.lower().equals(n))
+          ..orderBy([(t) => OrderingTerm.desc(t.createdAt)])
+          ..limit(1))
+        .getSingleOrNull();
+    return row?.categoryId;
+  }
+
+  /// Gợi ý danh mục: đã học từ lựa chọn trước, rồi từ khoá, rồi "Khác".
+  Future<String> suggestCategoryId(String note, int kind) async {
+    final learned = await categoryForNote(note, kind);
+    if (learned != null) return learned;
+    final code = suggestCategoryCode(note);
+    if (code != null) {
+      final c = await (select(categories)..where((c) => c.code.equals(code) & c.kind.equals(kind))).getSingleOrNull();
+      if (c != null) return c.id;
+    }
+    return kind == kindExpense ? 'seed_other' : 'seed_otherIn';
+  }
+
+  /// Đọc một hoặc nhiều tin dán vào; tin là giao dịch thì thêm vào Chờ xác nhận.
+  /// Bỏ tin trùng (cùng số tiền, chiều, thời điểm với khoản đã ghi hoặc đang chờ).
+  Future<({int added, int duplicate, int rejected})> addPendingsFromText(String pasted, {DateTime? now}) async {
+    final t = now ?? DateTime.now();
+    var added = 0, dup = 0, rej = 0;
+    for (final msg in splitMessages(pasted)) {
+      final p = parseBankText(msg);
+      if (!isBankTransaction(msg, p)) {
+        rej++;
+        continue;
+      }
+      final kind = p.income! ? kindIncome : kindExpense;
+      final when = p.time ?? t;
+      bool same(DateTime a) => a.difference(when).inMinutes.abs() < 1;
+      final txs = await (select(transactions)
+            ..where((x) => x.deletedAt.isNull() & x.amount.equals(p.amount!) & x.kind.equals(kind)))
+          .get();
+      final pend = await (select(pendings)..where((x) => x.amount.equals(p.amount!) & x.kind.equals(kind))).get();
+      if (p.time != null && (txs.any((x) => same(x.occurredAt)) || pend.any((x) => same(x.occurredAt)))) {
+        dup++;
+        continue;
+      }
+      final note = (p.content ?? '').trim();
+      await into(pendings).insert(PendingsCompanion.insert(
+        id: _newId(),
+        amount: p.amount!,
+        kind: kind,
+        categoryId: await suggestCategoryId(note, kind),
+        note: Value(note.length > 120 ? note.substring(0, 120) : note),
+        occurredAt: when,
+        createdAt: t,
+      ));
+      added++;
+    }
+    return (added: added, duplicate: dup, rejected: rej);
+  }
+
+  Future<void> updatePending(String id, {String? categoryId, String? note}) =>
+      (update(pendings)..where((p) => p.id.equals(id))).write(PendingsCompanion(
+        categoryId: categoryId == null ? const Value.absent() : Value(categoryId),
+        note: note == null ? const Value.absent() : Value(note.trim()),
+      ));
+
+  /// Ghi khoản chờ thành giao dịch (giữ thời điểm trong tin) rồi xoá khỏi danh sách chờ.
+  Future<String> confirmPending(String id, {DateTime? now}) => transaction(() async {
+        final p = await (select(pendings)..where((x) => x.id.equals(id))).getSingle();
+        final txId = await addTransaction(
+            amount: p.amount, kind: p.kind, categoryId: p.categoryId, note: p.note, occurredAt: p.occurredAt, now: now);
+        await (delete(pendings)..where((x) => x.id.equals(id))).go();
+        return txId;
+      });
+
+  Future<void> dismissPending(String id) => (delete(pendings)..where((x) => x.id.equals(id))).go();
 
   // ---- Mẫu nhanh ----
 

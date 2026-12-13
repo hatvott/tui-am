@@ -490,4 +490,58 @@ class AppL10nVi extends AppL10n {
 
   @override
   String get clearFilter => 'Bỏ lọc';
+
+  @override
+  String get pendingTitle => 'Chờ xác nhận';
+
+  @override
+  String pendingBanner(int count) {
+    return '$count khoản chờ xác nhận';
+  }
+
+  @override
+  String get view => 'Xem';
+
+  @override
+  String get pasteBank => 'Dán tin ngân hàng';
+
+  @override
+  String get pasteFromClipboard => 'Dán từ bộ nhớ tạm';
+
+  @override
+  String get pasteHint =>
+      'Dán một hoặc nhiều tin biến động số dư. Mỗi tin cách nhau một dòng trống.';
+
+  @override
+  String get readMessages => 'Đọc tin';
+
+  @override
+  String pasteResult(int added, int skipped) {
+    return 'Nhận $added khoản · bỏ $skipped tin trùng hoặc không phải giao dịch';
+  }
+
+  @override
+  String get confirm => 'Ghi';
+
+  @override
+  String get dismiss => 'Bỏ';
+
+  @override
+  String get confirmAll => 'Ghi tất cả';
+
+  @override
+  String get pendingEmpty =>
+      'Chưa có khoản nào chờ. Sao chép tin biến động số dư từ SMS hoặc app ngân hàng rồi dán vào đây.';
+
+  @override
+  String get pendingPrivacy =>
+      'Tin chỉ được đọc trên máy. App không lưu số tài khoản và nguyên văn tin.';
+
+  @override
+  String get clipboardEmpty => 'Bộ nhớ tạm đang trống';
+
+  @override
+  String budgetNudge(String name, int pct) {
+    return 'Đã lưu · $name đã dùng $pct% hạn mức tháng';
+  }
 }

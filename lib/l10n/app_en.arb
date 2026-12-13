@@ -155,5 +155,20 @@
   "budgetCount": "{count} limits set",
   "noResults": "No matching entries",
   "filterCategory": "Filter category",
-  "clearFilter": "Clear filter"
+  "clearFilter": "Clear filter",
+  "pendingTitle": "To confirm",
+  "pendingBanner": "{count} entries to confirm",
+  "view": "View",
+  "pasteBank": "Paste bank message",
+  "pasteFromClipboard": "Paste from clipboard",
+  "pasteHint": "Paste one or more balance messages, separated by a blank line.",
+  "readMessages": "Read",
+  "pasteResult": "Got {added} · skipped {skipped} duplicates or non-transactions",
+  "confirm": "Save",
+  "dismiss": "Skip",
+  "confirmAll": "Save all",
+  "pendingEmpty": "Nothing to confirm. Copy a balance message from SMS or your bank app and paste it here.",
+  "pendingPrivacy": "Messages are read on this phone only. Account numbers and the full text are not stored.",
+  "clipboardEmpty": "Clipboard is empty",
+  "budgetNudge": "Saved · {name} has used {pct}% of this month's limit"
 }

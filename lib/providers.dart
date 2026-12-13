@@ -103,3 +103,6 @@ final yearMonthlyProvider = StreamProvider<List<MonthTotals>>((ref) =>
 
 final recurringsProvider =
     StreamProvider<List<Recurring>>((ref) => ref.watch(databaseProvider).watchRecurrings());
+
+final pendingsProvider =
+    StreamProvider<List<Pending>>((ref) => ref.watch(databaseProvider).watchPendings());

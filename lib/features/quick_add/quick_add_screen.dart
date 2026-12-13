@@ -8,6 +8,7 @@ import '../../data/database.dart';
 import '../../l10n/app_localizations.dart';
 import '../../providers.dart';
 import '../categories/categories_screen.dart';
+import '../pending/pending_screen.dart';
 
 /// Mở màn sửa một giao dịch.
 void openEditTransaction(BuildContext context, Transaction tx) {
@@ -62,6 +63,10 @@ class _QuickAddScreenState extends ConsumerState<QuickAddScreen> {
   @override
   void initState() {
     super.initState();
+    // Thông báo "Đã lưu" của lần trước nổi ở đáy, che nút Lưu: ẩn khi mở màn nhập.
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      if (mounted) ScaffoldMessenger.maybeOf(context)?.removeCurrentSnackBar();
+    });
     final e = widget.editing;
     if (e != null) {
       _kind = e.kind;
@@ -103,6 +108,17 @@ class _QuickAddScreenState extends ConsumerState<QuickAddScreen> {
   void _onText(String value) {
     final q = parseQuickText(value);
     if (q.amount != null) setState(() => _digits = q.amount.toString());
+    _suggestFromNote(q.amount != null ? q.note : value);
+  }
+
+  /// Chưa chọn danh mục bằng tay thì đoán từ ghi chú (đã học + từ khoá).
+  Future<void> _suggestFromNote(String note) async {
+    if (_categoryTouched || note.trim().length < 2) return;
+    final kind = _kind;
+    final id = await ref.read(databaseProvider).suggestCategoryId(note, kind);
+    if (!mounted || _categoryTouched || kind != _kind) return;
+    if (id == 'seed_other' || id == 'seed_otherIn') return;
+    setState(() => _categoryId = id);
   }
 
   void _pickCategory(String id) => setState(() {
@@ -146,6 +162,7 @@ class _QuickAddScreenState extends ConsumerState<QuickAddScreen> {
         ..showSnackBar(SnackBar(content: Text(l.saved), duration: const Duration(seconds: 3)));
       return;
     }
+    final nudge = _kind == kindExpense ? _budgetNudge(l, catId, amount) : null;
     final id = await db.addTransaction(
       amount: amount,
       kind: _kind,
@@ -159,10 +176,34 @@ class _QuickAddScreenState extends ConsumerState<QuickAddScreen> {
     messenger
       ..clearSnackBars()
       ..showSnackBar(SnackBar(
-        content: Text(l.saved),
+        content: Text(nudge ?? l.saved),
         duration: const Duration(seconds: 5),
         action: SnackBarAction(label: l.undo, onPressed: () => db.softDelete(id)),
       ));
+  }
+
+  /// Nhắc nhẹ khi khoản này làm nhóm (hoặc tổng) vượt mốc 80% hay 100% hạn mức tháng.
+  String? _budgetNudge(AppL10n l, String catId, int amount) {
+    final budgets = ref.read(budgetsProvider).value ?? const <String, int>{};
+    if (budgets.isEmpty) return null;
+    final month = ref.read(thisMonthProvider);
+    final totals = ref.read(categoryTotalsForProvider(month)).value ?? const <CategoryTotal>[];
+    final spentCat = totals.where((t) => t.categoryId == catId).fold<int>(0, (a, b) => a + b.total);
+    final spentAll = totals.fold<int>(0, (a, b) => a + b.total);
+    int? crossed(int spent, int? limit) {
+      if (limit == null || limit <= 0) return null;
+      final before = spent / limit, after = (spent + amount) / limit;
+      for (final mark in [1.0, 0.8]) {
+        if (before < mark && after >= mark) return (after * 100).round();
+      }
+      return null;
+    }
+    final cat = ref.read(categoriesProvider).value?.where((c) => c.id == catId).firstOrNull;
+    final pc = crossed(spentCat, budgets[catId]);
+    if (pc != null && cat != null) return l.budgetNudge(categoryName(l, cat), pc);
+    final pt = crossed(spentAll, budgets[totalBudgetKey]);
+    if (pt != null) return l.budgetNudge(l.thisMonth, pt);
+    return null;
   }
 
   Future<void> _delete() async {
@@ -318,6 +359,13 @@ class _QuickAddScreenState extends ConsumerState<QuickAddScreen> {
         centerTitle: true,
         title: Text(_isEdit ? l.editTransaction : l.addTransaction),
         actions: [
+          if (!_isEdit)
+            IconButton(
+              tooltip: l.pasteBank,
+              icon: const Icon(Icons.content_paste),
+              onPressed: () => Navigator.of(context).pushReplacement(MaterialPageRoute<void>(
+                  builder: (_) => const PendingScreen(autoPaste: true))),
+            ),
           if (_isEdit)
             IconButton(tooltip: l.delete, icon: const Icon(Icons.delete_outline), onPressed: _delete),
         ],
