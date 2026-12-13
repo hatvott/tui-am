@@ -1,0 +1,224 @@
+import 'dart:math';
+
+import 'package:drift/drift.dart';
+
+part 'database.g.dart';
+
+/// 0 = chi, 1 = thu.
+const int kindExpense = 0;
+const int kindIncome = 1;
+
+class Categories extends Table {
+  TextColumn get id => text()();
+  // Mã danh mục có sẵn (dịch theo ngôn ngữ). Null nếu người dùng tự tạo.
+  TextColumn get code => text().nullable()();
+  TextColumn get name => text().nullable()();
+  IntColumn get kind => integer()();
+  IntColumn get sortOrder => integer()();
+
+  @override
+  Set<Column> get primaryKey => {id};
+}
+
+class Transactions extends Table {
+  // UUID, để hợp nhất giữa các máy sau này mà không đổi lược đồ (docs/10).
+  TextColumn get id => text()();
+  IntColumn get amount => integer().check(const CustomExpression<bool>('amount > 0'))(); // đồng
+  IntColumn get kind => integer()();
+  TextColumn get categoryId => text().references(Categories, #id)();
+  TextColumn get note => text().withDefault(const Constant(''))();
+  DateTimeColumn get occurredAt => dateTime()();
+  DateTimeColumn get createdAt => dateTime()();
+  DateTimeColumn get updatedAt => dateTime()();
+  TextColumn get deviceId => text()();
+  DateTimeColumn get deletedAt => dateTime().nullable()();
+
+  @override
+  Set<Column> get primaryKey => {id};
+}
+
+class AppSettings extends Table {
+  TextColumn get key => text()();
+  TextColumn get value => text()();
+
+  @override
+  Set<Column> get primaryKey => {key};
+}
+
+/// Danh mục có sẵn: (mã, loại, biểu tượng ở giao diện suy từ mã).
+const seedCategories = <(String, int)>[
+  ('food', kindExpense),
+  ('market', kindExpense),
+  ('transport', kindExpense),
+  ('bills', kindExpense),
+  ('home', kindExpense),
+  ('kids', kindExpense),
+  ('health', kindExpense),
+  ('shopping', kindExpense),
+  ('fun', kindExpense),
+  ('gift', kindExpense),
+  ('other', kindExpense),
+  ('salary', kindIncome),
+  ('bonus', kindIncome),
+  ('otherIn', kindIncome),
+];
+
+class MonthTotals {
+  const MonthTotals({required this.income, required this.expense});
+  final int income;
+  final int expense;
+  int get balance => income - expense;
+}
+
+@DriftDatabase(tables: [Categories, Transactions, AppSettings])
+class AppDatabase extends _$AppDatabase {
+  AppDatabase(super.e, {this.deviceId = 'local'});
+
+  /// Mã máy (ghi vào mỗi giao dịch, dùng khi hợp nhất sau này).
+  final String deviceId;
+
+  @override
+  int get schemaVersion => 1;
+
+  @override
+  MigrationStrategy get migration => MigrationStrategy(
+        onCreate: (m) async {
+          await m.createAll();
+          await batch((b) {
+            b.insertAll(categories, [
+              for (var i = 0; i < seedCategories.length; i++)
+                CategoriesCompanion.insert(
+                  id: 'seed_${seedCategories[i].$1}',
+                  code: Value(seedCategories[i].$1),
+                  kind: seedCategories[i].$2,
+                  sortOrder: i,
+                ),
+            ]);
+          });
+        },
+        beforeOpen: (details) async {
+          await customStatement('PRAGMA foreign_keys = ON');
+        },
+      );
+
+  Stream<List<Category>> watchCategories() => (select(categories)
+        ..orderBy([(c) => OrderingTerm.asc(c.sortOrder)]))
+      .watch();
+
+  /// Giao dịch chưa xoá trong [from, to), mới nhất trước.
+  Stream<List<Transaction>> watchTransactions({DateTime? from, DateTime? to, int? limit}) {
+    final q = select(transactions)
+      ..where((t) {
+        Expression<bool> w = t.deletedAt.isNull();
+        if (from != null) w = w & t.occurredAt.isBiggerOrEqualValue(from);
+        if (to != null) w = w & t.occurredAt.isSmallerThanValue(to);
+        return w;
+      })
+      ..orderBy([
+        (t) => OrderingTerm.desc(t.occurredAt),
+        (t) => OrderingTerm.desc(t.createdAt),
+      ]);
+    if (limit != null) q.limit(limit);
+    return q.watch();
+  }
+
+  Stream<MonthTotals> watchMonthTotals(DateTime month) {
+    final from = DateTime(month.year, month.month);
+    final to = DateTime(month.year, month.month + 1);
+    final sum = transactions.amount.sum();
+    final q = selectOnly(transactions)
+      ..addColumns([transactions.kind, sum])
+      ..where(transactions.deletedAt.isNull() &
+          transactions.occurredAt.isBiggerOrEqualValue(from) &
+          transactions.occurredAt.isSmallerThanValue(to))
+      ..groupBy([transactions.kind]);
+    return q.watch().map((rows) {
+      var income = 0, expense = 0;
+      for (final r in rows) {
+        final v = r.read(sum) ?? 0;
+        if (r.read(transactions.kind) == kindIncome) {
+          income = v;
+        } else {
+          expense = v;
+        }
+      }
+      return MonthTotals(income: income, expense: expense);
+    });
+  }
+
+  Future<String> addTransaction({
+    required int amount,
+    required int kind,
+    required String categoryId,
+    String note = '',
+    DateTime? occurredAt,
+    DateTime? now,
+  }) async {
+    if (amount <= 0) throw ArgumentError.value(amount, 'amount', 'phải > 0');
+    final t = now ?? DateTime.now();
+    final id = _newId();
+    await into(transactions).insert(TransactionsCompanion.insert(
+      id: id,
+      amount: amount,
+      kind: kind,
+      categoryId: categoryId,
+      note: Value(note.trim()),
+      occurredAt: occurredAt ?? t,
+      createdAt: t,
+      updatedAt: t,
+      deviceId: deviceId,
+    ));
+    return id;
+  }
+
+  Future<void> softDelete(String id, {DateTime? now}) =>
+      (update(transactions)..where((t) => t.id.equals(id))).write(
+        TransactionsCompanion(
+          deletedAt: Value(now ?? DateTime.now()),
+          updatedAt: Value(now ?? DateTime.now()),
+        ),
+      );
+
+  Future<void> restore(String id, {DateTime? now}) =>
+      (update(transactions)..where((t) => t.id.equals(id))).write(
+        TransactionsCompanion(
+          deletedAt: const Value(null),
+          updatedAt: Value(now ?? DateTime.now()),
+        ),
+      );
+
+  /// Danh mục dùng gần nhất cho [kind] (mặc định khi mở Nhập nhanh), null nếu chưa có.
+  Future<String?> lastCategoryId(int kind) async {
+    final row = await (select(transactions)
+          ..where((t) => t.kind.equals(kind) & t.deletedAt.isNull())
+          ..orderBy([(t) => OrderingTerm.desc(t.createdAt)])
+          ..limit(1))
+        .getSingleOrNull();
+    return row?.categoryId;
+  }
+
+  Future<String?> getSetting(String key) async {
+    final row = await (select(appSettings)..where((s) => s.key.equals(key))).getSingleOrNull();
+    return row?.value;
+  }
+
+  Future<void> setSetting(String key, String value) => into(appSettings)
+      .insertOnConflictUpdate(AppSettingsCompanion.insert(key: key, value: value));
+
+  Future<Map<String, String>> allSettings() async {
+    final rows = await select(appSettings).get();
+    return {for (final r in rows) r.key: r.value};
+  }
+}
+
+final _rng = Random.secure();
+
+String _newId() {
+  // UUID v4 không cần gói ngoài.
+  final b = List<int>.generate(16, (_) => _rng.nextInt(256));
+  b[6] = (b[6] & 0x0f) | 0x40;
+  b[8] = (b[8] & 0x3f) | 0x80;
+  String h(int i) => b[i].toRadixString(16).padLeft(2, '0');
+  return '${h(0)}${h(1)}${h(2)}${h(3)}-${h(4)}${h(5)}-${h(6)}${h(7)}-${h(8)}${h(9)}-'
+      '${h(10)}${h(11)}${h(12)}${h(13)}${h(14)}${h(15)}';
+}

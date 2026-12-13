@@ -1,0 +1,91 @@
+import 'package:flutter/material.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+
+import '../../core/prefs.dart';
+import '../../core/theme.dart';
+import '../../l10n/app_localizations.dart';
+import '../../providers.dart';
+
+class SettingsScreen extends ConsumerWidget {
+  const SettingsScreen({super.key});
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final l = AppL10n.of(context);
+    final prefs = ref.watch(prefsProvider);
+    final n = ref.read(prefsProvider.notifier);
+    final c = context.colors;
+
+    Widget section(String title, Widget child) => Padding(
+          padding: const EdgeInsets.only(bottom: 20),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Text(title, style: Theme.of(context).textTheme.titleMedium),
+              const SizedBox(height: 8),
+              child,
+            ],
+          ),
+        );
+
+    Widget choices<T>(List<(T, String)> items, T current, void Function(T) onPick) => Wrap(
+          spacing: 8,
+          runSpacing: 8,
+          children: [
+            for (final it in items)
+              ChoiceChip(
+                selected: it.$1 == current,
+                showCheckmark: false,
+                label: Text(it.$2),
+                onSelected: (_) => onPick(it.$1),
+              ),
+          ],
+        );
+
+    return Scaffold(
+      appBar: AppBar(title: Text(l.settings)),
+      body: SafeArea(
+        child: ListView(
+          padding: const EdgeInsets.all(16),
+          children: [
+            section(
+              l.language,
+              choices<String?>(
+                [(null, l.languageSystem), ('vi', l.languageVi), ('en', l.languageEn)],
+                prefs.languageCode,
+                n.setLanguage,
+              ),
+            ),
+            section(
+              l.theme,
+              choices<ThemeMode>(
+                [
+                  (ThemeMode.system, l.themeSystem),
+                  (ThemeMode.light, l.themeLight),
+                  (ThemeMode.dark, l.themeDark),
+                ],
+                prefs.themeMode,
+                n.setTheme,
+              ),
+            ),
+            section(
+              l.textSize,
+              choices<double>(
+                [(kTextScales[0], l.textNormal), (kTextScales[1], l.textLarge), (kTextScales[2], l.textXLarge)],
+                prefs.textScale,
+                n.setTextScale,
+              ),
+            ),
+            Row(
+              children: [
+                Icon(Icons.lock_outline, size: 18, color: c.mute),
+                const SizedBox(width: 8),
+                Expanded(child: Text(l.privacyNote, style: Theme.of(context).textTheme.bodySmall)),
+              ],
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+}

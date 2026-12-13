@@ -1,0 +1,552 @@
+import 'dart:async';
+
+import 'package:flutter/foundation.dart';
+import 'package:flutter/widgets.dart';
+import 'package:flutter_localizations/flutter_localizations.dart';
+import 'package:intl/intl.dart' as intl;
+
+import 'app_localizations_en.dart';
+import 'app_localizations_vi.dart';
+
+// ignore_for_file: type=lint
+
+/// Callers can lookup localized strings with an instance of AppL10n
+/// returned by `AppL10n.of(context)`.
+///
+/// Applications need to include `AppL10n.delegate()` in their app's
+/// `localizationDelegates` list, and the locales they support in the app's
+/// `supportedLocales` list. For example:
+///
+/// ```dart
+/// import 'l10n/app_localizations.dart';
+///
+/// return MaterialApp(
+///   localizationsDelegates: AppL10n.localizationsDelegates,
+///   supportedLocales: AppL10n.supportedLocales,
+///   home: MyApplicationHome(),
+/// );
+/// ```
+///
+/// ## Update pubspec.yaml
+///
+/// Please make sure to update your pubspec.yaml to include the following
+/// packages:
+///
+/// ```yaml
+/// dependencies:
+///   # Internationalization support.
+///   flutter_localizations:
+///     sdk: flutter
+///   intl: any # Use the pinned version from flutter_localizations
+///
+///   # Rest of dependencies
+/// ```
+///
+/// ## iOS Applications
+///
+/// iOS applications define key application metadata, including supported
+/// locales, in an Info.plist file that is built into the application bundle.
+/// To configure the locales supported by your app, you’ll need to edit this
+/// file.
+///
+/// First, open your project’s ios/Runner.xcworkspace Xcode workspace file.
+/// Then, in the Project Navigator, open the Info.plist file under the Runner
+/// project’s Runner folder.
+///
+/// Next, select the Information Property List item, select Add Item from the
+/// Editor menu, then select Localizations from the pop-up menu.
+///
+/// Select and expand the newly-created Localizations item then, for each
+/// locale your application supports, add a new item and select the locale
+/// you wish to add from the pop-up menu in the Value field. This list should
+/// be consistent with the languages listed in the AppL10n.supportedLocales
+/// property.
+abstract class AppL10n {
+  AppL10n(String locale)
+    : localeName = intl.Intl.canonicalizedLocale(locale.toString());
+
+  final String localeName;
+
+  static AppL10n of(BuildContext context) {
+    return Localizations.of<AppL10n>(context, AppL10n)!;
+  }
+
+  static const LocalizationsDelegate<AppL10n> delegate = _AppL10nDelegate();
+
+  /// A list of this localizations delegate along with the default localizations
+  /// delegates.
+  ///
+  /// Returns a list of localizations delegates containing this delegate along with
+  /// GlobalMaterialLocalizations.delegate, GlobalCupertinoLocalizations.delegate,
+  /// and GlobalWidgetsLocalizations.delegate.
+  ///
+  /// Additional delegates can be added by appending to this list in
+  /// MaterialApp. This list does not have to be used at all if a custom list
+  /// of delegates is preferred or required.
+  static const List<LocalizationsDelegate<dynamic>> localizationsDelegates =
+      <LocalizationsDelegate<dynamic>>[
+        delegate,
+        GlobalMaterialLocalizations.delegate,
+        GlobalCupertinoLocalizations.delegate,
+        GlobalWidgetsLocalizations.delegate,
+      ];
+
+  /// A list of this localizations delegate's supported locales.
+  static const List<Locale> supportedLocales = <Locale>[
+    Locale('en'),
+    Locale('vi'),
+  ];
+
+  /// No description provided for @appName.
+  ///
+  /// In vi, this message translates to:
+  /// **'Túi Ấm'**
+  String get appName;
+
+  /// No description provided for @tabHome.
+  ///
+  /// In vi, this message translates to:
+  /// **'Trang chủ'**
+  String get tabHome;
+
+  /// No description provided for @tabTransactions.
+  ///
+  /// In vi, this message translates to:
+  /// **'Giao dịch'**
+  String get tabTransactions;
+
+  /// No description provided for @addTransaction.
+  ///
+  /// In vi, this message translates to:
+  /// **'Thêm khoản'**
+  String get addTransaction;
+
+  /// No description provided for @thisMonth.
+  ///
+  /// In vi, this message translates to:
+  /// **'Tháng này'**
+  String get thisMonth;
+
+  /// No description provided for @balanceLeft.
+  ///
+  /// In vi, this message translates to:
+  /// **'Còn lại'**
+  String get balanceLeft;
+
+  /// No description provided for @income.
+  ///
+  /// In vi, this message translates to:
+  /// **'Thu'**
+  String get income;
+
+  /// No description provided for @expense.
+  ///
+  /// In vi, this message translates to:
+  /// **'Chi'**
+  String get expense;
+
+  /// No description provided for @recent.
+  ///
+  /// In vi, this message translates to:
+  /// **'Gần đây'**
+  String get recent;
+
+  /// No description provided for @seeAll.
+  ///
+  /// In vi, this message translates to:
+  /// **'Xem tất cả'**
+  String get seeAll;
+
+  /// No description provided for @emptyTitle.
+  ///
+  /// In vi, this message translates to:
+  /// **'Chưa có khoản nào'**
+  String get emptyTitle;
+
+  /// No description provided for @emptyBody.
+  ///
+  /// In vi, this message translates to:
+  /// **'Chạm nút + để ghi khoản đầu tiên.'**
+  String get emptyBody;
+
+  /// No description provided for @save.
+  ///
+  /// In vi, this message translates to:
+  /// **'Lưu'**
+  String get save;
+
+  /// No description provided for @saveNeedAmount.
+  ///
+  /// In vi, this message translates to:
+  /// **'Gõ số tiền để lưu'**
+  String get saveNeedAmount;
+
+  /// No description provided for @quickTextHint.
+  ///
+  /// In vi, this message translates to:
+  /// **'cà phê 45k'**
+  String get quickTextHint;
+
+  /// No description provided for @quickTextLabel.
+  ///
+  /// In vi, this message translates to:
+  /// **'Gõ một câu'**
+  String get quickTextLabel;
+
+  /// No description provided for @note.
+  ///
+  /// In vi, this message translates to:
+  /// **'Ghi chú'**
+  String get note;
+
+  /// No description provided for @today.
+  ///
+  /// In vi, this message translates to:
+  /// **'Hôm nay'**
+  String get today;
+
+  /// No description provided for @yesterday.
+  ///
+  /// In vi, this message translates to:
+  /// **'Hôm qua'**
+  String get yesterday;
+
+  /// No description provided for @pickDate.
+  ///
+  /// In vi, this message translates to:
+  /// **'Chọn ngày'**
+  String get pickDate;
+
+  /// No description provided for @category.
+  ///
+  /// In vi, this message translates to:
+  /// **'Danh mục'**
+  String get category;
+
+  /// No description provided for @saved.
+  ///
+  /// In vi, this message translates to:
+  /// **'Đã lưu'**
+  String get saved;
+
+  /// No description provided for @undo.
+  ///
+  /// In vi, this message translates to:
+  /// **'Hoàn tác'**
+  String get undo;
+
+  /// No description provided for @deleted.
+  ///
+  /// In vi, this message translates to:
+  /// **'Đã xoá'**
+  String get deleted;
+
+  /// No description provided for @close.
+  ///
+  /// In vi, this message translates to:
+  /// **'Đóng'**
+  String get close;
+
+  /// No description provided for @back.
+  ///
+  /// In vi, this message translates to:
+  /// **'Quay lại'**
+  String get back;
+
+  /// No description provided for @delete.
+  ///
+  /// In vi, this message translates to:
+  /// **'Xoá'**
+  String get delete;
+
+  /// No description provided for @backspace.
+  ///
+  /// In vi, this message translates to:
+  /// **'Xoá số cuối'**
+  String get backspace;
+
+  /// No description provided for @previousMonth.
+  ///
+  /// In vi, this message translates to:
+  /// **'Tháng trước'**
+  String get previousMonth;
+
+  /// No description provided for @nextMonth.
+  ///
+  /// In vi, this message translates to:
+  /// **'Tháng sau'**
+  String get nextMonth;
+
+  /// No description provided for @lockTitle.
+  ///
+  /// In vi, this message translates to:
+  /// **'Nhập mã để mở Túi Ấm'**
+  String get lockTitle;
+
+  /// No description provided for @lockSubtitle.
+  ///
+  /// In vi, this message translates to:
+  /// **'Dữ liệu chỉ nằm trên máy này.'**
+  String get lockSubtitle;
+
+  /// No description provided for @lockUseBiometric.
+  ///
+  /// In vi, this message translates to:
+  /// **'Dùng Face ID hoặc vân tay'**
+  String get lockUseBiometric;
+
+  /// No description provided for @lockBiometricReason.
+  ///
+  /// In vi, this message translates to:
+  /// **'Mở Túi Ấm'**
+  String get lockBiometricReason;
+
+  /// No description provided for @lockWrong.
+  ///
+  /// In vi, this message translates to:
+  /// **'Sai mã. Còn {left} lần thử.'**
+  String lockWrong(int left);
+
+  /// No description provided for @lockBlocked.
+  ///
+  /// In vi, this message translates to:
+  /// **'Thử sai nhiều lần. Chờ {seconds} giây rồi thử lại.'**
+  String lockBlocked(int seconds);
+
+  /// No description provided for @setupTitle.
+  ///
+  /// In vi, this message translates to:
+  /// **'Đặt mã 4 số'**
+  String get setupTitle;
+
+  /// No description provided for @setupSubtitle.
+  ///
+  /// In vi, this message translates to:
+  /// **'Mã dùng khi không mở được bằng Face ID hoặc vân tay. Nhớ kỹ mã này.'**
+  String get setupSubtitle;
+
+  /// No description provided for @setupConfirmTitle.
+  ///
+  /// In vi, this message translates to:
+  /// **'Nhập lại mã'**
+  String get setupConfirmTitle;
+
+  /// No description provided for @setupMismatch.
+  ///
+  /// In vi, this message translates to:
+  /// **'Hai mã không khớp. Đặt lại nhé.'**
+  String get setupMismatch;
+
+  /// No description provided for @settings.
+  ///
+  /// In vi, this message translates to:
+  /// **'Cài đặt'**
+  String get settings;
+
+  /// No description provided for @language.
+  ///
+  /// In vi, this message translates to:
+  /// **'Ngôn ngữ'**
+  String get language;
+
+  /// No description provided for @languageSystem.
+  ///
+  /// In vi, this message translates to:
+  /// **'Theo máy'**
+  String get languageSystem;
+
+  /// No description provided for @languageVi.
+  ///
+  /// In vi, this message translates to:
+  /// **'Tiếng Việt'**
+  String get languageVi;
+
+  /// No description provided for @languageEn.
+  ///
+  /// In vi, this message translates to:
+  /// **'English'**
+  String get languageEn;
+
+  /// No description provided for @theme.
+  ///
+  /// In vi, this message translates to:
+  /// **'Giao diện'**
+  String get theme;
+
+  /// No description provided for @themeSystem.
+  ///
+  /// In vi, this message translates to:
+  /// **'Theo máy'**
+  String get themeSystem;
+
+  /// No description provided for @themeLight.
+  ///
+  /// In vi, this message translates to:
+  /// **'Sáng'**
+  String get themeLight;
+
+  /// No description provided for @themeDark.
+  ///
+  /// In vi, this message translates to:
+  /// **'Tối'**
+  String get themeDark;
+
+  /// No description provided for @textSize.
+  ///
+  /// In vi, this message translates to:
+  /// **'Cỡ chữ'**
+  String get textSize;
+
+  /// No description provided for @textNormal.
+  ///
+  /// In vi, this message translates to:
+  /// **'Vừa'**
+  String get textNormal;
+
+  /// No description provided for @textLarge.
+  ///
+  /// In vi, this message translates to:
+  /// **'Lớn'**
+  String get textLarge;
+
+  /// No description provided for @textXLarge.
+  ///
+  /// In vi, this message translates to:
+  /// **'Rất lớn'**
+  String get textXLarge;
+
+  /// No description provided for @privacyNote.
+  ///
+  /// In vi, this message translates to:
+  /// **'Dữ liệu được mã hoá và chỉ lưu trên máy này.'**
+  String get privacyNote;
+
+  /// No description provided for @dbErrorTitle.
+  ///
+  /// In vi, this message translates to:
+  /// **'Không mở được dữ liệu'**
+  String get dbErrorTitle;
+
+  /// No description provided for @dbErrorBody.
+  ///
+  /// In vi, this message translates to:
+  /// **'Khoá mã hoá của dữ liệu trên máy này không còn. Hãy khôi phục từ file sao lưu.'**
+  String get dbErrorBody;
+
+  /// No description provided for @catFood.
+  ///
+  /// In vi, this message translates to:
+  /// **'Ăn uống'**
+  String get catFood;
+
+  /// No description provided for @catMarket.
+  ///
+  /// In vi, this message translates to:
+  /// **'Đi chợ'**
+  String get catMarket;
+
+  /// No description provided for @catTransport.
+  ///
+  /// In vi, this message translates to:
+  /// **'Đi lại'**
+  String get catTransport;
+
+  /// No description provided for @catBills.
+  ///
+  /// In vi, this message translates to:
+  /// **'Điện nước'**
+  String get catBills;
+
+  /// No description provided for @catHome.
+  ///
+  /// In vi, this message translates to:
+  /// **'Nhà cửa'**
+  String get catHome;
+
+  /// No description provided for @catKids.
+  ///
+  /// In vi, this message translates to:
+  /// **'Con cái'**
+  String get catKids;
+
+  /// No description provided for @catHealth.
+  ///
+  /// In vi, this message translates to:
+  /// **'Sức khoẻ'**
+  String get catHealth;
+
+  /// No description provided for @catShopping.
+  ///
+  /// In vi, this message translates to:
+  /// **'Mua sắm'**
+  String get catShopping;
+
+  /// No description provided for @catFun.
+  ///
+  /// In vi, this message translates to:
+  /// **'Giải trí'**
+  String get catFun;
+
+  /// No description provided for @catGift.
+  ///
+  /// In vi, this message translates to:
+  /// **'Hiếu hỷ'**
+  String get catGift;
+
+  /// No description provided for @catOther.
+  ///
+  /// In vi, this message translates to:
+  /// **'Khác'**
+  String get catOther;
+
+  /// No description provided for @catSalary.
+  ///
+  /// In vi, this message translates to:
+  /// **'Lương'**
+  String get catSalary;
+
+  /// No description provided for @catBonus.
+  ///
+  /// In vi, this message translates to:
+  /// **'Thưởng'**
+  String get catBonus;
+
+  /// No description provided for @catOtherIn.
+  ///
+  /// In vi, this message translates to:
+  /// **'Thu khác'**
+  String get catOtherIn;
+}
+
+class _AppL10nDelegate extends LocalizationsDelegate<AppL10n> {
+  const _AppL10nDelegate();
+
+  @override
+  Future<AppL10n> load(Locale locale) {
+    return SynchronousFuture<AppL10n>(lookupAppL10n(locale));
+  }
+
+  @override
+  bool isSupported(Locale locale) =>
+      <String>['en', 'vi'].contains(locale.languageCode);
+
+  @override
+  bool shouldReload(_AppL10nDelegate old) => false;
+}
+
+AppL10n lookupAppL10n(Locale locale) {
+  // Lookup logic when only language code is specified.
+  switch (locale.languageCode) {
+    case 'en':
+      return AppL10nEn();
+    case 'vi':
+      return AppL10nVi();
+  }
+
+  throw FlutterError(
+    'AppL10n.delegate failed to load unsupported locale "$locale". This is likely '
+    'an issue with the localizations generation tool. Please file an issue '
+    'on GitHub with a reproducible sample app and the gen-l10n configuration '
+    'that was used.',
+  );
+}
