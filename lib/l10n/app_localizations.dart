@@ -606,6 +606,390 @@ abstract class AppL10n {
   /// In vi, this message translates to:
   /// **'Giao dịch đã ghi vẫn giữ nguyên.'**
   String get recurringDeleteNote;
+
+  /// No description provided for @tabBook.
+  ///
+  /// In vi, this message translates to:
+  /// **'Sổ'**
+  String get tabBook;
+
+  /// No description provided for @search.
+  ///
+  /// In vi, this message translates to:
+  /// **'Tìm'**
+  String get search;
+
+  /// No description provided for @searchHint.
+  ///
+  /// In vi, this message translates to:
+  /// **'Tìm ghi chú, danh mục, số tiền'**
+  String get searchHint;
+
+  /// No description provided for @all.
+  ///
+  /// In vi, this message translates to:
+  /// **'Tất cả'**
+  String get all;
+
+  /// No description provided for @monthTitle.
+  ///
+  /// In vi, this message translates to:
+  /// **'Tháng {month}/{year}'**
+  String monthTitle(int month, int year);
+
+  /// No description provided for @spendLeft.
+  ///
+  /// In vi, this message translates to:
+  /// **'Còn được chi tháng này'**
+  String get spendLeft;
+
+  /// No description provided for @spentOfLimit.
+  ///
+  /// In vi, this message translates to:
+  /// **'Đã chi {spent} / {limit}'**
+  String spentOfLimit(String spent, String limit);
+
+  /// No description provided for @perDay.
+  ///
+  /// In vi, this message translates to:
+  /// **'~{amount}/ngày'**
+  String perDay(String amount);
+
+  /// No description provided for @overBudget.
+  ///
+  /// In vi, this message translates to:
+  /// **'Đã vượt hạn mức {amount}'**
+  String overBudget(String amount);
+
+  /// No description provided for @setBudgetCta.
+  ///
+  /// In vi, this message translates to:
+  /// **'Đặt hạn mức chi tháng để biết mỗi ngày còn tiêu được bao nhiêu.'**
+  String get setBudgetCta;
+
+  /// No description provided for @setBudget.
+  ///
+  /// In vi, this message translates to:
+  /// **'Đặt hạn mức'**
+  String get setBudget;
+
+  /// No description provided for @savedLabel.
+  ///
+  /// In vi, this message translates to:
+  /// **'Để dành'**
+  String get savedLabel;
+
+  /// No description provided for @mainGroups.
+  ///
+  /// In vi, this message translates to:
+  /// **'Nhóm chi chính'**
+  String get mainGroups;
+
+  /// No description provided for @editLimits.
+  ///
+  /// In vi, this message translates to:
+  /// **'Sửa hạn mức'**
+  String get editLimits;
+
+  /// No description provided for @upcoming.
+  ///
+  /// In vi, this message translates to:
+  /// **'Sắp đến hạn'**
+  String get upcoming;
+
+  /// No description provided for @recurringOn.
+  ///
+  /// In vi, this message translates to:
+  /// **'Ngày {date} · định kỳ'**
+  String recurringOn(String date);
+
+  /// No description provided for @categoryLeft.
+  ///
+  /// In vi, this message translates to:
+  /// **'{name} còn {amount} tháng này'**
+  String categoryLeft(String name, String amount);
+
+  /// No description provided for @categoryOver.
+  ///
+  /// In vi, this message translates to:
+  /// **'{name} đã vượt hạn mức {amount}'**
+  String categoryOver(String name, String amount);
+
+  /// No description provided for @templates.
+  ///
+  /// In vi, this message translates to:
+  /// **'Mẫu nhanh'**
+  String get templates;
+
+  /// No description provided for @more.
+  ///
+  /// In vi, this message translates to:
+  /// **'Thêm'**
+  String get more;
+
+  /// No description provided for @saveExpense.
+  ///
+  /// In vi, this message translates to:
+  /// **'Lưu khoản chi'**
+  String get saveExpense;
+
+  /// No description provided for @saveIncome.
+  ///
+  /// In vi, this message translates to:
+  /// **'Lưu khoản thu'**
+  String get saveIncome;
+
+  /// No description provided for @editTransaction.
+  ///
+  /// In vi, this message translates to:
+  /// **'Sửa khoản'**
+  String get editTransaction;
+
+  /// No description provided for @saveChanges.
+  ///
+  /// In vi, this message translates to:
+  /// **'Lưu thay đổi'**
+  String get saveChanges;
+
+  /// No description provided for @noteHint.
+  ///
+  /// In vi, this message translates to:
+  /// **'Ghi chú, vd. phở 40k'**
+  String get noteHint;
+
+  /// No description provided for @allCategories.
+  ///
+  /// In vi, this message translates to:
+  /// **'Tất cả danh mục'**
+  String get allCategories;
+
+  /// No description provided for @newCategory.
+  ///
+  /// In vi, this message translates to:
+  /// **'Danh mục mới'**
+  String get newCategory;
+
+  /// No description provided for @editCategory.
+  ///
+  /// In vi, this message translates to:
+  /// **'Sửa danh mục'**
+  String get editCategory;
+
+  /// No description provided for @categories.
+  ///
+  /// In vi, this message translates to:
+  /// **'Danh mục'**
+  String get categories;
+
+  /// No description provided for @categoryNameLabel.
+  ///
+  /// In vi, this message translates to:
+  /// **'Tên danh mục'**
+  String get categoryNameLabel;
+
+  /// No description provided for @iconLabel.
+  ///
+  /// In vi, this message translates to:
+  /// **'Biểu tượng'**
+  String get iconLabel;
+
+  /// No description provided for @showInList.
+  ///
+  /// In vi, this message translates to:
+  /// **'Hiện khi nhập'**
+  String get showInList;
+
+  /// No description provided for @hiddenTag.
+  ///
+  /// In vi, this message translates to:
+  /// **'Đang ẩn'**
+  String get hiddenTag;
+
+  /// No description provided for @budgets.
+  ///
+  /// In vi, this message translates to:
+  /// **'Hạn mức chi tháng'**
+  String get budgets;
+
+  /// No description provided for @budgetTotal.
+  ///
+  /// In vi, this message translates to:
+  /// **'Hạn mức tổng'**
+  String get budgetTotal;
+
+  /// No description provided for @budgetTotalHint.
+  ///
+  /// In vi, this message translates to:
+  /// **'Tổng số tiền cả nhà định chi trong một tháng'**
+  String get budgetTotalHint;
+
+  /// No description provided for @useSuggestion.
+  ///
+  /// In vi, this message translates to:
+  /// **'Điền theo trung bình 3 tháng trước'**
+  String get useSuggestion;
+
+  /// No description provided for @suggestionNone.
+  ///
+  /// In vi, this message translates to:
+  /// **'Chưa đủ số liệu 3 tháng trước để gợi ý.'**
+  String get suggestionNone;
+
+  /// No description provided for @noLimit.
+  ///
+  /// In vi, this message translates to:
+  /// **'Chưa đặt'**
+  String get noLimit;
+
+  /// No description provided for @amountHint.
+  ///
+  /// In vi, this message translates to:
+  /// **'vd. 5tr, 500k, 1tr2'**
+  String get amountHint;
+
+  /// No description provided for @amountLabel.
+  ///
+  /// In vi, this message translates to:
+  /// **'Số tiền'**
+  String get amountLabel;
+
+  /// No description provided for @cancel.
+  ///
+  /// In vi, this message translates to:
+  /// **'Huỷ'**
+  String get cancel;
+
+  /// No description provided for @removeLimit.
+  ///
+  /// In vi, this message translates to:
+  /// **'Bỏ hạn mức'**
+  String get removeLimit;
+
+  /// No description provided for @statsUp.
+  ///
+  /// In vi, this message translates to:
+  /// **'Chi tăng {pct}% so với tháng trước'**
+  String statsUp(int pct);
+
+  /// No description provided for @statsDown.
+  ///
+  /// In vi, this message translates to:
+  /// **'Chi giảm {pct}% so với tháng trước'**
+  String statsDown(int pct);
+
+  /// No description provided for @statsSame.
+  ///
+  /// In vi, this message translates to:
+  /// **'Chi bằng tháng trước'**
+  String get statsSame;
+
+  /// No description provided for @statsSaveRate.
+  ///
+  /// In vi, this message translates to:
+  /// **'Để dành {pct}% thu nhập'**
+  String statsSaveRate(int pct);
+
+  /// No description provided for @statsMonthExpense.
+  ///
+  /// In vi, this message translates to:
+  /// **'Chi trong tháng'**
+  String get statsMonthExpense;
+
+  /// No description provided for @statsTapBar.
+  ///
+  /// In vi, this message translates to:
+  /// **'Chạm vào cột để xem số từng tháng'**
+  String get statsTapBar;
+
+  /// No description provided for @statsBarDetail.
+  ///
+  /// In vi, this message translates to:
+  /// **'Tháng {month}: thu {income}, chi {expense}'**
+  String statsBarDetail(int month, String income, String expense);
+
+  /// No description provided for @bookNetWorth.
+  ///
+  /// In vi, this message translates to:
+  /// **'Tài sản ròng'**
+  String get bookNetWorth;
+
+  /// No description provided for @bookGoldLand.
+  ///
+  /// In vi, this message translates to:
+  /// **'Vàng, đất'**
+  String get bookGoldLand;
+
+  /// No description provided for @bookSavings.
+  ///
+  /// In vi, this message translates to:
+  /// **'Sổ tiết kiệm'**
+  String get bookSavings;
+
+  /// No description provided for @bookLoans.
+  ///
+  /// In vi, this message translates to:
+  /// **'Vay, cho vay'**
+  String get bookLoans;
+
+  /// No description provided for @bookGifts.
+  ///
+  /// In vi, this message translates to:
+  /// **'Hiếu hỷ'**
+  String get bookGifts;
+
+  /// No description provided for @bookGoals.
+  ///
+  /// In vi, this message translates to:
+  /// **'Mục tiêu, quỹ khẩn cấp'**
+  String get bookGoals;
+
+  /// No description provided for @bookExport.
+  ///
+  /// In vi, this message translates to:
+  /// **'Xuất báo cáo'**
+  String get bookExport;
+
+  /// No description provided for @exportSub.
+  ///
+  /// In vi, this message translates to:
+  /// **'Excel, PDF'**
+  String get exportSub;
+
+  /// No description provided for @comingSoon.
+  ///
+  /// In vi, this message translates to:
+  /// **'Sắp có'**
+  String get comingSoon;
+
+  /// No description provided for @itemCount.
+  ///
+  /// In vi, this message translates to:
+  /// **'{count} khoản'**
+  String itemCount(int count);
+
+  /// No description provided for @budgetCount.
+  ///
+  /// In vi, this message translates to:
+  /// **'{count} nhóm có hạn mức'**
+  String budgetCount(int count);
+
+  /// No description provided for @noResults.
+  ///
+  /// In vi, this message translates to:
+  /// **'Không tìm thấy khoản nào'**
+  String get noResults;
+
+  /// No description provided for @filterCategory.
+  ///
+  /// In vi, this message translates to:
+  /// **'Lọc danh mục'**
+  String get filterCategory;
+
+  /// No description provided for @clearFilter.
+  ///
+  /// In vi, this message translates to:
+  /// **'Bỏ lọc'**
+  String get clearFilter;
 }
 
 class _AppL10nDelegate extends LocalizationsDelegate<AppL10n> {

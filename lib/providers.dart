@@ -60,6 +60,31 @@ final monthProvider = NotifierProvider<MonthNotifier, DateTime>(MonthNotifier.ne
 final monthTotalsProvider = StreamProvider<MonthTotals>(
     (ref) => ref.watch(databaseProvider).watchMonthTotals(ref.watch(monthProvider)));
 
+/// Tháng hiện tại theo đồng hồ máy (Trang chủ, Nhập nhanh luôn dùng tháng này).
+final thisMonthProvider = Provider<DateTime>((ref) {
+  final n = DateTime.now();
+  return DateTime(n.year, n.month);
+});
+
+final monthTotalsForProvider = StreamProvider.family<MonthTotals, DateTime>(
+    (ref, m) => ref.watch(databaseProvider).watchMonthTotals(m));
+
+final categoryTotalsForProvider = StreamProvider.family<List<CategoryTotal>, DateTime>(
+    (ref, m) => ref.watch(databaseProvider).watchCategoryTotals(m));
+
+final budgetsProvider =
+    StreamProvider<Map<String, int>>((ref) => ref.watch(databaseProvider).watchBudgets());
+
+/// Mọi giao dịch (dùng khi tìm kiếm).
+final allTransactionsProvider =
+    StreamProvider<List<Transaction>>((ref) => ref.watch(databaseProvider).watchTransactions());
+
+/// Mẫu nhanh, tính lại mỗi khi có giao dịch mới.
+final templatesProvider = FutureProvider<List<QuickTemplate>>((ref) {
+  ref.watch(recentTransactionsProvider);
+  return ref.watch(databaseProvider).suggestTemplates();
+});
+
 final monthTransactionsProvider = StreamProvider<List<Transaction>>((ref) {
   final m = ref.watch(monthProvider);
   return ref

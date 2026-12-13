@@ -15,9 +15,21 @@ class Categories extends Table {
   TextColumn get name => text().nullable()();
   IntColumn get kind => integer()();
   IntColumn get sortOrder => integer()();
+  // Khoá biểu tượng (core/labels.dart); null = suy từ code.
+  TextColumn get icon => text().nullable()();
+  BoolColumn get hidden => boolean().withDefault(const Constant(false))();
 
   @override
   Set<Column> get primaryKey => {id};
+}
+
+/// Hạn mức chi mỗi tháng: categoryId = [totalBudgetKey] là hạn mức tổng.
+class Budgets extends Table {
+  TextColumn get categoryId => text()();
+  IntColumn get amount => integer().check(const CustomExpression<bool>('amount > 0'))();
+
+  @override
+  Set<Column> get primaryKey => {categoryId};
 }
 
 class Transactions extends Table {
@@ -83,6 +95,17 @@ const seedCategories = <(String, int)>[
   ('otherIn', kindIncome),
 ];
 
+const String totalBudgetKey = '_total';
+
+/// Mẫu nhanh: khoản hay lặp lại (ghi chú + số tiền + danh mục).
+class QuickTemplate {
+  const QuickTemplate({required this.note, required this.amount, required this.kind, required this.categoryId});
+  final String note;
+  final int amount;
+  final int kind;
+  final String categoryId;
+}
+
 class MonthTotals {
   const MonthTotals({required this.income, required this.expense});
   final int income;
@@ -96,7 +119,7 @@ class CategoryTotal {
   final int total;
 }
 
-@DriftDatabase(tables: [Categories, Transactions, AppSettings, Recurrings])
+@DriftDatabase(tables: [Categories, Transactions, AppSettings, Recurrings, Budgets])
 class AppDatabase extends _$AppDatabase {
   AppDatabase(super.e, {this.deviceId = 'local'});
 
@@ -104,7 +127,7 @@ class AppDatabase extends _$AppDatabase {
   final String deviceId;
 
   @override
-  int get schemaVersion => 2;
+  int get schemaVersion => 3;
 
   @override
   MigrationStrategy get migration => MigrationStrategy(
@@ -124,6 +147,11 @@ class AppDatabase extends _$AppDatabase {
         },
         onUpgrade: (m, from, to) async {
           if (from < 2) await m.createTable(recurrings);
+          if (from < 3) {
+            await m.addColumn(categories, categories.icon);
+            await m.addColumn(categories, categories.hidden);
+            await m.createTable(budgets);
+          }
         },
         beforeOpen: (details) async {
           await customStatement('PRAGMA foreign_keys = ON');
@@ -312,6 +340,125 @@ class AppDatabase extends _$AppDatabase {
       deviceId: deviceId,
     ));
     return id;
+  }
+
+  Future<void> updateTransaction(
+    String id, {
+    required int amount,
+    required int kind,
+    required String categoryId,
+    String note = '',
+    DateTime? occurredAt,
+    DateTime? now,
+  }) async {
+    if (amount <= 0) throw ArgumentError.value(amount, 'amount', 'phải > 0');
+    await (update(transactions)..where((t) => t.id.equals(id))).write(TransactionsCompanion(
+      amount: Value(amount),
+      kind: Value(kind),
+      categoryId: Value(categoryId),
+      note: Value(note.trim()),
+      occurredAt: occurredAt == null ? const Value.absent() : Value(occurredAt),
+      updatedAt: Value(now ?? DateTime.now()),
+    ));
+  }
+
+  // ---- Danh mục ----
+
+  Future<String> addCategory({required String name, required int kind, String? icon}) async {
+    final n = name.trim();
+    if (n.isEmpty) throw ArgumentError.value(name, 'name', 'không được rỗng');
+    final maxOrder = categories.sortOrder.max();
+    final row = await (selectOnly(categories)..addColumns([maxOrder])).getSingle();
+    final id = _newId();
+    await into(categories).insert(CategoriesCompanion.insert(
+      id: id,
+      name: Value(n),
+      kind: kind,
+      sortOrder: (row.read(maxOrder) ?? 0) + 1,
+      icon: Value(icon),
+    ));
+    return id;
+  }
+
+  Future<void> updateCategory(String id, {String? name, String? icon}) {
+    final n = name?.trim();
+    if (n != null && n.isEmpty) throw ArgumentError.value(name, 'name', 'không được rỗng');
+    return (update(categories)..where((c) => c.id.equals(id))).write(CategoriesCompanion(
+      name: n == null ? const Value.absent() : Value(n),
+      icon: icon == null ? const Value.absent() : Value(icon),
+    ));
+  }
+
+  Future<void> setCategoryHidden(String id, bool hidden) =>
+      (update(categories)..where((c) => c.id.equals(id))).write(CategoriesCompanion(hidden: Value(hidden)));
+
+  // ---- Ngân sách ----
+
+  /// categoryId (hoặc [totalBudgetKey]) -> hạn mức tháng.
+  Stream<Map<String, int>> watchBudgets() =>
+      select(budgets).watch().map((rows) => {for (final r in rows) r.categoryId: r.amount});
+
+  /// [categoryId] null = hạn mức tổng. amount <= 0 là bỏ hạn mức.
+  Future<void> setBudget(String? categoryId, int amount) {
+    final key = categoryId ?? totalBudgetKey;
+    if (amount <= 0) return (delete(budgets)..where((b) => b.categoryId.equals(key))).go();
+    return into(budgets).insertOnConflictUpdate(BudgetsCompanion.insert(categoryId: key, amount: amount));
+  }
+
+  /// Gợi ý hạn mức: trung bình chi 3 tháng đủ trước [now], làm tròn lên 100.000đ.
+  /// Có thêm [totalBudgetKey] = tổng các nhóm.
+  Future<Map<String, int>> suggestBudgets(DateTime now) async {
+    final from = DateTime(now.year, now.month - 3);
+    final to = DateTime(now.year, now.month);
+    final sum = transactions.amount.sum();
+    final rows = await (selectOnly(transactions)
+          ..addColumns([transactions.categoryId, sum])
+          ..where(transactions.deletedAt.isNull() &
+              transactions.kind.equals(kindExpense) &
+              transactions.occurredAt.isBiggerOrEqualValue(from) &
+              transactions.occurredAt.isSmallerThanValue(to))
+          ..groupBy([transactions.categoryId]))
+        .get();
+    int roundUp(int v) => ((v + 99999) ~/ 100000) * 100000;
+    final out = <String, int>{};
+    var total = 0;
+    for (final r in rows) {
+      final avg = (r.read(sum) ?? 0) ~/ 3;
+      if (avg <= 0) continue;
+      out[r.read(transactions.categoryId)!] = roundUp(avg);
+      total += avg;
+    }
+    if (total > 0) out[totalBudgetKey] = roundUp(total);
+    return out;
+  }
+
+  // ---- Mẫu nhanh ----
+
+  /// Khoản lặp từ 2 lần trong 90 ngày (cùng ghi chú không phân biệt hoa thường, số tiền, danh mục),
+  /// nhiều lần nhất trước, tối đa [limit].
+  Future<List<QuickTemplate>> suggestTemplates({DateTime? now, int limit = 8}) async {
+    final t = now ?? DateTime.now();
+    final rows = await (select(transactions)
+          ..where((x) =>
+              x.deletedAt.isNull() &
+              x.note.equals('').not() &
+              x.occurredAt.isBiggerOrEqualValue(t.subtract(const Duration(days: 90))))
+          ..orderBy([(x) => OrderingTerm.desc(x.occurredAt)]))
+        .get();
+    final counts = <String, int>{};
+    final first = <String, QuickTemplate>{};
+    for (final r in rows) {
+      final key = '${r.kind}|${r.amount}|${r.categoryId}|${r.note.toLowerCase()}';
+      counts[key] = (counts[key] ?? 0) + 1;
+      first.putIfAbsent(key, () => QuickTemplate(
+          note: r.note,
+          amount: r.amount,
+          kind: r.kind,
+          categoryId: r.categoryId));
+    }
+    final keys = counts.keys.where((k) => counts[k]! >= 2).toList()
+      ..sort((a, b) => counts[b]!.compareTo(counts[a]!));
+    return [for (final k in keys.take(limit)) first[k]!];
   }
 
   Future<void> softDelete(String id, {DateTime? now}) =>

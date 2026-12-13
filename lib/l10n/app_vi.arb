@@ -97,7 +97,186 @@
   "recurringNote": "Ghi chú",
   "recurringSave": "Lưu",
   "recurringEveryMonth": "Hằng tháng, ngày {day}",
-  "@recurringEveryMonth": {"placeholders": {"day": {"type": "int"}}},
+  "@recurringEveryMonth": {
+    "placeholders": {
+      "day": {
+        "type": "int"
+      }
+    }
+  },
   "recurringDelete": "Xoá",
-  "recurringDeleteNote": "Giao dịch đã ghi vẫn giữ nguyên."
+  "recurringDeleteNote": "Giao dịch đã ghi vẫn giữ nguyên.",
+  "tabBook": "Sổ",
+  "search": "Tìm",
+  "searchHint": "Tìm ghi chú, danh mục, số tiền",
+  "all": "Tất cả",
+  "monthTitle": "Tháng {month}/{year}",
+  "@monthTitle": {
+    "placeholders": {
+      "month": {
+        "type": "int"
+      },
+      "year": {
+        "type": "int"
+      }
+    }
+  },
+  "spendLeft": "Còn được chi tháng này",
+  "spentOfLimit": "Đã chi {spent} / {limit}",
+  "@spentOfLimit": {
+    "placeholders": {
+      "spent": {
+        "type": "String"
+      },
+      "limit": {
+        "type": "String"
+      }
+    }
+  },
+  "perDay": "~{amount}/ngày",
+  "@perDay": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "overBudget": "Đã vượt hạn mức {amount}",
+  "@overBudget": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "setBudgetCta": "Đặt hạn mức chi tháng để biết mỗi ngày còn tiêu được bao nhiêu.",
+  "setBudget": "Đặt hạn mức",
+  "savedLabel": "Để dành",
+  "mainGroups": "Nhóm chi chính",
+  "editLimits": "Sửa hạn mức",
+  "upcoming": "Sắp đến hạn",
+  "recurringOn": "Ngày {date} · định kỳ",
+  "@recurringOn": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "categoryLeft": "{name} còn {amount} tháng này",
+  "@categoryLeft": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "categoryOver": "{name} đã vượt hạn mức {amount}",
+  "@categoryOver": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "templates": "Mẫu nhanh",
+  "more": "Thêm",
+  "saveExpense": "Lưu khoản chi",
+  "saveIncome": "Lưu khoản thu",
+  "editTransaction": "Sửa khoản",
+  "saveChanges": "Lưu thay đổi",
+  "noteHint": "Ghi chú, vd. phở 40k",
+  "allCategories": "Tất cả danh mục",
+  "newCategory": "Danh mục mới",
+  "editCategory": "Sửa danh mục",
+  "categories": "Danh mục",
+  "categoryNameLabel": "Tên danh mục",
+  "iconLabel": "Biểu tượng",
+  "showInList": "Hiện khi nhập",
+  "hiddenTag": "Đang ẩn",
+  "budgets": "Hạn mức chi tháng",
+  "budgetTotal": "Hạn mức tổng",
+  "budgetTotalHint": "Tổng số tiền cả nhà định chi trong một tháng",
+  "useSuggestion": "Điền theo trung bình 3 tháng trước",
+  "suggestionNone": "Chưa đủ số liệu 3 tháng trước để gợi ý.",
+  "noLimit": "Chưa đặt",
+  "amountHint": "vd. 5tr, 500k, 1tr2",
+  "amountLabel": "Số tiền",
+  "cancel": "Huỷ",
+  "removeLimit": "Bỏ hạn mức",
+  "statsUp": "Chi tăng {pct}% so với tháng trước",
+  "@statsUp": {
+    "placeholders": {
+      "pct": {
+        "type": "int"
+      }
+    }
+  },
+  "statsDown": "Chi giảm {pct}% so với tháng trước",
+  "@statsDown": {
+    "placeholders": {
+      "pct": {
+        "type": "int"
+      }
+    }
+  },
+  "statsSame": "Chi bằng tháng trước",
+  "statsSaveRate": "Để dành {pct}% thu nhập",
+  "@statsSaveRate": {
+    "placeholders": {
+      "pct": {
+        "type": "int"
+      }
+    }
+  },
+  "statsMonthExpense": "Chi trong tháng",
+  "statsTapBar": "Chạm vào cột để xem số từng tháng",
+  "statsBarDetail": "Tháng {month}: thu {income}, chi {expense}",
+  "@statsBarDetail": {
+    "placeholders": {
+      "month": {
+        "type": "int"
+      },
+      "income": {
+        "type": "String"
+      },
+      "expense": {
+        "type": "String"
+      }
+    }
+  },
+  "bookNetWorth": "Tài sản ròng",
+  "bookGoldLand": "Vàng, đất",
+  "bookSavings": "Sổ tiết kiệm",
+  "bookLoans": "Vay, cho vay",
+  "bookGifts": "Hiếu hỷ",
+  "bookGoals": "Mục tiêu, quỹ khẩn cấp",
+  "bookExport": "Xuất báo cáo",
+  "exportSub": "Excel, PDF",
+  "comingSoon": "Sắp có",
+  "itemCount": "{count} khoản",
+  "@itemCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "budgetCount": "{count} nhóm có hạn mức",
+  "@budgetCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "noResults": "Không tìm thấy khoản nào",
+  "filterCategory": "Lọc danh mục",
+  "clearFilter": "Bỏ lọc"
 }

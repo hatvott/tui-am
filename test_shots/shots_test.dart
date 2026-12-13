@@ -35,7 +35,7 @@ Future<void> shot(WidgetTester t, String name) async {
   await expectLater(find.byType(TuiAmApp), matchesGoldenFile('goldens/$name.png'));
 }
 
-Future<void> run(WidgetTester t, {required ThemeMode mode, required String suffix}) async {
+Future<void> run(WidgetTester t, {required ThemeMode mode, required String suffix, double textScale = 1.0}) async {
   t.view.physicalSize = const Size(1170, 2532);
   t.view.devicePixelRatio = 3.0;
   addTearDown(t.view.reset);
@@ -53,12 +53,21 @@ Future<void> run(WidgetTester t, {required ThemeMode mode, required String suffi
     await db.addTransaction(amount: 500000, kind: kindExpense, categoryId: 'seed_gift', note: 'Mừng cưới Lan', occurredAt: d(13), now: now);
     await db.addTransaction(amount: 2000000, kind: kindIncome, categoryId: 'seed_bonus', note: 'Thưởng', occurredAt: d(13, 11), now: now);
     await db.addRecurring(amount: 1850000, kind: kindExpense, categoryId: 'seed_bills', dayOfMonth: 5, note: 'Tiền điện', now: now);
+    await db.addRecurring(amount: 4000000, kind: kindExpense, categoryId: 'seed_home', dayOfMonth: (now.day + 3).clamp(1, 28), note: 'Tiền nhà', now: now);
+    final pm = DateTime(now.year, now.month - 1, 10);
+    await db.addTransaction(amount: 5200000, kind: kindExpense, categoryId: 'seed_market', note: 'Đi chợ', occurredAt: pm, now: pm);
+    await db.addTransaction(amount: 30000000, kind: kindIncome, categoryId: 'seed_salary', note: 'Lương', occurredAt: pm, now: pm);
+    await db.addTransaction(amount: 45000, kind: kindExpense, categoryId: 'seed_food', note: 'Cà phê', occurredAt: d(11), now: now);
+    await db.setBudget(null, 15000000);
+    await db.setBudget('seed_kids', 4000000);
+    await db.setBudget('seed_bills', 2000000);
+    await db.setBudget('seed_food', 5000000);
   });
   await t.pumpWidget(ProviderScope(
     overrides: [
       secureStoreProvider.overrideWithValue(MemorySecureStore()),
       databaseProvider.overrideWithValue(db),
-      initialPrefsProvider.overrideWithValue(Prefs(languageCode: 'vi', themeMode: mode)),
+      initialPrefsProvider.overrideWithValue(Prefs(languageCode: 'vi', themeMode: mode, textScale: textScale)),
       initialHasPinProvider.overrideWithValue(false),
       biometricsProvider.overrideWithValue(FakeBiometrics(available: false)),
     ],
@@ -73,6 +82,7 @@ Future<void> run(WidgetTester t, {required ThemeMode mode, required String suffi
   await shot(t, '01_trang_chu$suffix');
   await t.tap(find.bySemanticsLabel('Thêm khoản'));
   await shot(t, '02_nhap_chi_rong$suffix');
+  await t.tap(find.bySemanticsLabel('Ăn uống').last);
   await tapKeys(t, '45');
   await t.tap(find.text('000').first);
   await shot(t, '02_nhap_chi$suffix');
@@ -80,11 +90,31 @@ Future<void> run(WidgetTester t, {required ThemeMode mode, required String suffi
   await shot(t, '02_nhap_thu$suffix');
   await t.tap(find.byTooltip('Đóng'));
   await t.pumpAndSettle();
-  await t.tap(find.text('Giao dịch').last);
+  await t.tap(find.bySemanticsLabel('Giao dịch').first);
   await shot(t, '03_giao_dich$suffix');
-  await t.tap(find.text('Thống kê').last);
+  await t.tap(find.text('Học phí bé').first);
+  await shot(t, '03b_sua_khoan$suffix');
+  await t.tap(find.byTooltip('Đóng'));
+  await t.pumpAndSettle();
+  await t.tap(find.byTooltip('Tìm').last);
+  await t.pumpAndSettle();
+  await t.enterText(find.byType(TextField), 'ca phe');
+  await shot(t, '03c_tim$suffix');
+  await t.tap(find.byTooltip('Đóng'));
+  await t.pumpAndSettle();
+  await t.tap(find.bySemanticsLabel('Thống kê').first);
   await shot(t, '04_thong_ke$suffix');
-  await t.tap(find.text('Trang chủ').last);
+  await t.tap(find.bySemanticsLabel('Sổ').first);
+  await shot(t, '06_so$suffix');
+  await t.tap(find.text('Hạn mức chi tháng'));
+  await shot(t, '07_han_muc$suffix');
+  await t.tap(find.byType(BackButton));
+  await t.pumpAndSettle();
+  await t.tap(find.text('Danh mục').last);
+  await shot(t, '08_danh_muc$suffix');
+  await t.tap(find.byType(BackButton));
+  await t.pumpAndSettle();
+  await t.tap(find.bySemanticsLabel('Trang chủ').first);
   await t.pumpAndSettle();
   await t.tap(find.byTooltip('Cài đặt'));
   await shot(t, '05_cai_dat$suffix');
@@ -101,4 +131,5 @@ void main() {
   });
   testWidgets('sáng', (t) => run(t, mode: ThemeMode.light, suffix: ''));
   testWidgets('tối', (t) => run(t, mode: ThemeMode.dark, suffix: '_toi'));
+  testWidgets('chữ lớn', (t) => run(t, mode: ThemeMode.light, suffix: '_lon', textScale: 1.3));
 }

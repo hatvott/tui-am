@@ -271,4 +271,223 @@ class AppL10nVi extends AppL10n {
 
   @override
   String get recurringDeleteNote => 'Giao dịch đã ghi vẫn giữ nguyên.';
+
+  @override
+  String get tabBook => 'Sổ';
+
+  @override
+  String get search => 'Tìm';
+
+  @override
+  String get searchHint => 'Tìm ghi chú, danh mục, số tiền';
+
+  @override
+  String get all => 'Tất cả';
+
+  @override
+  String monthTitle(int month, int year) {
+    return 'Tháng $month/$year';
+  }
+
+  @override
+  String get spendLeft => 'Còn được chi tháng này';
+
+  @override
+  String spentOfLimit(String spent, String limit) {
+    return 'Đã chi $spent / $limit';
+  }
+
+  @override
+  String perDay(String amount) {
+    return '~$amount/ngày';
+  }
+
+  @override
+  String overBudget(String amount) {
+    return 'Đã vượt hạn mức $amount';
+  }
+
+  @override
+  String get setBudgetCta =>
+      'Đặt hạn mức chi tháng để biết mỗi ngày còn tiêu được bao nhiêu.';
+
+  @override
+  String get setBudget => 'Đặt hạn mức';
+
+  @override
+  String get savedLabel => 'Để dành';
+
+  @override
+  String get mainGroups => 'Nhóm chi chính';
+
+  @override
+  String get editLimits => 'Sửa hạn mức';
+
+  @override
+  String get upcoming => 'Sắp đến hạn';
+
+  @override
+  String recurringOn(String date) {
+    return 'Ngày $date · định kỳ';
+  }
+
+  @override
+  String categoryLeft(String name, String amount) {
+    return '$name còn $amount tháng này';
+  }
+
+  @override
+  String categoryOver(String name, String amount) {
+    return '$name đã vượt hạn mức $amount';
+  }
+
+  @override
+  String get templates => 'Mẫu nhanh';
+
+  @override
+  String get more => 'Thêm';
+
+  @override
+  String get saveExpense => 'Lưu khoản chi';
+
+  @override
+  String get saveIncome => 'Lưu khoản thu';
+
+  @override
+  String get editTransaction => 'Sửa khoản';
+
+  @override
+  String get saveChanges => 'Lưu thay đổi';
+
+  @override
+  String get noteHint => 'Ghi chú, vd. phở 40k';
+
+  @override
+  String get allCategories => 'Tất cả danh mục';
+
+  @override
+  String get newCategory => 'Danh mục mới';
+
+  @override
+  String get editCategory => 'Sửa danh mục';
+
+  @override
+  String get categories => 'Danh mục';
+
+  @override
+  String get categoryNameLabel => 'Tên danh mục';
+
+  @override
+  String get iconLabel => 'Biểu tượng';
+
+  @override
+  String get showInList => 'Hiện khi nhập';
+
+  @override
+  String get hiddenTag => 'Đang ẩn';
+
+  @override
+  String get budgets => 'Hạn mức chi tháng';
+
+  @override
+  String get budgetTotal => 'Hạn mức tổng';
+
+  @override
+  String get budgetTotalHint => 'Tổng số tiền cả nhà định chi trong một tháng';
+
+  @override
+  String get useSuggestion => 'Điền theo trung bình 3 tháng trước';
+
+  @override
+  String get suggestionNone => 'Chưa đủ số liệu 3 tháng trước để gợi ý.';
+
+  @override
+  String get noLimit => 'Chưa đặt';
+
+  @override
+  String get amountHint => 'vd. 5tr, 500k, 1tr2';
+
+  @override
+  String get amountLabel => 'Số tiền';
+
+  @override
+  String get cancel => 'Huỷ';
+
+  @override
+  String get removeLimit => 'Bỏ hạn mức';
+
+  @override
+  String statsUp(int pct) {
+    return 'Chi tăng $pct% so với tháng trước';
+  }
+
+  @override
+  String statsDown(int pct) {
+    return 'Chi giảm $pct% so với tháng trước';
+  }
+
+  @override
+  String get statsSame => 'Chi bằng tháng trước';
+
+  @override
+  String statsSaveRate(int pct) {
+    return 'Để dành $pct% thu nhập';
+  }
+
+  @override
+  String get statsMonthExpense => 'Chi trong tháng';
+
+  @override
+  String get statsTapBar => 'Chạm vào cột để xem số từng tháng';
+
+  @override
+  String statsBarDetail(int month, String income, String expense) {
+    return 'Tháng $month: thu $income, chi $expense';
+  }
+
+  @override
+  String get bookNetWorth => 'Tài sản ròng';
+
+  @override
+  String get bookGoldLand => 'Vàng, đất';
+
+  @override
+  String get bookSavings => 'Sổ tiết kiệm';
+
+  @override
+  String get bookLoans => 'Vay, cho vay';
+
+  @override
+  String get bookGifts => 'Hiếu hỷ';
+
+  @override
+  String get bookGoals => 'Mục tiêu, quỹ khẩn cấp';
+
+  @override
+  String get bookExport => 'Xuất báo cáo';
+
+  @override
+  String get exportSub => 'Excel, PDF';
+
+  @override
+  String get comingSoon => 'Sắp có';
+
+  @override
+  String itemCount(int count) {
+    return '$count khoản';
+  }
+
+  @override
+  String budgetCount(int count) {
+    return '$count nhóm có hạn mức';
+  }
+
+  @override
+  String get noResults => 'Không tìm thấy khoản nào';
+
+  @override
+  String get filterCategory => 'Lọc danh mục';
+
+  @override
+  String get clearFilter => 'Bỏ lọc';
 }

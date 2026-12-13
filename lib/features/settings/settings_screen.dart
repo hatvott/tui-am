@@ -5,6 +5,8 @@ import '../../core/prefs.dart';
 import '../../core/theme.dart';
 import '../../l10n/app_localizations.dart';
 import '../../providers.dart';
+import '../budget/budget_screen.dart';
+import '../categories/categories_screen.dart';
 import 'recurring_screen.dart';
 
 class SettingsScreen extends ConsumerWidget {
@@ -76,6 +78,22 @@ class SettingsScreen extends ConsumerWidget {
                 prefs.textScale,
                 n.setTextScale,
               ),
+            ),
+            ListTile(
+              contentPadding: EdgeInsets.zero,
+              leading: const Icon(Icons.flag_outlined),
+              title: Text(l.budgets),
+              trailing: const Icon(Icons.chevron_right),
+              onTap: () => Navigator.of(context)
+                  .push(MaterialPageRoute<void>(builder: (_) => const BudgetScreen())),
+            ),
+            ListTile(
+              contentPadding: EdgeInsets.zero,
+              leading: const Icon(Icons.category_outlined),
+              title: Text(l.categories),
+              trailing: const Icon(Icons.chevron_right),
+              onTap: () => Navigator.of(context)
+                  .push(MaterialPageRoute<void>(builder: (_) => const CategoriesScreen())),
             ),
             ListTile(
               contentPadding: EdgeInsets.zero,

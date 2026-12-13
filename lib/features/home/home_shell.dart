@@ -4,12 +4,12 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../core/theme.dart';
 import '../../l10n/app_localizations.dart';
 import '../quick_add/quick_add_screen.dart';
+import '../book/book_screen.dart';
 import '../stats/stats_screen.dart';
 import '../transactions/transactions_screen.dart';
 import 'home_screen.dart';
 
-/// Khung chính: thanh dưới 2 mục + nút + ở giữa (DESIGN.md mục 4).
-/// Các mục Thống kê, Sổ thêm ở Mốc C.
+/// Khung chính PA2: Trang chủ, Giao dịch, nút + ở giữa, Thống kê, Sổ (lỗi #1 rà soát).
 class HomeShell extends ConsumerStatefulWidget {
   const HomeShell({super.key});
 
@@ -19,6 +19,7 @@ class HomeShell extends ConsumerStatefulWidget {
 
 class _HomeShellState extends ConsumerState<HomeShell> {
   int _index = 0;
+  final _searchSignal = ValueNotifier<int>(0);
 
   void _openQuickAdd() {
     Navigator.of(context).push(MaterialPageRoute<void>(
@@ -27,17 +28,41 @@ class _HomeShellState extends ConsumerState<HomeShell> {
     ));
   }
 
+  void _go(int i) => setState(() => _index = i);
+
+  /// Trang chủ bấm Tìm: sang tab Giao dịch và mở ô tìm.
+  void _openSearch() {
+    _go(1);
+    _searchSignal.value++;
+  }
+
+  @override
+  void dispose() {
+    _searchSignal.dispose();
+    super.dispose();
+  }
+
   @override
   Widget build(BuildContext context) {
     final l = AppL10n.of(context);
     final c = context.colors;
+    Widget item(int i, IconData icon, IconData selected, String label) => Expanded(
+          child: _NavItem(
+            icon: icon,
+            selectedIcon: selected,
+            label: label,
+            selected: _index == i,
+            onTap: () => _go(i),
+          ),
+        );
     return Scaffold(
       body: IndexedStack(
         index: _index,
         children: [
-          HomeScreen(onSeeAll: () => setState(() => _index = 1)),
-          const TransactionsScreen(),
+          HomeScreen(onSeeAll: () => _go(1), onSearch: _openSearch),
+          TransactionsScreen(searchSignal: _searchSignal),
           const StatsScreen(),
+          const BookScreen(),
         ],
       ),
       bottomNavigationBar: Container(
@@ -51,51 +76,32 @@ class _HomeShellState extends ConsumerState<HomeShell> {
             height: 76,
             child: Row(
               children: [
+                item(0, Icons.home_outlined, Icons.home, l.tabHome),
+                item(1, Icons.receipt_long_outlined, Icons.receipt_long, l.tabTransactions),
                 Expanded(
-                  child: _NavItem(
-                    icon: Icons.home_outlined,
-                    selectedIcon: Icons.home,
-                    label: l.tabHome,
-                    selected: _index == 0,
-                    onTap: () => setState(() => _index = 0),
-                  ),
-                ),
-                Expanded(
-                  child: _NavItem(
-                    icon: Icons.bar_chart_outlined,
-                    selectedIcon: Icons.bar_chart,
-                    label: l.tabStats,
-                    selected: _index == 2,
-                    onTap: () => setState(() => _index = 2),
-                  ),
-                ),
-                Semantics(
-                  button: true,
-                  label: l.addTransaction,
-                  excludeSemantics: true,
-                  child: GestureDetector(
-                    onTap: _openQuickAdd,
-                    child: Container(
-                      width: 64,
-                      height: 64,
-                      decoration: BoxDecoration(
-                        color: Theme.of(context).colorScheme.primary,
-                        shape: BoxShape.circle,
-                        border: Border.all(color: c.accBorder, width: 3),
+                  child: Center(
+                    child: Semantics(
+                      button: true,
+                      label: l.addTransaction,
+                      excludeSemantics: true,
+                      child: GestureDetector(
+                        onTap: _openQuickAdd,
+                        child: Container(
+                          width: 60,
+                          height: 60,
+                          decoration: BoxDecoration(
+                            color: Theme.of(context).colorScheme.primary,
+                            shape: BoxShape.circle,
+                            border: Border.all(color: c.accBorder, width: 3),
+                          ),
+                          child: Icon(Icons.add, size: 34, color: Theme.of(context).colorScheme.onPrimary),
+                        ),
                       ),
-                      child: Icon(Icons.add, size: 36, color: Theme.of(context).colorScheme.onPrimary),
                     ),
                   ),
                 ),
-                Expanded(
-                  child: _NavItem(
-                    icon: Icons.receipt_long_outlined,
-                    selectedIcon: Icons.receipt_long,
-                    label: l.tabTransactions,
-                    selected: _index == 1,
-                    onTap: () => setState(() => _index = 1),
-                  ),
-                ),
+                item(2, Icons.bar_chart_outlined, Icons.bar_chart, l.tabStats),
+                item(3, Icons.menu_book_outlined, Icons.menu_book, l.tabBook),
               ],
             ),
           ),
@@ -132,7 +138,7 @@ class _NavItem extends StatelessWidget {
           mainAxisAlignment: MainAxisAlignment.center,
           children: [
             Container(
-              padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 4),
+              padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 4),
               decoration: selected
                   ? BoxDecoration(
                       color: Theme.of(context).colorScheme.primary,

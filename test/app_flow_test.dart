@@ -65,7 +65,7 @@ void main() {
     await t.enterText(find.byType(TextField), 'cà phê 45k');
     await t.pumpAndSettle();
     expect(find.text('45.000đ'), findsOneWidget);
-    await t.tap(find.text('Lưu'));
+    await t.tap(find.text('Lưu khoản chi'));
     await t.runAsync(() => Future<void>.delayed(const Duration(milliseconds: 300)));
     await t.pumpAndSettle();
 

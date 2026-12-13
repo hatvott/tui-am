@@ -19,7 +19,9 @@ class TransactionTile extends StatelessWidget {
     final locale = Localizations.localeOf(context).languageCode;
     final isIncome = tx.kind == kindIncome;
     final name = category == null ? '' : categoryName(l, category!);
-    final title = tx.note.isEmpty ? name : tx.note;
+    // Ghi chú trùng tên danh mục thì chỉ hiện một dòng (lỗi #4 rà soát).
+    final sameAsName = tx.note.trim().toLowerCase() == name.toLowerCase();
+    final title = tx.note.isEmpty || sameAsName ? name : tx.note;
     final amountText = formatDong(isIncome ? tx.amount : -tx.amount, locale: locale, sign: true);
     return Semantics(
       label: '$title, $amountText',
@@ -42,7 +44,7 @@ class TransactionTile extends StatelessWidget {
                   children: [
                     Text(title, maxLines: 2, overflow: TextOverflow.ellipsis,
                         style: const TextStyle(fontSize: 16, fontWeight: FontWeight.w700)),
-                    if (tx.note.isNotEmpty && name.isNotEmpty)
+                    if (tx.note.isNotEmpty && !sameAsName && name.isNotEmpty)
                       Text(name, style: Theme.of(context).textTheme.bodySmall),
                   ],
                 ),

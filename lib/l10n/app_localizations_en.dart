@@ -272,4 +272,223 @@ class AppL10nEn extends AppL10n {
 
   @override
   String get recurringDeleteNote => 'Transactions already recorded are kept.';
+
+  @override
+  String get tabBook => 'Book';
+
+  @override
+  String get search => 'Search';
+
+  @override
+  String get searchHint => 'Search notes, categories, amounts';
+
+  @override
+  String get all => 'All';
+
+  @override
+  String monthTitle(int month, int year) {
+    return '$month/$year';
+  }
+
+  @override
+  String get spendLeft => 'Left to spend this month';
+
+  @override
+  String spentOfLimit(String spent, String limit) {
+    return 'Spent $spent of $limit';
+  }
+
+  @override
+  String perDay(String amount) {
+    return '~$amount/day';
+  }
+
+  @override
+  String overBudget(String amount) {
+    return 'Over the limit by $amount';
+  }
+
+  @override
+  String get setBudgetCta =>
+      'Set a monthly limit to see how much you can spend each day.';
+
+  @override
+  String get setBudget => 'Set a limit';
+
+  @override
+  String get savedLabel => 'Saved';
+
+  @override
+  String get mainGroups => 'Main spending';
+
+  @override
+  String get editLimits => 'Edit limits';
+
+  @override
+  String get upcoming => 'Coming up';
+
+  @override
+  String recurringOn(String date) {
+    return '$date · recurring';
+  }
+
+  @override
+  String categoryLeft(String name, String amount) {
+    return '$name: $amount left this month';
+  }
+
+  @override
+  String categoryOver(String name, String amount) {
+    return '$name is over the limit by $amount';
+  }
+
+  @override
+  String get templates => 'Quick picks';
+
+  @override
+  String get more => 'More';
+
+  @override
+  String get saveExpense => 'Save expense';
+
+  @override
+  String get saveIncome => 'Save income';
+
+  @override
+  String get editTransaction => 'Edit entry';
+
+  @override
+  String get saveChanges => 'Save changes';
+
+  @override
+  String get noteHint => 'Note, e.g. pho 40k';
+
+  @override
+  String get allCategories => 'All categories';
+
+  @override
+  String get newCategory => 'New category';
+
+  @override
+  String get editCategory => 'Edit category';
+
+  @override
+  String get categories => 'Categories';
+
+  @override
+  String get categoryNameLabel => 'Category name';
+
+  @override
+  String get iconLabel => 'Icon';
+
+  @override
+  String get showInList => 'Show when adding';
+
+  @override
+  String get hiddenTag => 'Hidden';
+
+  @override
+  String get budgets => 'Monthly limits';
+
+  @override
+  String get budgetTotal => 'Total limit';
+
+  @override
+  String get budgetTotalHint => 'What the family plans to spend in a month';
+
+  @override
+  String get useSuggestion => 'Fill from the last 3 months';
+
+  @override
+  String get suggestionNone => 'Not enough data from the last 3 months yet.';
+
+  @override
+  String get noLimit => 'Not set';
+
+  @override
+  String get amountHint => 'e.g. 5m, 500k';
+
+  @override
+  String get amountLabel => 'Amount';
+
+  @override
+  String get cancel => 'Cancel';
+
+  @override
+  String get removeLimit => 'Remove limit';
+
+  @override
+  String statsUp(int pct) {
+    return 'Spending up $pct% vs last month';
+  }
+
+  @override
+  String statsDown(int pct) {
+    return 'Spending down $pct% vs last month';
+  }
+
+  @override
+  String get statsSame => 'Spending same as last month';
+
+  @override
+  String statsSaveRate(int pct) {
+    return 'Saved $pct% of income';
+  }
+
+  @override
+  String get statsMonthExpense => 'Spent this month';
+
+  @override
+  String get statsTapBar => 'Tap a bar to see that month';
+
+  @override
+  String statsBarDetail(int month, String income, String expense) {
+    return 'Month $month: in $income, out $expense';
+  }
+
+  @override
+  String get bookNetWorth => 'Net worth';
+
+  @override
+  String get bookGoldLand => 'Gold, land';
+
+  @override
+  String get bookSavings => 'Savings deposits';
+
+  @override
+  String get bookLoans => 'Loans';
+
+  @override
+  String get bookGifts => 'Weddings & funerals';
+
+  @override
+  String get bookGoals => 'Goals, emergency fund';
+
+  @override
+  String get bookExport => 'Export';
+
+  @override
+  String get exportSub => 'Excel, PDF';
+
+  @override
+  String get comingSoon => 'Coming soon';
+
+  @override
+  String itemCount(int count) {
+    return '$count items';
+  }
+
+  @override
+  String budgetCount(int count) {
+    return '$count limits set';
+  }
+
+  @override
+  String get noResults => 'No matching entries';
+
+  @override
+  String get filterCategory => 'Filter category';
+
+  @override
+  String get clearFilter => 'Clear filter';
 }
