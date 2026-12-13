@@ -6,7 +6,7 @@ import '../../core/theme.dart';
 import '../../data/database.dart';
 import '../../l10n/app_localizations.dart';
 
-/// Một dòng giao dịch: thu có dấu + màu xanh, chi có dấu − màu chữ (không dùng đỏ).
+/// Một dòng giao dịch: thu có dấu + màu xanh, chi có dấu − màu chữ (chi màu đất nung).
 class TransactionTile extends StatelessWidget {
   const TransactionTile({super.key, required this.tx, required this.category});
   final Transaction tx;
@@ -31,8 +31,8 @@ class TransactionTile extends StatelessWidget {
           child: Row(
             children: [
               CircleAvatar(
-                backgroundColor: c.track,
-                foregroundColor: Theme.of(context).colorScheme.onSurface,
+                backgroundColor: (isIncome ? c.thu : c.chi).withValues(alpha: 0.16),
+                foregroundColor: isIncome ? c.thu : c.chi,
                 child: Icon(category == null ? Icons.sell_outlined : categoryIcon(category!)),
               ),
               const SizedBox(width: 12),
@@ -54,7 +54,7 @@ class TransactionTile extends StatelessWidget {
                   fontSize: 18,
                   fontWeight: FontWeight.w700,
                   fontFeatures: tabular,
-                  color: isIncome ? c.thu : Theme.of(context).colorScheme.onSurface,
+                  color: isIncome ? c.thu : c.chi,
                 ),
               ),
             ],

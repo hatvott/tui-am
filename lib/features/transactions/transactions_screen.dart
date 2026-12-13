@@ -69,7 +69,7 @@ class TransactionsScreen extends ConsumerWidget {
                 Text('${l.income}: ${formatDong(totals.income, locale: locale, sign: true)}',
                     style: TextStyle(color: context.colors.thu, fontWeight: FontWeight.w700)),
                 Text('${l.expense}: ${formatDong(-totals.expense, locale: locale)}',
-                    style: const TextStyle(fontWeight: FontWeight.w700)),
+                    style: TextStyle(color: context.colors.chi, fontWeight: FontWeight.w700)),
               ],
             ),
           ),

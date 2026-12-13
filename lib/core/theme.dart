@@ -4,6 +4,7 @@ import 'package:flutter/material.dart';
 class AppColors extends ThemeExtension<AppColors> {
   const AppColors({
     required this.thu,
+    required this.chi,
     required this.mute,
     required this.ok,
     required this.coin,
@@ -13,13 +14,14 @@ class AppColors extends ThemeExtension<AppColors> {
     required this.accBorder,
   });
 
-  final Color thu, mute, ok, coin, edge, track, line;
+  final Color thu, chi, mute, ok, coin, edge, track, line;
 
   /// Viền nâu của vật màu cam ở chế độ sáng (cam trên kem chỉ 2,34:1); trong suốt ở chế độ tối.
   final Color accBorder;
 
   static const light = AppColors(
     thu: Color(0xFF2F7D4A),
+    chi: Color(0xFFB5441F),
     mute: Color(0xFF7A5A44),
     ok: Color(0xFFBFE3B4),
     coin: Color(0xFFFFC93C),
@@ -30,6 +32,7 @@ class AppColors extends ThemeExtension<AppColors> {
   );
   static const dark = AppColors(
     thu: Color(0xFF7FD48F),
+    chi: Color(0xFFFF9E80),
     mute: Color(0xFFD8BFA8),
     ok: Color(0xFF3C5A3A),
     coin: Color(0xFFFFC93C),

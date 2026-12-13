@@ -104,9 +104,9 @@ class StatsScreen extends ConsumerWidget {
                         label: '${i + 1}: ${l.income} ${year[i].income}, ${l.expense} ${year[i].expense}',
                         child: Column(mainAxisAlignment: MainAxisAlignment.end, children: [
                           Row(crossAxisAlignment: CrossAxisAlignment.end, mainAxisSize: MainAxisSize.min, children: [
-                            _Bar(height: 100 * year[i].income / maxBar, color: Theme.of(context).colorScheme.primary),
+                            _Bar(height: 100 * year[i].income / maxBar, color: c.thu),
                             const SizedBox(width: 1),
-                            _Bar(height: 100 * year[i].expense / maxBar, color: Theme.of(context).colorScheme.tertiary),
+                            _Bar(height: 100 * year[i].expense / maxBar, color: c.chi),
                           ]),
                           const SizedBox(height: 4),
                           Text('${i + 1}', style: const TextStyle(fontSize: 11)),
@@ -118,9 +118,9 @@ class StatsScreen extends ConsumerWidget {
             ),
           const SizedBox(height: 8),
           Row(mainAxisAlignment: MainAxisAlignment.center, children: [
-            _Legend(color: Theme.of(context).colorScheme.primary, label: l.income),
+            _Legend(color: c.thu, label: l.income),
             const SizedBox(width: 16),
-            _Legend(color: Theme.of(context).colorScheme.tertiary, label: l.expense),
+            _Legend(color: c.chi, label: l.expense),
           ]),
         ],
       ),

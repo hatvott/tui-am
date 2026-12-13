@@ -99,6 +99,7 @@ class _QuickAddScreenState extends ConsumerState<QuickAddScreen> {
     final locale = Localizations.localeOf(context).languageCode;
     final c = context.colors;
     final amount = digitsToAmount(_digits);
+    final kindColor = _kind == kindIncome ? c.thu : c.chi;
     final cats = (ref.watch(categoriesProvider).value ?? const <Category>[])
         .where((x) => x.kind == _kind)
         .toList();
@@ -122,15 +123,15 @@ class _QuickAddScreenState extends ConsumerState<QuickAddScreen> {
                   SegmentedButton<int>(
                     showSelectedIcon: false,
                     segments: [
-                      ButtonSegment(value: kindExpense, label: Text(l.expense)),
-                      ButtonSegment(value: kindIncome, label: Text(l.income)),
+                      ButtonSegment(value: kindExpense, label: Text('− ${l.expense}')),
+                      ButtonSegment(value: kindIncome, label: Text('+ ${l.income}')),
                     ],
                     selected: {_kind},
                     onSelectionChanged: (s) => _setKind(s.first),
                     style: SegmentedButton.styleFrom(
                       minimumSize: const Size(0, 52),
-                      selectedBackgroundColor: Theme.of(context).colorScheme.primary,
-                      selectedForegroundColor: Theme.of(context).colorScheme.onPrimary,
+                      selectedBackgroundColor: kindColor,
+                      selectedForegroundColor: Colors.white,
                       textStyle: const TextStyle(fontSize: 18, fontWeight: FontWeight.w700),
                       side: BorderSide(color: c.edge, width: 1.5),
                     ),
@@ -150,7 +151,7 @@ class _QuickAddScreenState extends ConsumerState<QuickAddScreen> {
                                 fontSize: 44,
                                 fontWeight: FontWeight.w700,
                                 fontFeatures: tabular,
-                                color: amount == 0 ? c.mute : Theme.of(context).colorScheme.onSurface,
+                                color: amount == 0 ? c.mute : kindColor,
                               ),
                             ),
                           ),
@@ -242,7 +243,14 @@ class _QuickAddScreenState extends ConsumerState<QuickAddScreen> {
                 width: double.infinity,
                 height: 56,
                 child: amount > 0
-                    ? FilledButton(onPressed: _saving ? null : _save, child: Text(l.save))
+                    ? FilledButton(
+                        style: FilledButton.styleFrom(
+                          backgroundColor: kindColor,
+                          foregroundColor: Colors.white,
+                          side: BorderSide.none,
+                        ),
+                        onPressed: _saving ? null : _save,
+                        child: Text(l.save))
                     : OutlinedButton(
                         onPressed: null,
                         child: Text(l.saveNeedAmount),

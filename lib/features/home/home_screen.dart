@@ -66,7 +66,7 @@ class HomeScreen extends ConsumerWidget {
           LayoutBuilder(builder: (context, box) {
             final tight = MediaQuery.textScalerOf(context).scale(16) > 20.8; // chữ >= x1,3: xếp dọc
             final income = _Stat(label: l.income, value: totals.income, color: c.thu, plus: true, locale: locale);
-            final expense = _Stat(label: l.expense, value: totals.expense, color: null, plus: false, locale: locale);
+            final expense = _Stat(label: l.expense, value: totals.expense, color: c.chi, plus: false, locale: locale);
             return tight
                 ? Column(children: [income, const SizedBox(height: 12), expense])
                 : Row(children: [
