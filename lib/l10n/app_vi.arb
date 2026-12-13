@@ -88,5 +88,16 @@
   "statsByCategory": "Chi theo danh mục",
   "statsYear": "Cả năm",
   "statsNoData": "Chưa có số liệu",
-  "statsSaved": "Tích luỹ năm"
+  "statsSaved": "Tích luỹ năm",
+  "recurring": "Khoản định kỳ",
+  "recurringEmpty": "Chưa có khoản định kỳ. Thêm lương, tiền nhà... để app tự ghi mỗi tháng.",
+  "recurringAdd": "Thêm khoản định kỳ",
+  "recurringDay": "Ngày trong tháng",
+  "recurringAmount": "Số tiền",
+  "recurringNote": "Ghi chú",
+  "recurringSave": "Lưu",
+  "recurringEveryMonth": "Hằng tháng, ngày {day}",
+  "@recurringEveryMonth": {"placeholders": {"day": {"type": "int"}}},
+  "recurringDelete": "Xoá",
+  "recurringDeleteNote": "Giao dịch đã ghi vẫn giữ nguyên."
 }

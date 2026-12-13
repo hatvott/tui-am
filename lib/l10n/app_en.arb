@@ -74,5 +74,16 @@
   "statsByCategory": "Spending by category",
   "statsYear": "Whole year",
   "statsNoData": "No data yet",
-  "statsSaved": "Saved this year"
+  "statsSaved": "Saved this year",
+  "recurring": "Recurring",
+  "recurringEmpty": "No recurring items yet. Add salary, rent... and the app records them every month.",
+  "recurringAdd": "Add recurring",
+  "recurringDay": "Day of month",
+  "recurringAmount": "Amount",
+  "recurringNote": "Note",
+  "recurringSave": "Save",
+  "recurringEveryMonth": "Monthly, day {day}",
+  "@recurringEveryMonth": {"placeholders": {"day": {"type": "int"}}},
+  "recurringDelete": "Delete",
+  "recurringDeleteNote": "Transactions already recorded are kept."
 }

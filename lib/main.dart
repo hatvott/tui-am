@@ -21,6 +21,7 @@ Future<void> main() async {
     runApp(const _DbErrorApp());
     return;
   }
+  await db.generateDueRecurrings();
   final prefs = Prefs.fromMap(await db.allSettings());
   final hasPin = await PinService(store).hasPin();
   runApp(ProviderScope(

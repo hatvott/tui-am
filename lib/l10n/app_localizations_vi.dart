@@ -238,4 +238,37 @@ class AppL10nVi extends AppL10n {
 
   @override
   String get statsSaved => 'Tích luỹ năm';
+
+  @override
+  String get recurring => 'Khoản định kỳ';
+
+  @override
+  String get recurringEmpty =>
+      'Chưa có khoản định kỳ. Thêm lương, tiền nhà... để app tự ghi mỗi tháng.';
+
+  @override
+  String get recurringAdd => 'Thêm khoản định kỳ';
+
+  @override
+  String get recurringDay => 'Ngày trong tháng';
+
+  @override
+  String get recurringAmount => 'Số tiền';
+
+  @override
+  String get recurringNote => 'Ghi chú';
+
+  @override
+  String get recurringSave => 'Lưu';
+
+  @override
+  String recurringEveryMonth(int day) {
+    return 'Hằng tháng, ngày $day';
+  }
+
+  @override
+  String get recurringDelete => 'Xoá';
+
+  @override
+  String get recurringDeleteNote => 'Giao dịch đã ghi vẫn giữ nguyên.';
 }

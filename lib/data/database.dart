@@ -37,6 +37,26 @@ class Transactions extends Table {
   Set<Column> get primaryKey => {id};
 }
 
+/// Khoản thu/chi lặp hàng tháng (lương, tiền nhà, học phí...).
+class Recurrings extends Table {
+  TextColumn get id => text()();
+  IntColumn get amount => integer().check(const CustomExpression<bool>('amount > 0'))();
+  IntColumn get kind => integer()();
+  TextColumn get categoryId => text().references(Categories, #id)();
+  TextColumn get note => text().withDefault(const Constant(''))();
+  // Ngày trong tháng 1..31; tháng ngắn hơn thì lấy ngày cuối tháng.
+  IntColumn get dayOfMonth => integer().check(const CustomExpression<bool>('day_of_month BETWEEN 1 AND 31'))();
+  // Tháng đã sinh giao dịch gần nhất, dạng năm*12+(tháng-1); null = chưa lần nào.
+  IntColumn get lastMonthIndex => integer().nullable()();
+  // Tháng bắt đầu áp dụng (cùng dạng).
+  IntColumn get startMonthIndex => integer()();
+  BoolColumn get active => boolean().withDefault(const Constant(true))();
+  DateTimeColumn get createdAt => dateTime()();
+
+  @override
+  Set<Column> get primaryKey => {id};
+}
+
 class AppSettings extends Table {
   TextColumn get key => text()();
   TextColumn get value => text()();
@@ -76,7 +96,7 @@ class CategoryTotal {
   final int total;
 }
 
-@DriftDatabase(tables: [Categories, Transactions, AppSettings])
+@DriftDatabase(tables: [Categories, Transactions, AppSettings, Recurrings])
 class AppDatabase extends _$AppDatabase {
   AppDatabase(super.e, {this.deviceId = 'local'});
 
@@ -84,7 +104,7 @@ class AppDatabase extends _$AppDatabase {
   final String deviceId;
 
   @override
-  int get schemaVersion => 1;
+  int get schemaVersion => 2;
 
   @override
   MigrationStrategy get migration => MigrationStrategy(
@@ -101,6 +121,9 @@ class AppDatabase extends _$AppDatabase {
                 ),
             ]);
           });
+        },
+        onUpgrade: (m, from, to) async {
+          if (from < 2) await m.createTable(recurrings);
         },
         beforeOpen: (details) async {
           await customStatement('PRAGMA foreign_keys = ON');
@@ -193,6 +216,77 @@ class AppDatabase extends _$AppDatabase {
       }
       return [for (var i = 0; i < 12; i++) MonthTotals(income: inc[i], expense: exp[i])];
     });
+  }
+
+  Stream<List<Recurring>> watchRecurrings() => (select(recurrings)
+        ..orderBy([(r) => OrderingTerm.asc(r.dayOfMonth), (r) => OrderingTerm.asc(r.createdAt)]))
+      .watch();
+
+  Future<String> addRecurring({
+    required int amount,
+    required int kind,
+    required String categoryId,
+    required int dayOfMonth,
+    String note = '',
+    DateTime? now,
+  }) async {
+    if (amount <= 0) throw ArgumentError.value(amount, 'amount', 'phải > 0');
+    if (dayOfMonth < 1 || dayOfMonth > 31) throw ArgumentError.value(dayOfMonth, 'dayOfMonth');
+    final t = now ?? DateTime.now();
+    final id = _newId();
+    await into(recurrings).insert(RecurringsCompanion.insert(
+      id: id,
+      amount: amount,
+      kind: kind,
+      categoryId: categoryId,
+      note: Value(note.trim()),
+      dayOfMonth: dayOfMonth,
+      startMonthIndex: t.year * 12 + t.month - 1,
+      createdAt: t,
+    ));
+    return id;
+  }
+
+  Future<void> deleteRecurring(String id) =>
+      (delete(recurrings)..where((r) => r.id.equals(id))).go();
+
+  /// Sinh giao dịch cho mọi tháng đã đến hạn (từ tháng bắt đầu đến [now]); mỗi tháng đúng 1 lần.
+  /// Trả về số giao dịch đã tạo. Chạy khi mở app, không cần dịch vụ nền.
+  Future<int> generateDueRecurrings({DateTime? now}) async {
+    final t = now ?? DateTime.now();
+    final nowIdx = t.year * 12 + t.month - 1;
+    var created = 0;
+    await transaction(() async {
+      final rows = await (select(recurrings)..where((r) => r.active.equals(true))).get();
+      for (final r in rows) {
+        var idx = (r.lastMonthIndex ?? r.startMonthIndex - 1) + 1;
+        if (idx < r.startMonthIndex) idx = r.startMonthIndex;
+        var last = r.lastMonthIndex;
+        for (; idx <= nowIdx; idx++) {
+          final y = idx ~/ 12, m = idx % 12 + 1;
+          final dim = DateTime(y, m + 1, 0).day;
+          final day = r.dayOfMonth > dim ? dim : r.dayOfMonth;
+          final when = DateTime(y, m, day);
+          // Tháng hiện tại: chỉ sinh khi đã tới ngày.
+          if (idx == nowIdx && when.isAfter(DateTime(t.year, t.month, t.day))) break;
+          await addTransaction(
+            amount: r.amount,
+            kind: r.kind,
+            categoryId: r.categoryId,
+            note: r.note,
+            occurredAt: when,
+            now: t,
+          );
+          last = idx;
+          created++;
+        }
+        if (last != r.lastMonthIndex) {
+          await (update(recurrings)..where((x) => x.id.equals(r.id)))
+              .write(RecurringsCompanion(lastMonthIndex: Value(last)));
+        }
+      }
+    });
+    return created;
   }
 
   Future<String> addTransaction({

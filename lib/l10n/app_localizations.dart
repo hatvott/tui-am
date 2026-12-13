@@ -546,6 +546,66 @@ abstract class AppL10n {
   /// In vi, this message translates to:
   /// **'Tích luỹ năm'**
   String get statsSaved;
+
+  /// No description provided for @recurring.
+  ///
+  /// In vi, this message translates to:
+  /// **'Khoản định kỳ'**
+  String get recurring;
+
+  /// No description provided for @recurringEmpty.
+  ///
+  /// In vi, this message translates to:
+  /// **'Chưa có khoản định kỳ. Thêm lương, tiền nhà... để app tự ghi mỗi tháng.'**
+  String get recurringEmpty;
+
+  /// No description provided for @recurringAdd.
+  ///
+  /// In vi, this message translates to:
+  /// **'Thêm khoản định kỳ'**
+  String get recurringAdd;
+
+  /// No description provided for @recurringDay.
+  ///
+  /// In vi, this message translates to:
+  /// **'Ngày trong tháng'**
+  String get recurringDay;
+
+  /// No description provided for @recurringAmount.
+  ///
+  /// In vi, this message translates to:
+  /// **'Số tiền'**
+  String get recurringAmount;
+
+  /// No description provided for @recurringNote.
+  ///
+  /// In vi, this message translates to:
+  /// **'Ghi chú'**
+  String get recurringNote;
+
+  /// No description provided for @recurringSave.
+  ///
+  /// In vi, this message translates to:
+  /// **'Lưu'**
+  String get recurringSave;
+
+  /// No description provided for @recurringEveryMonth.
+  ///
+  /// In vi, this message translates to:
+  /// **'Hằng tháng, ngày {day}'**
+  String recurringEveryMonth(int day);
+
+  /// No description provided for @recurringDelete.
+  ///
+  /// In vi, this message translates to:
+  /// **'Xoá'**
+  String get recurringDelete;
+
+  /// No description provided for @recurringDeleteNote.
+  ///
+  /// In vi, this message translates to:
+  /// **'Giao dịch đã ghi vẫn giữ nguyên.'**
+  String get recurringDeleteNote;
 }
 
 class _AppL10nDelegate extends LocalizationsDelegate<AppL10n> {

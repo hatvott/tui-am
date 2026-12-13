@@ -239,4 +239,37 @@ class AppL10nEn extends AppL10n {
 
   @override
   String get statsSaved => 'Saved this year';
+
+  @override
+  String get recurring => 'Recurring';
+
+  @override
+  String get recurringEmpty =>
+      'No recurring items yet. Add salary, rent... and the app records them every month.';
+
+  @override
+  String get recurringAdd => 'Add recurring';
+
+  @override
+  String get recurringDay => 'Day of month';
+
+  @override
+  String get recurringAmount => 'Amount';
+
+  @override
+  String get recurringNote => 'Note';
+
+  @override
+  String get recurringSave => 'Save';
+
+  @override
+  String recurringEveryMonth(int day) {
+    return 'Monthly, day $day';
+  }
+
+  @override
+  String get recurringDelete => 'Delete';
+
+  @override
+  String get recurringDeleteNote => 'Transactions already recorded are kept.';
 }

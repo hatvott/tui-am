@@ -161,4 +161,26 @@ void main() {
       await d.close();
     });
   });
+
+  group('định kỳ', () {
+    test('sinh đủ các tháng đến hạn, không sinh trùng, ngày 31 lùi về cuối tháng', () async {
+      final d = memDb();
+      await d.addRecurring(
+          amount: 5000000, kind: kindExpense, categoryId: 'seed_home', dayOfMonth: 31, note: 'tiền nhà',
+          now: DateTime(2026, 1, 15));
+      // Tháng 1: chưa tới ngày 31
+      expect(await d.generateDueRecurrings(now: DateTime(2026, 1, 15)), 0);
+      // Mở lại ngày 5/4: đã qua tháng 1, 2, 3 (31/1, 28/2, 31/3); tháng 4 chưa tới 30
+      expect(await d.generateDueRecurrings(now: DateTime(2026, 4, 5)), 3);
+      final rows = await d.select(d.transactions).get();
+      expect(rows.map((e) => e.occurredAt.day).toSet(), {31, 28});
+      expect(rows.where((e) => e.occurredAt.month == 2).single.occurredAt.day, 28);
+      // Chạy lại cùng ngày: không trùng
+      expect(await d.generateDueRecurrings(now: DateTime(2026, 4, 5)), 0);
+      // Tới 30/4: sinh tháng 4
+      expect(await d.generateDueRecurrings(now: DateTime(2026, 4, 30)), 1);
+      expect(await d.select(d.transactions).get(), hasLength(4));
+      await d.close();
+    });
+  });
 }

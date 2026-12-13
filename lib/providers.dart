@@ -75,3 +75,6 @@ final categoryTotalsProvider = StreamProvider<List<CategoryTotal>>(
 
 final yearMonthlyProvider = StreamProvider<List<MonthTotals>>((ref) =>
     ref.watch(databaseProvider).watchYearMonthly(ref.watch(monthProvider).year));
+
+final recurringsProvider =
+    StreamProvider<List<Recurring>>((ref) => ref.watch(databaseProvider).watchRecurrings());

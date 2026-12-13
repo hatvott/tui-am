@@ -5,6 +5,7 @@ import '../../core/prefs.dart';
 import '../../core/theme.dart';
 import '../../l10n/app_localizations.dart';
 import '../../providers.dart';
+import 'recurring_screen.dart';
 
 class SettingsScreen extends ConsumerWidget {
   const SettingsScreen({super.key});
@@ -76,6 +77,15 @@ class SettingsScreen extends ConsumerWidget {
                 n.setTextScale,
               ),
             ),
+            ListTile(
+              contentPadding: EdgeInsets.zero,
+              leading: const Icon(Icons.event_repeat_outlined),
+              title: Text(l.recurring),
+              trailing: const Icon(Icons.chevron_right),
+              onTap: () => Navigator.of(context)
+                  .push(MaterialPageRoute<void>(builder: (_) => const RecurringScreen())),
+            ),
+            const SizedBox(height: 12),
             Row(
               children: [
                 Icon(Icons.lock_outline, size: 18, color: c.mute),
