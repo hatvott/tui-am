@@ -5,6 +5,7 @@ import 'core/biometrics.dart';
 import 'core/pin.dart';
 import 'core/prefs.dart';
 import 'core/secure_store.dart';
+import 'core/wealth.dart';
 import 'data/database.dart';
 
 // Các provider này được main() ghi đè bằng giá trị thật (và test ghi đè bằng bản giả).
@@ -106,3 +107,31 @@ final recurringsProvider =
 
 final pendingsProvider =
     StreamProvider<List<Pending>>((ref) => ref.watch(databaseProvider).watchPendings());
+
+// ---- Sổ ----
+final assetsProvider = StreamProvider<List<Asset>>((ref) => ref.watch(databaseProvider).watchAssets());
+final depositsProvider = StreamProvider<List<Deposit>>((ref) => ref.watch(databaseProvider).watchDeposits());
+final loansProvider = StreamProvider<List<LoanWithRemaining>>((ref) => ref.watch(databaseProvider).watchLoans());
+final giftsProvider = StreamProvider<List<Gift>>((ref) => ref.watch(databaseProvider).watchGifts());
+final goalsProvider = StreamProvider<List<Goal>>((ref) => ref.watch(databaseProvider).watchGoals());
+
+/// Chi trung bình 3 tháng đủ trước (cho quỹ khẩn cấp), tính lại khi có giao dịch mới.
+final avgExpenseProvider = FutureProvider<int>((ref) {
+  ref.watch(recentTransactionsProvider);
+  return ref.watch(databaseProvider).avgMonthlyExpense(DateTime.now());
+});
+
+final netWorthProvider = Provider<NetWorth>((ref) {
+  final today = DateTime.now();
+  final a = ref.watch(assetsProvider).value ?? const <Asset>[];
+  final d = ref.watch(depositsProvider).value ?? const <Deposit>[];
+  final l = ref.watch(loansProvider).value ?? const <LoanWithRemaining>[];
+  return NetWorth(
+    assets: a.fold(0, (s, x) => s + assetValue(x.quantity, x.unitPrice)),
+    deposits: d
+        .where((x) => x.closedAt == null)
+        .fold(0, (s, x) => s + x.principal + depositAccrued(x.principal, x.ratePercent, x.startDate, x.termMonths, today)),
+    lent: l.where((x) => x.loan.lent && x.remaining > 0).fold(0, (s, x) => s + x.remaining),
+    borrowed: l.where((x) => !x.loan.lent && x.remaining > 0).fold(0, (s, x) => s + x.remaining),
+  );
+});

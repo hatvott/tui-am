@@ -544,4 +544,286 @@ class AppL10nVi extends AppL10n {
   String budgetNudge(String name, int pct) {
     return 'Đã lưu · $name đã dùng $pct% hạn mức tháng';
   }
+
+  @override
+  String get netWorthLabel => 'Tài sản ròng (theo số bạn nhập)';
+
+  @override
+  String netWorthParts(String a, String d, String l, String b) {
+    return 'Vàng, đất $a · Tiết kiệm $d · Cho vay $l · Nợ $b';
+  }
+
+  @override
+  String get emergencyFund => 'Quỹ khẩn cấp';
+
+  @override
+  String emergencyMonths(String months) {
+    return '$months / 6 tháng chi';
+  }
+
+  @override
+  String emergencyHint(String amount) {
+    return 'Nên có 3–6 tháng chi tiêu. Chi trung bình 3 tháng qua: $amount/tháng.';
+  }
+
+  @override
+  String get goalsTitle => 'Mục tiêu, quỹ khẩn cấp';
+
+  @override
+  String get addGoal => 'Thêm mục tiêu';
+
+  @override
+  String get goalName => 'Tên mục tiêu';
+
+  @override
+  String get goalTarget => 'Số tiền cần';
+
+  @override
+  String get goalSaved => 'Đã có';
+
+  @override
+  String get addMoney => 'Thêm tiền';
+
+  @override
+  String get withdraw => 'Rút bớt';
+
+  @override
+  String goalProgress(String saved, String target) {
+    return '$saved / $target';
+  }
+
+  @override
+  String get setAsEmergency => 'Đây là quỹ khẩn cấp';
+
+  @override
+  String get goalsEmpty =>
+      'Đặt mục tiêu như xe máy, học phí, du lịch, hoặc quỹ khẩn cấp 3–6 tháng chi.';
+
+  @override
+  String get assetsTitle => 'Vàng, đất';
+
+  @override
+  String get addAsset => 'Thêm tài sản';
+
+  @override
+  String get assetGoldType => 'Vàng';
+
+  @override
+  String get assetLandType => 'Đất, nhà';
+
+  @override
+  String get assetOtherType => 'Khác';
+
+  @override
+  String get assetName => 'Tên (vd. Nhẫn tròn 9999)';
+
+  @override
+  String get quantity => 'Số lượng';
+
+  @override
+  String get unitChi => 'chỉ';
+
+  @override
+  String get unitLuong => 'lượng';
+
+  @override
+  String unitPricePer(String unit) {
+    return 'Giá 1 $unit hiện nay';
+  }
+
+  @override
+  String get currentValue => 'Giá trị hiện nay';
+
+  @override
+  String get costLabel => 'Tổng tiền đã mua (để tính lãi lỗ)';
+
+  @override
+  String get updateGoldPrice => 'Cập nhật giá vàng';
+
+  @override
+  String profit(String amount) {
+    return 'Lãi $amount';
+  }
+
+  @override
+  String loss(String amount) {
+    return 'Lỗ $amount';
+  }
+
+  @override
+  String priceAsOf(String date) {
+    return 'Giá bạn nhập ngày $date';
+  }
+
+  @override
+  String get priceDisclaimer =>
+      'Giá do bạn nhập, chỉ để tham khảo. App không tự lấy giá.';
+
+  @override
+  String get assetsEmpty =>
+      'Ghi vàng, đất, nhà để thấy tài sản ròng của cả nhà.';
+
+  @override
+  String get sold => 'Đã bán, bỏ khỏi sổ';
+
+  @override
+  String get depositsTitle => 'Sổ tiết kiệm';
+
+  @override
+  String get addDeposit => 'Thêm sổ';
+
+  @override
+  String get bankLabel => 'Ngân hàng';
+
+  @override
+  String get principalLabel => 'Số tiền gửi';
+
+  @override
+  String get rateLabel => 'Lãi suất (%/năm)';
+
+  @override
+  String get termLabel => 'Kỳ hạn (tháng)';
+
+  @override
+  String get startLabel => 'Ngày gửi';
+
+  @override
+  String maturityOn(String date) {
+    return 'Đáo hạn $date';
+  }
+
+  @override
+  String interestAtMaturity(String amount) {
+    return 'Lãi dự kiến $amount';
+  }
+
+  @override
+  String get closeDeposit => 'Tất toán';
+
+  @override
+  String get closedTag => 'Đã tất toán';
+
+  @override
+  String daysLeftCount(int days) {
+    return 'còn $days ngày';
+  }
+
+  @override
+  String get depositsEmpty =>
+      'Ghi sổ tiết kiệm để app nhắc ngày đáo hạn và tính lãi dự kiến.';
+
+  @override
+  String get loansTitle => 'Vay, cho vay';
+
+  @override
+  String get addLoan => 'Thêm khoản vay';
+
+  @override
+  String get lentLabel => 'Mình cho vay';
+
+  @override
+  String get borrowedLabel => 'Mình đi vay';
+
+  @override
+  String get personLabel => 'Người';
+
+  @override
+  String get dueLabel => 'Hạn trả';
+
+  @override
+  String get noDue => 'Không hạn';
+
+  @override
+  String toCollect(String amount) {
+    return 'Phải thu $amount';
+  }
+
+  @override
+  String toPay(String amount) {
+    return 'Phải trả $amount';
+  }
+
+  @override
+  String get addPayment => 'Ghi trả';
+
+  @override
+  String get paidTag => 'Đã xong';
+
+  @override
+  String remainingOf(String remaining, String total) {
+    return 'Còn $remaining / $total';
+  }
+
+  @override
+  String dueOn(String date) {
+    return 'Hạn $date';
+  }
+
+  @override
+  String get overdue => 'Quá hạn';
+
+  @override
+  String get loansEmpty =>
+      'Ghi khoản cho người thân vay hoặc mình vay để không quên.';
+
+  @override
+  String get loansNote => 'Khoản vay không tính vào thu chi tháng.';
+
+  @override
+  String get giftsTitle => 'Hiếu hỷ';
+
+  @override
+  String get addGift => 'Thêm khoản hiếu hỷ';
+
+  @override
+  String get giftGiven => 'Mình đi';
+
+  @override
+  String get giftReceived => 'Mình nhận';
+
+  @override
+  String get eventWedding => 'Đám cưới';
+
+  @override
+  String get eventFuneral => 'Đám hiếu';
+
+  @override
+  String get eventNewborn => 'Đầy tháng';
+
+  @override
+  String get eventHousewarming => 'Tân gia';
+
+  @override
+  String get eventBirthday => 'Sinh nhật';
+
+  @override
+  String get eventOther => 'Khác';
+
+  @override
+  String lastTimeFrom(String person, String amount, String date) {
+    return 'Lần trước $person mừng mình $amount ($date)';
+  }
+
+  @override
+  String get alsoRecord => 'Ghi luôn vào thu chi';
+
+  @override
+  String giftsSummary(int received, int given) {
+    return 'Nhận $received lần · đi $given lần';
+  }
+
+  @override
+  String get giftsEmpty =>
+      'Ghi mừng cưới, đám hiếu đi và nhận, để lần sau biết nên mừng lại bao nhiêu.';
+
+  @override
+  String get searchByName => 'Tìm theo tên';
+
+  @override
+  String get dateLabel => 'Ngày';
+
+  @override
+  String depositLine(String rate, String term, String date) {
+    return '$rate%/năm · $term tháng · gửi $date';
+  }
 }

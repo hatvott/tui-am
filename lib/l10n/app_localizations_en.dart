@@ -545,4 +545,286 @@ class AppL10nEn extends AppL10n {
   String budgetNudge(String name, int pct) {
     return 'Saved · $name has used $pct% of this month\'s limit';
   }
+
+  @override
+  String get netWorthLabel => 'Net worth (from what you entered)';
+
+  @override
+  String netWorthParts(String a, String d, String l, String b) {
+    return 'Assets $a · Savings $d · Lent $l · Debt $b';
+  }
+
+  @override
+  String get emergencyFund => 'Emergency fund';
+
+  @override
+  String emergencyMonths(String months) {
+    return '$months / 6 months of spending';
+  }
+
+  @override
+  String emergencyHint(String amount) {
+    return 'Aim for 3–6 months of spending. Average over the last 3 months: $amount/month.';
+  }
+
+  @override
+  String get goalsTitle => 'Goals, emergency fund';
+
+  @override
+  String get addGoal => 'Add goal';
+
+  @override
+  String get goalName => 'Goal name';
+
+  @override
+  String get goalTarget => 'Target amount';
+
+  @override
+  String get goalSaved => 'Saved so far';
+
+  @override
+  String get addMoney => 'Add money';
+
+  @override
+  String get withdraw => 'Take out';
+
+  @override
+  String goalProgress(String saved, String target) {
+    return '$saved / $target';
+  }
+
+  @override
+  String get setAsEmergency => 'This is the emergency fund';
+
+  @override
+  String get goalsEmpty =>
+      'Set goals like a motorbike, school fees, a trip, or an emergency fund.';
+
+  @override
+  String get assetsTitle => 'Gold, land';
+
+  @override
+  String get addAsset => 'Add asset';
+
+  @override
+  String get assetGoldType => 'Gold';
+
+  @override
+  String get assetLandType => 'Land, house';
+
+  @override
+  String get assetOtherType => 'Other';
+
+  @override
+  String get assetName => 'Name (e.g. 24k ring)';
+
+  @override
+  String get quantity => 'Quantity';
+
+  @override
+  String get unitChi => 'chi';
+
+  @override
+  String get unitLuong => 'tael';
+
+  @override
+  String unitPricePer(String unit) {
+    return 'Current price per $unit';
+  }
+
+  @override
+  String get currentValue => 'Current value';
+
+  @override
+  String get costLabel => 'Total purchase cost (for gain/loss)';
+
+  @override
+  String get updateGoldPrice => 'Update gold price';
+
+  @override
+  String profit(String amount) {
+    return 'Gain $amount';
+  }
+
+  @override
+  String loss(String amount) {
+    return 'Loss $amount';
+  }
+
+  @override
+  String priceAsOf(String date) {
+    return 'Price you entered on $date';
+  }
+
+  @override
+  String get priceDisclaimer =>
+      'Prices are what you enter, for reference only. The app does not fetch prices.';
+
+  @override
+  String get assetsEmpty =>
+      'Add gold, land or a house to see your family\'s net worth.';
+
+  @override
+  String get sold => 'Sold, remove';
+
+  @override
+  String get depositsTitle => 'Savings deposits';
+
+  @override
+  String get addDeposit => 'Add deposit';
+
+  @override
+  String get bankLabel => 'Bank';
+
+  @override
+  String get principalLabel => 'Amount deposited';
+
+  @override
+  String get rateLabel => 'Interest rate (%/year)';
+
+  @override
+  String get termLabel => 'Term (months)';
+
+  @override
+  String get startLabel => 'Start date';
+
+  @override
+  String maturityOn(String date) {
+    return 'Matures $date';
+  }
+
+  @override
+  String interestAtMaturity(String amount) {
+    return 'Expected interest $amount';
+  }
+
+  @override
+  String get closeDeposit => 'Close';
+
+  @override
+  String get closedTag => 'Closed';
+
+  @override
+  String daysLeftCount(int days) {
+    return '$days days left';
+  }
+
+  @override
+  String get depositsEmpty =>
+      'Add a deposit to track its maturity date and expected interest.';
+
+  @override
+  String get loansTitle => 'Loans';
+
+  @override
+  String get addLoan => 'Add loan';
+
+  @override
+  String get lentLabel => 'I lent';
+
+  @override
+  String get borrowedLabel => 'I borrowed';
+
+  @override
+  String get personLabel => 'Person';
+
+  @override
+  String get dueLabel => 'Due date';
+
+  @override
+  String get noDue => 'No due date';
+
+  @override
+  String toCollect(String amount) {
+    return 'To collect $amount';
+  }
+
+  @override
+  String toPay(String amount) {
+    return 'To pay $amount';
+  }
+
+  @override
+  String get addPayment => 'Record payment';
+
+  @override
+  String get paidTag => 'Settled';
+
+  @override
+  String remainingOf(String remaining, String total) {
+    return '$remaining left of $total';
+  }
+
+  @override
+  String dueOn(String date) {
+    return 'Due $date';
+  }
+
+  @override
+  String get overdue => 'Overdue';
+
+  @override
+  String get loansEmpty =>
+      'Record money lent or borrowed so nothing is forgotten.';
+
+  @override
+  String get loansNote => 'Loans are not counted in monthly income/spending.';
+
+  @override
+  String get giftsTitle => 'Weddings & funerals';
+
+  @override
+  String get addGift => 'Add entry';
+
+  @override
+  String get giftGiven => 'I gave';
+
+  @override
+  String get giftReceived => 'I received';
+
+  @override
+  String get eventWedding => 'Wedding';
+
+  @override
+  String get eventFuneral => 'Funeral';
+
+  @override
+  String get eventNewborn => 'Baby\'s first month';
+
+  @override
+  String get eventHousewarming => 'Housewarming';
+
+  @override
+  String get eventBirthday => 'Birthday';
+
+  @override
+  String get eventOther => 'Other';
+
+  @override
+  String lastTimeFrom(String person, String amount, String date) {
+    return 'Last time $person gave you $amount ($date)';
+  }
+
+  @override
+  String get alsoRecord => 'Also record as income/spending';
+
+  @override
+  String giftsSummary(int received, int given) {
+    return 'Received $received · gave $given';
+  }
+
+  @override
+  String get giftsEmpty =>
+      'Record gifts given and received so you know what to give back.';
+
+  @override
+  String get searchByName => 'Search by name';
+
+  @override
+  String get dateLabel => 'Date';
+
+  @override
+  String depositLine(String rate, String term, String date) {
+    return '$rate%/yr · $term months · from $date';
+  }
 }

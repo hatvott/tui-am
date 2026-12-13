@@ -320,5 +320,241 @@
         "type": "int"
       }
     }
+  },
+  "netWorthLabel": "Tài sản ròng (theo số bạn nhập)",
+  "netWorthParts": "Vàng, đất {a} · Tiết kiệm {d} · Cho vay {l} · Nợ {b}",
+  "@netWorthParts": {
+    "placeholders": {
+      "a": {
+        "type": "String"
+      },
+      "d": {
+        "type": "String"
+      },
+      "l": {
+        "type": "String"
+      },
+      "b": {
+        "type": "String"
+      }
+    }
+  },
+  "emergencyFund": "Quỹ khẩn cấp",
+  "emergencyMonths": "{months} / 6 tháng chi",
+  "@emergencyMonths": {
+    "placeholders": {
+      "months": {
+        "type": "String"
+      }
+    }
+  },
+  "emergencyHint": "Nên có 3–6 tháng chi tiêu. Chi trung bình 3 tháng qua: {amount}/tháng.",
+  "@emergencyHint": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "goalsTitle": "Mục tiêu, quỹ khẩn cấp",
+  "addGoal": "Thêm mục tiêu",
+  "goalName": "Tên mục tiêu",
+  "goalTarget": "Số tiền cần",
+  "goalSaved": "Đã có",
+  "addMoney": "Thêm tiền",
+  "withdraw": "Rút bớt",
+  "goalProgress": "{saved} / {target}",
+  "@goalProgress": {
+    "placeholders": {
+      "saved": {
+        "type": "String"
+      },
+      "target": {
+        "type": "String"
+      }
+    }
+  },
+  "setAsEmergency": "Đây là quỹ khẩn cấp",
+  "goalsEmpty": "Đặt mục tiêu như xe máy, học phí, du lịch, hoặc quỹ khẩn cấp 3–6 tháng chi.",
+  "assetsTitle": "Vàng, đất",
+  "addAsset": "Thêm tài sản",
+  "assetGoldType": "Vàng",
+  "assetLandType": "Đất, nhà",
+  "assetOtherType": "Khác",
+  "assetName": "Tên (vd. Nhẫn tròn 9999)",
+  "quantity": "Số lượng",
+  "unitChi": "chỉ",
+  "unitLuong": "lượng",
+  "unitPricePer": "Giá 1 {unit} hiện nay",
+  "@unitPricePer": {
+    "placeholders": {
+      "unit": {
+        "type": "String"
+      }
+    }
+  },
+  "currentValue": "Giá trị hiện nay",
+  "costLabel": "Tổng tiền đã mua (để tính lãi lỗ)",
+  "updateGoldPrice": "Cập nhật giá vàng",
+  "profit": "Lãi {amount}",
+  "@profit": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "loss": "Lỗ {amount}",
+  "@loss": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "priceAsOf": "Giá bạn nhập ngày {date}",
+  "@priceAsOf": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "priceDisclaimer": "Giá do bạn nhập, chỉ để tham khảo. App không tự lấy giá.",
+  "assetsEmpty": "Ghi vàng, đất, nhà để thấy tài sản ròng của cả nhà.",
+  "sold": "Đã bán, bỏ khỏi sổ",
+  "depositsTitle": "Sổ tiết kiệm",
+  "addDeposit": "Thêm sổ",
+  "bankLabel": "Ngân hàng",
+  "principalLabel": "Số tiền gửi",
+  "rateLabel": "Lãi suất (%/năm)",
+  "termLabel": "Kỳ hạn (tháng)",
+  "startLabel": "Ngày gửi",
+  "maturityOn": "Đáo hạn {date}",
+  "@maturityOn": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "interestAtMaturity": "Lãi dự kiến {amount}",
+  "@interestAtMaturity": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "closeDeposit": "Tất toán",
+  "closedTag": "Đã tất toán",
+  "daysLeftCount": "còn {days} ngày",
+  "@daysLeftCount": {
+    "placeholders": {
+      "days": {
+        "type": "int"
+      }
+    }
+  },
+  "depositsEmpty": "Ghi sổ tiết kiệm để app nhắc ngày đáo hạn và tính lãi dự kiến.",
+  "loansTitle": "Vay, cho vay",
+  "addLoan": "Thêm khoản vay",
+  "lentLabel": "Mình cho vay",
+  "borrowedLabel": "Mình đi vay",
+  "personLabel": "Người",
+  "dueLabel": "Hạn trả",
+  "noDue": "Không hạn",
+  "toCollect": "Phải thu {amount}",
+  "@toCollect": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "toPay": "Phải trả {amount}",
+  "@toPay": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "addPayment": "Ghi trả",
+  "paidTag": "Đã xong",
+  "remainingOf": "Còn {remaining} / {total}",
+  "@remainingOf": {
+    "placeholders": {
+      "remaining": {
+        "type": "String"
+      },
+      "total": {
+        "type": "String"
+      }
+    }
+  },
+  "dueOn": "Hạn {date}",
+  "@dueOn": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "overdue": "Quá hạn",
+  "loansEmpty": "Ghi khoản cho người thân vay hoặc mình vay để không quên.",
+  "loansNote": "Khoản vay không tính vào thu chi tháng.",
+  "giftsTitle": "Hiếu hỷ",
+  "addGift": "Thêm khoản hiếu hỷ",
+  "giftGiven": "Mình đi",
+  "giftReceived": "Mình nhận",
+  "eventWedding": "Đám cưới",
+  "eventFuneral": "Đám hiếu",
+  "eventNewborn": "Đầy tháng",
+  "eventHousewarming": "Tân gia",
+  "eventBirthday": "Sinh nhật",
+  "eventOther": "Khác",
+  "lastTimeFrom": "Lần trước {person} mừng mình {amount} ({date})",
+  "@lastTimeFrom": {
+    "placeholders": {
+      "person": {
+        "type": "String"
+      },
+      "amount": {
+        "type": "String"
+      },
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "alsoRecord": "Ghi luôn vào thu chi",
+  "giftsSummary": "Nhận {received} lần · đi {given} lần",
+  "@giftsSummary": {
+    "placeholders": {
+      "received": {
+        "type": "int"
+      },
+      "given": {
+        "type": "int"
+      }
+    }
+  },
+  "giftsEmpty": "Ghi mừng cưới, đám hiếu đi và nhận, để lần sau biết nên mừng lại bao nhiêu.",
+  "searchByName": "Tìm theo tên",
+  "dateLabel": "Ngày",
+  "depositLine": "{rate}%/năm · {term} tháng · gửi {date}",
+  "@depositLine": {
+    "placeholders": {
+      "rate": {
+        "type": "String"
+      },
+      "term": {
+        "type": "String"
+      },
+      "date": {
+        "type": "String"
+      }
+    }
   }
 }
