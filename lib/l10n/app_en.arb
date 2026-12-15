@@ -165,6 +165,12 @@
   "pasteFromClipboard": "Paste from clipboard",
   "pasteHint": "Paste one or more balance messages, separated by a blank line.",
   "readMessages": "Read",
+  "pasteSimilar": "{count} look like existing entries (same amount, within 3 hours): check before accepting",
+  "@pasteSimilar": {
+    "placeholders": {
+      "count": {"type": "int"}
+    }
+  },
   "pasteResult": "Got {added} · skipped {skipped} duplicates or non-transactions",
   "confirm": "Save",
   "dismiss": "Skip",

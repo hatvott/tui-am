@@ -27,6 +27,13 @@ int depositAccrued(int principal, double ratePercent, DateTime start, int termMo
 /// Giá trị tài sản = số lượng × giá một đơn vị (giá người dùng nhập).
 int assetValue(double quantity, int unitPrice) => (quantity * unitPrice).round();
 
+/// Số lượng vàng làm tròn về bước nhỏ nhất 1/100 chỉ (1 lượng = 10 chỉ nên lượng làm tròn 3 số lẻ).
+/// Giữ số thực trong DB nhưng mọi giá trị ghi vào đều nằm trên lưới này, nên không trôi số khi cộng/nhân.
+double normalizeGoldQuantity(double quantity, String unit) {
+  final scale = unit == 'luong' ? 1000 : 100;
+  return (quantity * scale).round() / scale;
+}
+
 /// Lãi/lỗ % so với tiền mua (1 chữ số thập phân), null khi chưa nhập tiền mua.
 double? gainPercent(int value, int cost) => cost <= 0 ? null : ((value - cost) * 1000 / cost).round() / 10;
 

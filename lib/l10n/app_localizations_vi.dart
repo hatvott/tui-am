@@ -526,6 +526,11 @@ class AppL10nVi extends AppL10n {
   String get readMessages => 'Đọc tin';
 
   @override
+  String pasteSimilar(int count) {
+    return 'Có $count khoản giống khoản đã có (cùng số tiền, cách nhau dưới 3 giờ): xem lại trước khi Nhận';
+  }
+
+  @override
   String pasteResult(int added, int skipped) {
     return 'Nhận $added khoản · bỏ $skipped tin trùng hoặc không phải giao dịch';
   }

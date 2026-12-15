@@ -1045,6 +1045,12 @@ abstract class AppL10n {
   /// **'Đọc tin'**
   String get readMessages;
 
+  /// No description provided for @pasteSimilar.
+  ///
+  /// In vi, this message translates to:
+  /// **'Có {count} khoản giống khoản đã có (cùng số tiền, cách nhau dưới 3 giờ): xem lại trước khi Nhận'**
+  String pasteSimilar(int count);
+
   /// No description provided for @pasteResult.
   ///
   /// In vi, this message translates to:

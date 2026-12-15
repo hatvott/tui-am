@@ -297,6 +297,12 @@
   "pasteFromClipboard": "Dán từ bộ nhớ tạm",
   "pasteHint": "Dán một hoặc nhiều tin biến động số dư. Mỗi tin cách nhau một dòng trống.",
   "readMessages": "Đọc tin",
+  "pasteSimilar": "Có {count} khoản giống khoản đã có (cùng số tiền, cách nhau dưới 3 giờ): xem lại trước khi Nhận",
+  "@pasteSimilar": {
+    "placeholders": {
+      "count": {"type": "int"}
+    }
+  },
   "pasteResult": "Nhận {added} khoản · bỏ {skipped} tin trùng hoặc không phải giao dịch",
   "@pasteResult": {
     "placeholders": {

@@ -49,4 +49,16 @@ void main() {
     await db.dismissPending(p.id);
     expect(await db.watchPendings().first, isEmpty);
   });
+
+  String tin(String hhmm) => 'TK 0123456789|GD: -50,000VND 12/12/26 $hhmm|SD: 1,000,000VND|ND: ca phe';
+
+  test('trùng ≤10 phút bỏ; 10 phút–3 giờ vẫn vào chờ và báo similar; xa hơn là khoản mới', () async {
+    await db.addPendingsFromText(tin('08:00'));
+    final a = await db.addPendingsFromText(tin('08:09'));
+    expect((a.added, a.duplicate, a.similar), (0, 1, 0));
+    final b = await db.addPendingsFromText(tin('09:30'));
+    expect((b.added, b.duplicate, b.similar), (1, 0, 1));
+    final c = await db.addPendingsFromText(tin('20:00'));
+    expect((c.added, c.duplicate, c.similar), (1, 0, 0));
+  });
 }

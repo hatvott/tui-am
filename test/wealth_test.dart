@@ -161,4 +161,21 @@ void main() {
       expect(await db.avgMonthlyExpense(DateTime(2026, 9, 2)), 0);
     });
   });
+
+  test('số lượng vàng làm tròn về 1/100 chỉ, không trôi số', () async {
+    expect(normalizeGoldQuantity(1.006, 'chi'), 1.01);
+    expect(normalizeGoldQuantity(0.1 + 0.2, 'chi'), 0.3);
+    expect(normalizeGoldQuantity(0.0004, 'luong'), 0);
+    expect(normalizeGoldQuantity(1.2345, 'luong'), 1.235);
+    final db = AppDatabase(NativeDatabase.memory(), deviceId: 'test');
+    addTearDown(db.close);
+    final id = await db.addAsset(type: assetGold, name: 'Nhẫn', quantity: 2.504, unit: 'chi', unitPrice: 7000000);
+    expect((await db.watchAssets().first).single.quantity, 2.5);
+    await db.updateAsset(id, quantity: 3.456);
+    expect((await db.watchAssets().first).single.quantity, 3.46);
+    expect(
+      () => db.addAsset(type: assetGold, name: 'x', quantity: 0.004, unit: 'chi', unitPrice: 1),
+      throwsArgumentError,
+    );
+  });
 }

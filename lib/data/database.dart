@@ -4,8 +4,10 @@ import 'package:drift/drift.dart';
 
 import '../core/bank_parse.dart';
 import '../core/category_suggest.dart';
+import '../core/dedupe.dart';
 import '../core/note_suggest.dart';
 import '../core/search.dart';
+import '../core/wealth.dart';
 
 part 'database.g.dart';
 
@@ -643,6 +645,10 @@ class AppDatabase extends _$AppDatabase {
   }) async {
     if (name.trim().isEmpty) throw ArgumentError.value(name, 'name');
     if (quantity <= 0 || unitPrice < 0) throw ArgumentError('số lượng/giá không hợp lệ');
+    if (type == assetGold) {
+      quantity = normalizeGoldQuantity(quantity, unit);
+      if (quantity <= 0) throw ArgumentError('số lượng vàng quá nhỏ (nhỏ nhất 0,01 chỉ)');
+    }
     final t = now ?? DateTime.now();
     final id = _newId();
     await into(assets).insert(
@@ -670,7 +676,15 @@ class AppDatabase extends _$AppDatabase {
     int? cost,
     String? note,
     DateTime? now,
-  }) => (update(assets)..where((a) => a.id.equals(id))).write(
+  }) async {
+    if (quantity != null) {
+      final a = await (select(assets)..where((x) => x.id.equals(id))).getSingle();
+      if (a.type == assetGold) {
+        quantity = normalizeGoldQuantity(quantity, a.unit);
+        if (quantity <= 0) throw ArgumentError('số lượng vàng quá nhỏ (nhỏ nhất 0,01 chỉ)');
+      }
+    }
+    await (update(assets)..where((a) => a.id.equals(id))).write(
     AssetsCompanion(
       name: name == null ? const Value.absent() : Value(name.trim()),
       quantity: quantity == null ? const Value.absent() : Value(quantity),
@@ -680,6 +694,7 @@ class AppDatabase extends _$AppDatabase {
       priceUpdatedAt: unitPrice == null ? const Value.absent() : Value(now ?? DateTime.now()),
     ),
   );
+  }
 
   /// Cập nhật giá vàng một đơn vị cho mọi tài sản vàng cùng đơn vị. Trả số tài sản đã cập nhật.
   Future<int> updateGoldPrice(String unit, int unitPrice, {DateTime? now}) =>
@@ -1011,13 +1026,14 @@ class AppDatabase extends _$AppDatabase {
   }
 
   /// Đọc một hoặc nhiều tin dán vào; tin là giao dịch thì thêm vào Chờ xác nhận.
-  /// Bỏ tin trùng (cùng số tiền, chiều, thời điểm với khoản đã ghi hoặc đang chờ).
-  Future<({int added, int duplicate, int rejected})> addPendingsFromText(
+  /// Bỏ tin trùng (cùng số tiền, chiều, cách khoản đã ghi hoặc đang chờ ≤10 phút).
+  /// Cách 10 phút–3 giờ: vẫn vào Chờ xác nhận, tính vào `similar` để báo người dùng tự quyết.
+  Future<({int added, int duplicate, int rejected, int similar})> addPendingsFromText(
     String pasted, {
     DateTime? now,
   }) async {
     final t = now ?? DateTime.now();
-    var added = 0, dup = 0, rej = 0;
+    var added = 0, dup = 0, rej = 0, similar = 0;
     for (final msg in splitMessages(pasted)) {
       final p = parseBankText(msg);
       if (!isBankTransaction(msg, p)) {
@@ -1026,16 +1042,19 @@ class AppDatabase extends _$AppDatabase {
       }
       final kind = p.income! ? kindIncome : kindExpense;
       final when = p.time ?? t;
-      bool same(DateTime a) => a.difference(when).inMinutes.abs() < 1;
       final txs = await (select(
         transactions,
       )..where((x) => x.deletedAt.isNull() & x.amount.equals(p.amount!) & x.kind.equals(kind))).get();
       final pend = await (select(
         pendings,
       )..where((x) => x.amount.equals(p.amount!) & x.kind.equals(kind))).get();
-      if (p.time != null && (txs.any((x) => same(x.occurredAt)) || pend.any((x) => same(x.occurredAt)))) {
-        dup++;
-        continue;
+      if (p.time != null) {
+        final level = worstDup(when, [...txs.map((x) => x.occurredAt), ...pend.map((x) => x.occurredAt)]);
+        if (level == DupLevel.same) {
+          dup++;
+          continue;
+        }
+        if (level == DupLevel.maybe) similar++;
       }
       final note = (p.content ?? '').trim();
       await into(pendings).insert(
@@ -1051,7 +1070,7 @@ class AppDatabase extends _$AppDatabase {
       );
       added++;
     }
-    return (added: added, duplicate: dup, rejected: rej);
+    return (added: added, duplicate: dup, rejected: rej, similar: similar);
   }
 
   Future<void> updatePending(String id, {String? categoryId, String? note}) =>

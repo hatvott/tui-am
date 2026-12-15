@@ -45,7 +45,11 @@ class _PendingScreenState extends ConsumerState<PendingScreen> {
     final r = await ref.read(databaseProvider).addPendingsFromText(text);
     if (!mounted) return;
     _text.clear();
-    _snack(l.pasteResult(r.added, r.duplicate + r.rejected));
+    _snack(
+      r.similar > 0
+          ? '${l.pasteResult(r.added, r.duplicate + r.rejected)}\n${l.pasteSimilar(r.similar)}'
+          : l.pasteResult(r.added, r.duplicate + r.rejected),
+    );
   }
 
   Future<void> _pasteClipboard() async {

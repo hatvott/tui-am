@@ -527,6 +527,11 @@ class AppL10nEn extends AppL10n {
   String get readMessages => 'Read';
 
   @override
+  String pasteSimilar(int count) {
+    return '$count look like existing entries (same amount, within 3 hours): check before accepting';
+  }
+
+  @override
   String pasteResult(int added, int skipped) {
     return 'Got $added · skipped $skipped duplicates or non-transactions';
   }
