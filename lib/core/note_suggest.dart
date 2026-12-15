@@ -50,3 +50,27 @@ List<String> suggestNotes(
     });
   return [for (final k in keys.take(limit)) latest[k]!.note.trim()];
 }
+
+/// Học danh mục từ lịch sử: từ (cửa hàng, món) xuất hiện ≥2 lần cùng một danh mục (≥60%) thì gợi ý danh mục đó.
+/// Không cần bảng riêng: tính từ chính giao dịch của người dùng, nên sao lưu/khôi phục không đổi.
+String? learnedCategoryFromHistory(List<NoteHistoryItem> history, String note) {
+  final words = foldVi(note).split(RegExp(r'[^a-z0-9]+')).where((w) => w.length >= 3).toSet();
+  if (words.isEmpty) return null;
+  String? best;
+  var bestCount = 0;
+  for (final w in words) {
+    final byCat = <String, int>{};
+    for (final h in history) {
+      final hw = foldVi(h.note).split(RegExp(r'[^a-z0-9]+'));
+      if (hw.contains(w)) byCat[h.categoryId] = (byCat[h.categoryId] ?? 0) + 1;
+    }
+    if (byCat.isEmpty) continue;
+    final total = byCat.values.fold(0, (a, b) => a + b);
+    final top = byCat.entries.reduce((a, b) => a.value >= b.value ? a : b);
+    if (top.value >= 2 && top.value / total >= 0.6 && top.value > bestCount) {
+      best = top.key;
+      bestCount = top.value;
+    }
+  }
+  return best;
+}

@@ -997,6 +997,8 @@ class AppDatabase extends _$AppDatabase {
   Future<String> suggestCategoryId(String note, int kind) async {
     final learned = await categoryForNote(note, kind);
     if (learned != null) return learned;
+    final fromWords = learnedCategoryFromHistory(await recentNoteHistory(kind, limit: 500), note);
+    if (fromWords != null) return fromWords;
     final code = suggestCategoryCode(note);
     if (code != null) {
       final c = await (select(

@@ -5,6 +5,7 @@ NoteHistoryItem _h(String note, int amount, String cat, DateTime t) =>
     NoteHistoryItem(note: note, amount: amount, categoryId: cat, occurredAt: t);
 
 void main() {
+  learnTests();
   final now = DateTime(2026, 12, 15, 8, 30); // thứ Ba
   test('cùng số tiền và danh mục lên đầu', () {
     final h = [
@@ -34,5 +35,26 @@ void main() {
     expect(suggestNotes([], now: now), isEmpty);
     final h = [for (var i = 0; i < 10; i++) _h('Việc $i', 1000 + i, 'c', DateTime(2026, 12, 1))];
     expect(suggestNotes(h, now: now, limit: 3).length, 3);
+  });
+}
+
+void learnTests() {
+  final t = DateTime(2026, 12, 1);
+  test('học danh mục theo từ: Be 2 lần chuyển sang "Đi lại" thì lần sau gợi ý theo', () {
+    final h = [
+      NoteHistoryItem(note: 'Highlands Nguyễn Huệ', amount: 59000, categoryId: 'seed_food', occurredAt: t),
+      NoteHistoryItem(note: 'highlands vincom', amount: 45000, categoryId: 'seed_food', occurredAt: t),
+      NoteHistoryItem(note: 'Grab đi họp', amount: 70000, categoryId: 'seed_transport', occurredAt: t),
+    ];
+    expect(learnedCategoryFromHistory(h, 'Highlands Landmark'), 'seed_food');
+    expect(learnedCategoryFromHistory(h, 'Grab về nhà'), isNull); // mới 1 lần
+    expect(learnedCategoryFromHistory(h, 'xyz'), isNull);
+  });
+  test('lẫn lộn danh mục (<60%) thì không học', () {
+    final h = [
+      NoteHistoryItem(note: 'Shopee áo', amount: 1, categoryId: 'a', occurredAt: t),
+      NoteHistoryItem(note: 'Shopee giày', amount: 1, categoryId: 'b', occurredAt: t),
+    ];
+    expect(learnedCategoryFromHistory(h, 'Shopee'), isNull);
   });
 }
