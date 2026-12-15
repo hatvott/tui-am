@@ -903,7 +903,7 @@ class AppL10nEn extends AppL10n {
 
   @override
   String get dataPoints =>
-      '• Data is stored on this phone, encrypted with a key unique to this device.\n• No account, no server, nothing is sent out.\n• Turn on airplane mode and try it: everything works except buying Premium or support (needs the app store).\n• Files leave the phone only when you tap share: backups are encrypted with your password; Excel/PDF reports are readable, so send them to the right person.';
+      '• Data is stored on this phone, encrypted with a key unique to this device.\n• No account, no server of ours, none of your data is sent out.\n• The network is used only if you turn on \"Auto-update gold price\" (off by default): it downloads a shared price list and sends nothing of yours. The batdongsan.com button only opens the browser.\n• Turn on airplane mode and try it: everything works except gold price updates, buying Premium or support.\n• Files leave the phone only when you tap share: backups are encrypted with your password; Excel/PDF reports are readable, so send them to the right person.';
 
   @override
   String dataCounts(int tx, int cats) {
@@ -921,6 +921,13 @@ class AppL10nEn extends AppL10n {
   String version(String v) {
     return 'Version $v';
   }
+
+  @override
+  String get landCompare => 'Compare listing prices on batdongsan.com';
+
+  @override
+  String get landCompareSub =>
+      'Opens your browser; listing prices are asking prices, not sale prices.';
 
   @override
   String get licenses => 'Open-source licences';

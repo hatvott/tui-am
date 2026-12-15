@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:url_launcher/url_launcher.dart';
 
 import '../../core/money.dart';
 import '../../core/theme.dart';
@@ -64,6 +65,14 @@ class AssetsScreen extends ConsumerWidget {
                 ]),
               ),
             ),
+            if (items.any((x) => x.type == assetLand))
+              ListTile(
+                contentPadding: EdgeInsets.zero,
+                leading: const Icon(Icons.open_in_new),
+                title: Text(l.landCompare),
+                subtitle: Text(l.landCompareSub),
+                onTap: () => launchUrl(Uri.parse('https://batdongsan.com.vn/'), mode: LaunchMode.externalApplication),
+              ),
             const SizedBox(height: 8),
             Text(l.priceDisclaimer, style: Theme.of(context).textTheme.bodySmall),
             const SizedBox(height: 8),

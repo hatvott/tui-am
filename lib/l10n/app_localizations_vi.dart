@@ -902,7 +902,7 @@ class AppL10nVi extends AppL10n {
 
   @override
   String get dataPoints =>
-      '• Dữ liệu lưu trên máy này, mã hoá bằng khoá riêng của máy.\n• App không có tài khoản, không có máy chủ, không gửi dữ liệu đi.\n• Bật chế độ máy bay rồi dùng thử: mọi chức năng vẫn chạy, trừ mua Premium hoặc ủng hộ (cần cửa hàng ứng dụng).\n• Tệp chỉ rời máy khi bạn bấm chia sẻ: tệp sao lưu được mã hoá bằng mật khẩu; báo cáo Excel/PDF là bản đọc được, hãy gửi đúng người.';
+      '• Dữ liệu lưu trên máy này, mã hoá bằng khoá riêng của máy.\n• App không có tài khoản, không có máy chủ của chúng tôi, không gửi dữ liệu của bạn đi.\n• Mạng chỉ dùng khi bạn bật \"Tự cập nhật giá vàng\" (mặc định tắt): app chỉ tải bảng giá vàng chung, không gửi gì của bạn. Nút mở batdongsan.com chỉ mở trình duyệt.\n• Bật chế độ máy bay rồi dùng thử: mọi chức năng vẫn chạy, trừ cập nhật giá vàng, mua Premium hoặc ủng hộ.\n• Tệp chỉ rời máy khi bạn bấm chia sẻ: tệp sao lưu được mã hoá bằng mật khẩu; báo cáo Excel/PDF là bản đọc được, hãy gửi đúng người.';
 
   @override
   String dataCounts(int tx, int cats) {
@@ -920,6 +920,13 @@ class AppL10nVi extends AppL10n {
   String version(String v) {
     return 'Phiên bản $v';
   }
+
+  @override
+  String get landCompare => 'Đối chiếu giá rao trên batdongsan.com';
+
+  @override
+  String get landCompareSub =>
+      'Mở trình duyệt; giá rao chỉ để tham khảo, không phải giá giao dịch.';
 
   @override
   String get licenses => 'Giấy phép mã nguồn mở';

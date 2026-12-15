@@ -3,6 +3,12 @@
     <!-- Mạng chỉ dùng để tải bảng giá vàng khi người dùng bật "Tự cập nhật giá vàng" (mặc định tắt). Play Billing/datatransport cũng dùng quyền này. -->
     <uses-permission android:name="android.permission.INTERNET" />
     <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" tools:node="remove" />
+    <queries>
+        <intent>
+            <action android:name="android.intent.action.VIEW" />
+            <data android:scheme="https" />
+        </intent>
+    </queries>
     <application
         android:label="Túi Ấm"
         android:name="${applicationName}"
