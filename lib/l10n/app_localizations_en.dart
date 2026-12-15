@@ -930,6 +930,13 @@ class AppL10nEn extends AppL10n {
   String get licenses => 'Open-source licences';
 
   @override
+  String get goldAuto => 'Auto-update gold price';
+
+  @override
+  String get goldAutoSub =>
+      'Downloads the SJC gold price daily (none of your data is sent). Off = the app never uses the network.';
+
+  @override
   String get exportHint =>
       'Pick a period, then a format. The file is made on this phone; you choose where to save or send it.';
 

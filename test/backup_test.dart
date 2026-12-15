@@ -51,7 +51,7 @@ void main() {
 
     final info = inspectBackup(bk, "mk'123456");
     expect(info.transactions, 1);
-    expect(info.schemaVersion, 5);
+    expect(info.schemaVersion, 6);
 
     // Máy B: DB riêng đã có dữ liệu khác, khôi phục đè
     final bPath = '${dir.path}/b.sqlite';

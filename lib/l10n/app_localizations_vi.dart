@@ -929,6 +929,13 @@ class AppL10nVi extends AppL10n {
   String get licenses => 'Giấy phép mã nguồn mở';
 
   @override
+  String get goldAuto => 'Tự cập nhật giá vàng';
+
+  @override
+  String get goldAutoSub =>
+      'Mỗi ngày tải giá vàng SJC (không gửi dữ liệu của bạn). Tắt thì app không dùng mạng.';
+
+  @override
   String get exportHint =>
       'Chọn kỳ rồi chọn định dạng. Tệp tạo ngay trên máy, bạn tự chọn nơi lưu hoặc gửi.';
 

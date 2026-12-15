@@ -1,6 +1,9 @@
 import 'dart:io';
 
+import 'dart:async';
+
 import 'package:flutter/material.dart';
+import 'core/gold_feed.dart';
 import 'features/about/data_screen.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
@@ -32,6 +35,7 @@ Future<void> main() async {
 
 Future<(Prefs, bool)> _prepare(SecureStore store, AppDatabase db) async {
   await db.generateDueRecurrings();
+  unawaited(autoUpdateGold(db)); // chỉ chạy khi người dùng đã bật công tắc
   final prefs = Prefs.fromMap(await db.allSettings());
   final hasPin = await PinService(store).hasPin();
   return (prefs, hasPin);

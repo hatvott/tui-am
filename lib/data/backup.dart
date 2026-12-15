@@ -69,7 +69,7 @@ Database _openWithPassword(String path, String password) {
 }
 
 /// Đọc thử tệp bằng mật khẩu: sai mật khẩu, không phải tệp Túi Ấm, hay bản mới hơn app đều báo lỗi.
-BackupInfo inspectBackup(String path, String password, {int appSchemaVersion = 5}) {
+BackupInfo inspectBackup(String path, String password, {int appSchemaVersion = 6}) {
   final raw = _openWithPassword(path, password);
   try {
     final tables = raw

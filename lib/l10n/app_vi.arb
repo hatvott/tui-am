@@ -613,6 +613,8 @@
   "aboutBody": "Túi Ấm giúp gia đình ghi thu chi nhanh, biết tháng này còn được tiêu bao nhiêu và thấy tài sản tích luỹ theo thời gian.",
   "version": "Phiên bản {v}",
   "licenses": "Giấy phép mã nguồn mở",
+  "goldAuto": "Tự cập nhật giá vàng",
+  "goldAutoSub": "Mỗi ngày tải giá vàng SJC (không gửi dữ liệu của bạn). Tắt thì app không dùng mạng.",
   "@version": {
     "placeholders": {
       "v": {

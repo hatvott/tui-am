@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import '../../core/gold_feed.dart';
 import '../../core/prefs.dart';
 import '../../core/theme.dart';
 import '../../l10n/app_localizations.dart';
@@ -138,6 +139,7 @@ class SettingsScreen extends ConsumerWidget {
               onTap: () =>
                   Navigator.of(context).push(MaterialPageRoute<void>(builder: (_) => const BackupScreen())),
             ),
+            const _GoldAutoTile(),
             ListTile(
               contentPadding: EdgeInsets.zero,
               leading: const Icon(Icons.verified_user_outlined),
@@ -156,6 +158,32 @@ class SettingsScreen extends ConsumerWidget {
             ),
           ],
         ),
+      ),
+    );
+  }
+}
+
+
+/// Công tắc tự cập nhật giá vàng (mặc định tắt). Bật thì tải ngay một lần.
+class _GoldAutoTile extends ConsumerWidget {
+  const _GoldAutoTile();
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final l = AppL10n.of(context);
+    final db = ref.watch(databaseProvider);
+    return StreamBuilder<String?>(
+      stream: db.watchSetting(goldAutoKey),
+      builder: (context, snap) => SwitchListTile(
+        contentPadding: EdgeInsets.zero,
+        secondary: const Icon(Icons.trending_up),
+        title: Text(l.goldAuto),
+        subtitle: Text(l.goldAutoSub),
+        value: snap.data == '1',
+        onChanged: (v) async {
+          await db.setSetting(goldAutoKey, v ? '1' : '0');
+          if (v) await autoUpdateGold(db, force: true);
+        },
       ),
     );
   }

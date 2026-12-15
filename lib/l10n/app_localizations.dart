@@ -1735,6 +1735,18 @@ abstract class AppL10n {
   /// **'Giấy phép mã nguồn mở'**
   String get licenses;
 
+  /// No description provided for @goldAuto.
+  ///
+  /// In vi, this message translates to:
+  /// **'Tự cập nhật giá vàng'**
+  String get goldAuto;
+
+  /// No description provided for @goldAutoSub.
+  ///
+  /// In vi, this message translates to:
+  /// **'Mỗi ngày tải giá vàng SJC (không gửi dữ liệu của bạn). Tắt thì app không dùng mạng.'**
+  String get goldAutoSub;
+
   /// No description provided for @exportHint.
   ///
   /// In vi, this message translates to:

@@ -280,6 +280,8 @@
   "aboutBody": "Túi Ấm helps families record spending quickly, know what's left this month and watch savings grow.",
   "version": "Version {v}",
   "licenses": "Open-source licences",
+  "goldAuto": "Auto-update gold price",
+  "goldAutoSub": "Downloads the SJC gold price daily (none of your data is sent). Off = the app never uses the network.",
   "exportHint": "Pick a period, then a format. The file is made on this phone; you choose where to save or send it.",
   "periodThisMonth": "This month",
   "periodLastMonth": "Last month",
