@@ -5640,6 +5640,357 @@ class GoalsCompanion extends UpdateCompanion<Goal> {
   }
 }
 
+class $GoldPricesTable extends GoldPrices
+    with TableInfo<$GoldPricesTable, GoldPrice> {
+  @override
+  final GeneratedDatabase attachedDatabase;
+  final String? _alias;
+  $GoldPricesTable(this.attachedDatabase, [this._alias]);
+  static const VerificationMeta _dayMeta = const VerificationMeta('day');
+  @override
+  late final GeneratedColumn<String> day = GeneratedColumn<String>(
+    'day',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _buyMeta = const VerificationMeta('buy');
+  @override
+  late final GeneratedColumn<int> buy = GeneratedColumn<int>(
+    'buy',
+    aliasedName,
+    false,
+    type: DriftSqlType.int,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _sellMeta = const VerificationMeta('sell');
+  @override
+  late final GeneratedColumn<int> sell = GeneratedColumn<int>(
+    'sell',
+    aliasedName,
+    false,
+    type: DriftSqlType.int,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _sourceMeta = const VerificationMeta('source');
+  @override
+  late final GeneratedColumn<String> source = GeneratedColumn<String>(
+    'source',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+    defaultValue: const Constant(''),
+  );
+  static const VerificationMeta _fetchedAtMeta = const VerificationMeta(
+    'fetchedAt',
+  );
+  @override
+  late final GeneratedColumn<DateTime> fetchedAt = GeneratedColumn<DateTime>(
+    'fetched_at',
+    aliasedName,
+    false,
+    type: DriftSqlType.dateTime,
+    requiredDuringInsert: true,
+  );
+  @override
+  List<GeneratedColumn> get $columns => [day, buy, sell, source, fetchedAt];
+  @override
+  String get aliasedName => _alias ?? actualTableName;
+  @override
+  String get actualTableName => $name;
+  static const String $name = 'gold_prices';
+  @override
+  VerificationContext validateIntegrity(
+    Insertable<GoldPrice> instance, {
+    bool isInserting = false,
+  }) {
+    final context = VerificationContext();
+    final data = instance.toColumns(true);
+    if (data.containsKey('day')) {
+      context.handle(
+        _dayMeta,
+        day.isAcceptableOrUnknown(data['day']!, _dayMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_dayMeta);
+    }
+    if (data.containsKey('buy')) {
+      context.handle(
+        _buyMeta,
+        buy.isAcceptableOrUnknown(data['buy']!, _buyMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_buyMeta);
+    }
+    if (data.containsKey('sell')) {
+      context.handle(
+        _sellMeta,
+        sell.isAcceptableOrUnknown(data['sell']!, _sellMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_sellMeta);
+    }
+    if (data.containsKey('source')) {
+      context.handle(
+        _sourceMeta,
+        source.isAcceptableOrUnknown(data['source']!, _sourceMeta),
+      );
+    }
+    if (data.containsKey('fetched_at')) {
+      context.handle(
+        _fetchedAtMeta,
+        fetchedAt.isAcceptableOrUnknown(data['fetched_at']!, _fetchedAtMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_fetchedAtMeta);
+    }
+    return context;
+  }
+
+  @override
+  Set<GeneratedColumn> get $primaryKey => {day};
+  @override
+  GoldPrice map(Map<String, dynamic> data, {String? tablePrefix}) {
+    final effectivePrefix = tablePrefix != null ? '$tablePrefix.' : '';
+    return GoldPrice(
+      day: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}day'],
+      )!,
+      buy: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}buy'],
+      )!,
+      sell: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}sell'],
+      )!,
+      source: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}source'],
+      )!,
+      fetchedAt: attachedDatabase.typeMapping.read(
+        DriftSqlType.dateTime,
+        data['${effectivePrefix}fetched_at'],
+      )!,
+    );
+  }
+
+  @override
+  $GoldPricesTable createAlias(String alias) {
+    return $GoldPricesTable(attachedDatabase, alias);
+  }
+}
+
+class GoldPrice extends DataClass implements Insertable<GoldPrice> {
+  final String day;
+  final int buy;
+  final int sell;
+  final String source;
+  final DateTime fetchedAt;
+  const GoldPrice({
+    required this.day,
+    required this.buy,
+    required this.sell,
+    required this.source,
+    required this.fetchedAt,
+  });
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    map['day'] = Variable<String>(day);
+    map['buy'] = Variable<int>(buy);
+    map['sell'] = Variable<int>(sell);
+    map['source'] = Variable<String>(source);
+    map['fetched_at'] = Variable<DateTime>(fetchedAt);
+    return map;
+  }
+
+  GoldPricesCompanion toCompanion(bool nullToAbsent) {
+    return GoldPricesCompanion(
+      day: Value(day),
+      buy: Value(buy),
+      sell: Value(sell),
+      source: Value(source),
+      fetchedAt: Value(fetchedAt),
+    );
+  }
+
+  factory GoldPrice.fromJson(
+    Map<String, dynamic> json, {
+    ValueSerializer? serializer,
+  }) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return GoldPrice(
+      day: serializer.fromJson<String>(json['day']),
+      buy: serializer.fromJson<int>(json['buy']),
+      sell: serializer.fromJson<int>(json['sell']),
+      source: serializer.fromJson<String>(json['source']),
+      fetchedAt: serializer.fromJson<DateTime>(json['fetchedAt']),
+    );
+  }
+  @override
+  Map<String, dynamic> toJson({ValueSerializer? serializer}) {
+    serializer ??= driftRuntimeOptions.defaultSerializer;
+    return <String, dynamic>{
+      'day': serializer.toJson<String>(day),
+      'buy': serializer.toJson<int>(buy),
+      'sell': serializer.toJson<int>(sell),
+      'source': serializer.toJson<String>(source),
+      'fetchedAt': serializer.toJson<DateTime>(fetchedAt),
+    };
+  }
+
+  GoldPrice copyWith({
+    String? day,
+    int? buy,
+    int? sell,
+    String? source,
+    DateTime? fetchedAt,
+  }) => GoldPrice(
+    day: day ?? this.day,
+    buy: buy ?? this.buy,
+    sell: sell ?? this.sell,
+    source: source ?? this.source,
+    fetchedAt: fetchedAt ?? this.fetchedAt,
+  );
+  GoldPrice copyWithCompanion(GoldPricesCompanion data) {
+    return GoldPrice(
+      day: data.day.present ? data.day.value : this.day,
+      buy: data.buy.present ? data.buy.value : this.buy,
+      sell: data.sell.present ? data.sell.value : this.sell,
+      source: data.source.present ? data.source.value : this.source,
+      fetchedAt: data.fetchedAt.present ? data.fetchedAt.value : this.fetchedAt,
+    );
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('GoldPrice(')
+          ..write('day: $day, ')
+          ..write('buy: $buy, ')
+          ..write('sell: $sell, ')
+          ..write('source: $source, ')
+          ..write('fetchedAt: $fetchedAt')
+          ..write(')'))
+        .toString();
+  }
+
+  @override
+  int get hashCode => Object.hash(day, buy, sell, source, fetchedAt);
+  @override
+  bool operator ==(Object other) =>
+      identical(this, other) ||
+      (other is GoldPrice &&
+          other.day == this.day &&
+          other.buy == this.buy &&
+          other.sell == this.sell &&
+          other.source == this.source &&
+          other.fetchedAt == this.fetchedAt);
+}
+
+class GoldPricesCompanion extends UpdateCompanion<GoldPrice> {
+  final Value<String> day;
+  final Value<int> buy;
+  final Value<int> sell;
+  final Value<String> source;
+  final Value<DateTime> fetchedAt;
+  final Value<int> rowid;
+  const GoldPricesCompanion({
+    this.day = const Value.absent(),
+    this.buy = const Value.absent(),
+    this.sell = const Value.absent(),
+    this.source = const Value.absent(),
+    this.fetchedAt = const Value.absent(),
+    this.rowid = const Value.absent(),
+  });
+  GoldPricesCompanion.insert({
+    required String day,
+    required int buy,
+    required int sell,
+    this.source = const Value.absent(),
+    required DateTime fetchedAt,
+    this.rowid = const Value.absent(),
+  }) : day = Value(day),
+       buy = Value(buy),
+       sell = Value(sell),
+       fetchedAt = Value(fetchedAt);
+  static Insertable<GoldPrice> custom({
+    Expression<String>? day,
+    Expression<int>? buy,
+    Expression<int>? sell,
+    Expression<String>? source,
+    Expression<DateTime>? fetchedAt,
+    Expression<int>? rowid,
+  }) {
+    return RawValuesInsertable({
+      if (day != null) 'day': day,
+      if (buy != null) 'buy': buy,
+      if (sell != null) 'sell': sell,
+      if (source != null) 'source': source,
+      if (fetchedAt != null) 'fetched_at': fetchedAt,
+      if (rowid != null) 'rowid': rowid,
+    });
+  }
+
+  GoldPricesCompanion copyWith({
+    Value<String>? day,
+    Value<int>? buy,
+    Value<int>? sell,
+    Value<String>? source,
+    Value<DateTime>? fetchedAt,
+    Value<int>? rowid,
+  }) {
+    return GoldPricesCompanion(
+      day: day ?? this.day,
+      buy: buy ?? this.buy,
+      sell: sell ?? this.sell,
+      source: source ?? this.source,
+      fetchedAt: fetchedAt ?? this.fetchedAt,
+      rowid: rowid ?? this.rowid,
+    );
+  }
+
+  @override
+  Map<String, Expression> toColumns(bool nullToAbsent) {
+    final map = <String, Expression>{};
+    if (day.present) {
+      map['day'] = Variable<String>(day.value);
+    }
+    if (buy.present) {
+      map['buy'] = Variable<int>(buy.value);
+    }
+    if (sell.present) {
+      map['sell'] = Variable<int>(sell.value);
+    }
+    if (source.present) {
+      map['source'] = Variable<String>(source.value);
+    }
+    if (fetchedAt.present) {
+      map['fetched_at'] = Variable<DateTime>(fetchedAt.value);
+    }
+    if (rowid.present) {
+      map['rowid'] = Variable<int>(rowid.value);
+    }
+    return map;
+  }
+
+  @override
+  String toString() {
+    return (StringBuffer('GoldPricesCompanion(')
+          ..write('day: $day, ')
+          ..write('buy: $buy, ')
+          ..write('sell: $sell, ')
+          ..write('source: $source, ')
+          ..write('fetchedAt: $fetchedAt, ')
+          ..write('rowid: $rowid')
+          ..write(')'))
+        .toString();
+  }
+}
+
 abstract class _$AppDatabase extends GeneratedDatabase {
   _$AppDatabase(QueryExecutor e) : super(e);
   $AppDatabaseManager get managers => $AppDatabaseManager(this);
@@ -5655,6 +6006,7 @@ abstract class _$AppDatabase extends GeneratedDatabase {
   late final $LoanPaymentsTable loanPayments = $LoanPaymentsTable(this);
   late final $GiftsTable gifts = $GiftsTable(this);
   late final $GoalsTable goals = $GoalsTable(this);
+  late final $GoldPricesTable goldPrices = $GoldPricesTable(this);
   @override
   Iterable<TableInfo<Table, Object?>> get allTables =>
       allSchemaEntities.whereType<TableInfo<Table, Object?>>();
@@ -5672,6 +6024,7 @@ abstract class _$AppDatabase extends GeneratedDatabase {
     loanPayments,
     gifts,
     goals,
+    goldPrices,
   ];
 }
 
@@ -9490,6 +9843,212 @@ typedef $$GoalsTableProcessedTableManager =
       Goal,
       PrefetchHooks Function()
     >;
+typedef $$GoldPricesTableCreateCompanionBuilder =
+    GoldPricesCompanion Function({
+      required String day,
+      required int buy,
+      required int sell,
+      Value<String> source,
+      required DateTime fetchedAt,
+      Value<int> rowid,
+    });
+typedef $$GoldPricesTableUpdateCompanionBuilder =
+    GoldPricesCompanion Function({
+      Value<String> day,
+      Value<int> buy,
+      Value<int> sell,
+      Value<String> source,
+      Value<DateTime> fetchedAt,
+      Value<int> rowid,
+    });
+
+class $$GoldPricesTableFilterComposer
+    extends Composer<_$AppDatabase, $GoldPricesTable> {
+  $$GoldPricesTableFilterComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnFilters<String> get day => $composableBuilder(
+    column: $table.day,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<int> get buy => $composableBuilder(
+    column: $table.buy,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<int> get sell => $composableBuilder(
+    column: $table.sell,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get source => $composableBuilder(
+    column: $table.source,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<DateTime> get fetchedAt => $composableBuilder(
+    column: $table.fetchedAt,
+    builder: (column) => ColumnFilters(column),
+  );
+}
+
+class $$GoldPricesTableOrderingComposer
+    extends Composer<_$AppDatabase, $GoldPricesTable> {
+  $$GoldPricesTableOrderingComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  ColumnOrderings<String> get day => $composableBuilder(
+    column: $table.day,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<int> get buy => $composableBuilder(
+    column: $table.buy,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<int> get sell => $composableBuilder(
+    column: $table.sell,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get source => $composableBuilder(
+    column: $table.source,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<DateTime> get fetchedAt => $composableBuilder(
+    column: $table.fetchedAt,
+    builder: (column) => ColumnOrderings(column),
+  );
+}
+
+class $$GoldPricesTableAnnotationComposer
+    extends Composer<_$AppDatabase, $GoldPricesTable> {
+  $$GoldPricesTableAnnotationComposer({
+    required super.$db,
+    required super.$table,
+    super.joinBuilder,
+    super.$addJoinBuilderToRootComposer,
+    super.$removeJoinBuilderFromRootComposer,
+  });
+  GeneratedColumn<String> get day =>
+      $composableBuilder(column: $table.day, builder: (column) => column);
+
+  GeneratedColumn<int> get buy =>
+      $composableBuilder(column: $table.buy, builder: (column) => column);
+
+  GeneratedColumn<int> get sell =>
+      $composableBuilder(column: $table.sell, builder: (column) => column);
+
+  GeneratedColumn<String> get source =>
+      $composableBuilder(column: $table.source, builder: (column) => column);
+
+  GeneratedColumn<DateTime> get fetchedAt =>
+      $composableBuilder(column: $table.fetchedAt, builder: (column) => column);
+}
+
+class $$GoldPricesTableTableManager
+    extends
+        RootTableManager<
+          _$AppDatabase,
+          $GoldPricesTable,
+          GoldPrice,
+          $$GoldPricesTableFilterComposer,
+          $$GoldPricesTableOrderingComposer,
+          $$GoldPricesTableAnnotationComposer,
+          $$GoldPricesTableCreateCompanionBuilder,
+          $$GoldPricesTableUpdateCompanionBuilder,
+          (
+            GoldPrice,
+            BaseReferences<_$AppDatabase, $GoldPricesTable, GoldPrice>,
+          ),
+          GoldPrice,
+          PrefetchHooks Function()
+        > {
+  $$GoldPricesTableTableManager(_$AppDatabase db, $GoldPricesTable table)
+    : super(
+        TableManagerState(
+          db: db,
+          table: table,
+          createFilteringComposer: () =>
+              $$GoldPricesTableFilterComposer($db: db, $table: table),
+          createOrderingComposer: () =>
+              $$GoldPricesTableOrderingComposer($db: db, $table: table),
+          createComputedFieldComposer: () =>
+              $$GoldPricesTableAnnotationComposer($db: db, $table: table),
+          updateCompanionCallback:
+              ({
+                Value<String> day = const Value.absent(),
+                Value<int> buy = const Value.absent(),
+                Value<int> sell = const Value.absent(),
+                Value<String> source = const Value.absent(),
+                Value<DateTime> fetchedAt = const Value.absent(),
+                Value<int> rowid = const Value.absent(),
+              }) => GoldPricesCompanion(
+                day: day,
+                buy: buy,
+                sell: sell,
+                source: source,
+                fetchedAt: fetchedAt,
+                rowid: rowid,
+              ),
+          createCompanionCallback:
+              ({
+                required String day,
+                required int buy,
+                required int sell,
+                Value<String> source = const Value.absent(),
+                required DateTime fetchedAt,
+                Value<int> rowid = const Value.absent(),
+              }) => GoldPricesCompanion.insert(
+                day: day,
+                buy: buy,
+                sell: sell,
+                source: source,
+                fetchedAt: fetchedAt,
+                rowid: rowid,
+              ),
+          withReferenceMapper: (p0) => p0
+              .map(
+                (e) => (
+                  e.readTable<$GoldPricesTable, GoldPrice>(table),
+                  BaseReferences<_$AppDatabase, $GoldPricesTable, GoldPrice>(
+                    db,
+                    table,
+                    e,
+                  ),
+                ),
+              )
+              .toList(),
+          prefetchHooksCallback: null,
+        ),
+      );
+}
+
+typedef $$GoldPricesTableProcessedTableManager =
+    ProcessedTableManager<
+      _$AppDatabase,
+      $GoldPricesTable,
+      GoldPrice,
+      $$GoldPricesTableFilterComposer,
+      $$GoldPricesTableOrderingComposer,
+      $$GoldPricesTableAnnotationComposer,
+      $$GoldPricesTableCreateCompanionBuilder,
+      $$GoldPricesTableUpdateCompanionBuilder,
+      (GoldPrice, BaseReferences<_$AppDatabase, $GoldPricesTable, GoldPrice>),
+      GoldPrice,
+      PrefetchHooks Function()
+    >;
 
 class $AppDatabaseManager {
   final _$AppDatabase _db;
@@ -9518,4 +10077,6 @@ class $AppDatabaseManager {
       $$GiftsTableTableManager(_db, _db.gifts);
   $$GoalsTableTableManager get goals =>
       $$GoalsTableTableManager(_db, _db.goals);
+  $$GoldPricesTableTableManager get goldPrices =>
+      $$GoldPricesTableTableManager(_db, _db.goldPrices);
 }

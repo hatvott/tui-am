@@ -139,6 +139,18 @@ class Assets extends Table {
   Set<Column> get primaryKey => {id};
 }
 
+/// Lịch sử giá vàng theo ngày (đồng/lượng): mua = giá tiệm mua vào (dùng định giá tài sản), bán = giá tiệm bán ra.
+class GoldPrices extends Table {
+  TextColumn get day => text()(); // yyyy-MM-dd
+  IntColumn get buy => integer()();
+  IntColumn get sell => integer()();
+  TextColumn get source => text().withDefault(const Constant(''))();
+  DateTimeColumn get fetchedAt => dateTime()();
+
+  @override
+  Set<Column> get primaryKey => {day};
+}
+
 /// Sổ tiết kiệm ngân hàng (lãi đơn, trả cuối kỳ).
 class Deposits extends Table {
   TextColumn get id => text()();
@@ -261,6 +273,7 @@ class CategoryTotal {
     LoanPayments,
     Gifts,
     Goals,
+    GoldPrices,
   ],
 )
 class AppDatabase extends _$AppDatabase {
@@ -270,7 +283,7 @@ class AppDatabase extends _$AppDatabase {
   final String deviceId;
 
   @override
-  int get schemaVersion => 5;
+  int get schemaVersion => 6;
 
   @override
   MigrationStrategy get migration => MigrationStrategy(
@@ -301,6 +314,7 @@ class AppDatabase extends _$AppDatabase {
           await m.createTable(t);
         }
       }
+      if (from < 6) await m.createTable(goldPrices);
     },
     beforeOpen: (details) async {
       await customStatement('PRAGMA foreign_keys = ON');
@@ -670,6 +684,36 @@ class AppDatabase extends _$AppDatabase {
   Future<int> updateGoldPrice(String unit, int unitPrice, {DateTime? now}) =>
       (update(assets)..where((a) => a.type.equals(assetGold) & a.unit.equals(unit) & a.soldAt.isNull()))
           .write(AssetsCompanion(unitPrice: Value(unitPrice), priceUpdatedAt: Value(now ?? DateTime.now())));
+
+  /// Ghi giá vàng của một ngày (ghi đè nếu đã có), rồi cập nhật giá cho vàng đang giữ theo giá "mua" (đồng/lượng; 1 lượng = 10 chỉ).
+  Future<void> saveGoldPrice({
+    required DateTime day,
+    required int buyPerLuong,
+    required int sellPerLuong,
+    String source = '',
+    DateTime? now,
+  }) async {
+    if (buyPerLuong <= 0 || sellPerLuong <= 0) throw ArgumentError('giá vàng không hợp lệ');
+    final t = now ?? DateTime.now();
+    final d = '${day.year.toString().padLeft(4, '0')}-${day.month.toString().padLeft(2, '0')}-${day.day.toString().padLeft(2, '0')}';
+    await into(goldPrices).insertOnConflictUpdate(
+      GoldPricesCompanion.insert(day: d, buy: buyPerLuong, sell: sellPerLuong, source: Value(source), fetchedAt: t),
+    );
+    await updateGoldPrice('luong', buyPerLuong, now: t);
+    await updateGoldPrice('chi', (buyPerLuong / 10).round(), now: t);
+  }
+
+  Stream<List<GoldPrice>> watchGoldPrices({int limit = 90}) =>
+      (select(goldPrices)
+            ..orderBy([(g) => OrderingTerm.desc(g.day)])
+            ..limit(limit))
+          .watch();
+
+  Future<GoldPrice?> latestGoldPrice() =>
+      (select(goldPrices)
+            ..orderBy([(g) => OrderingTerm.desc(g.day)])
+            ..limit(1))
+          .getSingleOrNull();
 
   Future<void> removeAsset(String id, {DateTime? now}) => (update(
     assets,
