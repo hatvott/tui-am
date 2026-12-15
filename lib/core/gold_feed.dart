@@ -51,12 +51,35 @@ Future<String> _realGet(Uri uri, {Map<String, String> headers = const {}}) async
   }
 }
 
-/// Tải giá SJC mới nhất. Khoá API tự xin mỗi lần (sống 15 ngày), không lưu. Trả null khi lỗi mạng/nguồn.
-Future<GoldQuote?> fetchSjcQuote({HttpGet get = _realGet}) async {
+/// Khoá sống 15 ngày; lưu 10 ngày rồi xin lại để không bị chặn vì gọi dày.
+const _keySetting = 'gold_api_key';
+const _keyAtSetting = 'gold_api_key_at';
+const _keyTtl = Duration(days: 10);
+
+Future<String?> _requestKey(HttpGet get) async {
+  final k = jsonDecode(await get(Uri.parse('$_base/api/request_api_key?scope=gold'))) as Map<String, dynamic>;
+  final key = k['results'];
+  return key is String && key.isNotEmpty ? key : null;
+}
+
+/// Tải giá SJC mới nhất. Khoá API được lưu trong máy (khoá công khai của nguồn, không phải bí mật người dùng).
+/// Trả null khi lỗi mạng/nguồn.
+Future<GoldQuote?> fetchSjcQuote({HttpGet get = _realGet, AppDatabase? db, DateTime? now}) async {
   try {
-    final k = jsonDecode(await get(Uri.parse('$_base/api/request_api_key?scope=gold'))) as Map<String, dynamic>;
-    final key = k['results'];
-    if (key is! String || key.isEmpty) return null;
+    final t = now ?? DateTime.now();
+    String? key;
+    if (db != null) {
+      final saved = await db.getSetting(_keySetting);
+      final at = DateTime.tryParse(await db.getSetting(_keyAtSetting) ?? '');
+      if (saved != null && saved.isNotEmpty && at != null && t.difference(at) < _keyTtl && !t.isBefore(at)) key = saved;
+    }
+    final fresh = key == null;
+    key ??= await _requestKey(get);
+    if (key == null) return null;
+    if (fresh && db != null) {
+      await db.setSetting(_keySetting, key);
+      await db.setSetting(_keyAtSetting, t.toIso8601String());
+    }
     final body = await get(Uri.parse('$_base/api/v2/gold/sjc'), headers: {'Authorization': 'Bearer $key'});
     return parseSjcQuote(body);
   } catch (_) {
@@ -72,7 +95,7 @@ Future<bool> autoUpdateGold(AppDatabase db, {DateTime? now, HttpGet get = _realG
   if (!force && last != null && last.fetchedAt.year == t.year && last.fetchedAt.month == t.month && last.fetchedAt.day == t.day) {
     return false;
   }
-  final q = await fetchSjcQuote(get: get);
+  final q = await fetchSjcQuote(get: get, db: db, now: t);
   if (q == null) return false;
   await db.saveGoldPrice(
     day: q.time,

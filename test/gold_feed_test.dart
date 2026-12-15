@@ -45,4 +45,23 @@ void main() {
     expect(await autoUpdateGold(db, now: DateTime(2026, 12, 16), get: fail), isFalse);
     expect((await db.latestGoldPrice())!.buy, 131500000);
   });
+
+  test('khoá API được lưu và dùng lại 10 ngày, quá hạn thì xin lại', () async {
+    final db = AppDatabase(NativeDatabase.memory());
+    addTearDown(db.close);
+    var keyCalls = 0;
+    Future<String> get(Uri u, {Map<String, String> headers = const {}}) async {
+      if (u.path.contains('request_api_key')) {
+        keyCalls++;
+        return '{"results":"abc"}';
+      }
+      return _ok;
+    }
+
+    await fetchSjcQuote(get: get, db: db, now: DateTime(2026, 12, 15));
+    await fetchSjcQuote(get: get, db: db, now: DateTime(2026, 12, 20));
+    expect(keyCalls, 1);
+    await fetchSjcQuote(get: get, db: db, now: DateTime(2026, 12, 26));
+    expect(keyCalls, 2);
+  });
 }
