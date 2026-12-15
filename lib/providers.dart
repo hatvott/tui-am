@@ -127,6 +127,7 @@ final pendingsProvider = StreamProvider<List<Pending>>((ref) => ref.watch(databa
 
 // ---- Sổ ----
 final assetsProvider = StreamProvider<List<Asset>>((ref) => ref.watch(databaseProvider).watchAssets());
+final goldPricesProvider = StreamProvider<List<GoldPrice>>((ref) => ref.watch(databaseProvider).watchGoldPrices(limit: 60));
 final depositsProvider = StreamProvider<List<Deposit>>((ref) => ref.watch(databaseProvider).watchDeposits());
 final loansProvider = StreamProvider<List<LoanWithRemaining>>(
   (ref) => ref.watch(databaseProvider).watchLoans(),

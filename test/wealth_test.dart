@@ -18,6 +18,11 @@ void main() {
       // quá đáo hạn: không vượt lãi cả kỳ
       expect(depositAccrued(100000000, 5.5, DateTime(2026, 1, 1), 6, DateTime(2027, 1, 1)), 2750000);
     });
+    test('lãi/lỗ phần trăm so với tiền mua', () {
+      expect(gainPercent(103000000, 100000000), 3.0);
+      expect(gainPercent(95000000, 100000000), -5.0);
+      expect(gainPercent(1, 0), isNull);
+    });
     test('giá trị tài sản, quỹ khẩn cấp, tài sản ròng', () {
       expect(assetValue(2.5, 8350000), 20875000);
       expect(emergencyMonths(48000000, 15000000), 3.2);

@@ -27,6 +27,9 @@ int depositAccrued(int principal, double ratePercent, DateTime start, int termMo
 /// Giá trị tài sản = số lượng × giá một đơn vị (giá người dùng nhập).
 int assetValue(double quantity, int unitPrice) => (quantity * unitPrice).round();
 
+/// Lãi/lỗ % so với tiền mua (1 chữ số thập phân), null khi chưa nhập tiền mua.
+double? gainPercent(int value, int cost) => cost <= 0 ? null : ((value - cost) * 1000 / cost).round() / 10;
+
 /// Quỹ khẩn cấp đủ mấy tháng chi (1 chữ số thập phân), null nếu chưa có chi trung bình.
 double? emergencyMonths(int saved, int avgMonthlyExpense) =>
     avgMonthlyExpense <= 0 ? null : (saved * 10 / avgMonthlyExpense).floor() / 10;

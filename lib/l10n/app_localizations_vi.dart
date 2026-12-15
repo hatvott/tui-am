@@ -656,10 +656,6 @@ class AppL10nVi extends AppL10n {
   }
 
   @override
-  String get priceDisclaimer =>
-      'Giá do bạn nhập, chỉ để tham khảo. App không tự lấy giá.';
-
-  @override
   String get assetsEmpty =>
       'Ghi vàng, đất, nhà để thấy tài sản ròng của cả nhà.';
 
@@ -927,6 +923,25 @@ class AppL10nVi extends AppL10n {
 
   @override
   String get licenses => 'Giấy phép mã nguồn mở';
+
+  @override
+  String goldNow(String amount) {
+    return 'Vàng SJC nay: $amount/lượng (giá tiệm mua vào)';
+  }
+
+  @override
+  String goldAsOf(String date, String source) {
+    return 'Giá ngày $date · nguồn $source';
+  }
+
+  @override
+  String goldGain(String text) {
+    return 'Vàng đang giữ: $text';
+  }
+
+  @override
+  String get priceDisclaimer =>
+      'Giá vàng tự cập nhật khi bạn bật trong Cài đặt, còn lại do bạn nhập. Chỉ để tham khảo.';
 
   @override
   String get goldAuto => 'Tự cập nhật giá vàng';

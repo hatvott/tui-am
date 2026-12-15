@@ -54,6 +54,7 @@ class AssetsScreen extends ConsumerWidget {
                   ),
                   if (hasGold) ...[
                     const SizedBox(height: 8),
+                    _GoldSummary(items: items),
                     OutlinedButton.icon(
                       onPressed: () => _updateGold(context, ref, items),
                       icon: const Icon(Icons.price_change_outlined),
@@ -102,7 +103,9 @@ class AssetsScreen extends ConsumerWidget {
                           if (a.cost > 0)
                             Builder(builder: (_) {
                               final diff = assetValue(a.quantity, a.unitPrice) - a.cost;
-                              return Text(diff >= 0 ? l.profit(money(diff)) : l.loss(money(-diff)),
+                              final pct = gainPercent(assetValue(a.quantity, a.unitPrice), a.cost)!;
+                              final p = '${pct >= 0 ? '+' : '-'}${_pct(pct.abs(), locale)}%';
+                              return Text('${diff >= 0 ? l.profit(money(diff)) : l.loss(money(-diff))} ($p)',
                                   style: TextStyle(fontSize: 13, color: diff >= 0 ? c.thu : c.chi, fontWeight: FontWeight.w600));
                             }),
                         ]),
@@ -212,4 +215,69 @@ Future<void> showAssetForm(BuildContext context, WidgetRef ref, {Asset? asset}) 
       MoneyField(controller: cost, label: l.costLabel, onChanged: () => setState(() {})),
     ],
   );
+}
+
+String _pct(double v, String locale) => v.toStringAsFixed(1).replaceAll('.', locale == 'vi' ? ',' : '.');
+
+/// Giá vàng nay, lãi/lỗ % tổng vàng đang giữ và đường giá theo ngày.
+class _GoldSummary extends ConsumerWidget {
+  const _GoldSummary({required this.items});
+  final List<Asset> items;
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final l = AppL10n.of(context);
+    final c = context.colors;
+    final locale = Localizations.localeOf(context).languageCode;
+    final prices = ref.watch(goldPricesProvider).value ?? const <GoldPrice>[];
+    final gold = items.where((x) => x.type == assetGold && x.cost > 0).toList();
+    final value = gold.fold<int>(0, (s, x) => s + assetValue(x.quantity, x.unitPrice));
+    final cost = gold.fold<int>(0, (s, x) => s + x.cost);
+    final pct = gainPercent(value, cost);
+    final last = prices.isEmpty ? null : prices.first;
+    if (last == null && pct == null) return const SizedBox.shrink();
+    return Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+      if (pct != null)
+        Text(
+          l.goldGain('${value - cost >= 0 ? '+' : '-'}${_pct(pct.abs(), locale)}%'),
+          style: TextStyle(fontWeight: FontWeight.w700, color: value - cost >= 0 ? c.thu : c.chi),
+        ),
+      if (last != null) ...[
+        Text(l.goldNow(formatDong(last.buy, locale: locale)), style: Theme.of(context).textTheme.bodySmall),
+        Text(l.goldAsOf(last.day.split('-').reversed.join('/'), last.source),
+            style: Theme.of(context).textTheme.bodySmall?.copyWith(color: c.mute)),
+      ],
+      if (prices.length >= 2)
+        Padding(
+          padding: const EdgeInsets.only(top: 6),
+          child: SizedBox(
+            height: 36,
+            width: double.infinity,
+            child: CustomPaint(painter: _LinePainter([for (final p in prices.reversed) p.buy.toDouble()], c.thu)),
+          ),
+        ),
+    ]);
+  }
+}
+
+class _LinePainter extends CustomPainter {
+  _LinePainter(this.v, this.color);
+  final List<double> v;
+  final Color color;
+
+  @override
+  void paint(Canvas canvas, Size size) {
+    final lo = v.reduce((a, b) => a < b ? a : b), hi = v.reduce((a, b) => a > b ? a : b);
+    final span = hi - lo == 0 ? 1 : hi - lo;
+    final path = Path();
+    for (var i = 0; i < v.length; i++) {
+      final x = size.width * i / (v.length - 1);
+      final y = size.height - (v[i] - lo) / span * size.height;
+      i == 0 ? path.moveTo(x, y) : path.lineTo(x, y);
+    }
+    canvas.drawPath(path, Paint()..color = color..style = PaintingStyle.stroke..strokeWidth = 2);
+  }
+
+  @override
+  bool shouldRepaint(_LinePainter o) => o.v != v || o.color != color;
 }

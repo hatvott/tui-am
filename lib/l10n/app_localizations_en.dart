@@ -657,10 +657,6 @@ class AppL10nEn extends AppL10n {
   }
 
   @override
-  String get priceDisclaimer =>
-      'Prices are what you enter, for reference only. The app does not fetch prices.';
-
-  @override
   String get assetsEmpty =>
       'Add gold, land or a house to see your family\'s net worth.';
 
@@ -928,6 +924,25 @@ class AppL10nEn extends AppL10n {
 
   @override
   String get licenses => 'Open-source licences';
+
+  @override
+  String goldNow(String amount) {
+    return 'SJC gold today: $amount/tael (shop buy price)';
+  }
+
+  @override
+  String goldAsOf(String date, String source) {
+    return 'Price of $date · source $source';
+  }
+
+  @override
+  String goldGain(String text) {
+    return 'Gold you hold: $text';
+  }
+
+  @override
+  String get priceDisclaimer =>
+      'Gold price updates itself if you turn it on in Settings; other prices are what you enter. For reference only.';
 
   @override
   String get goldAuto => 'Auto-update gold price';

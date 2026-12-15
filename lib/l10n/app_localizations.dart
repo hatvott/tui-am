@@ -1267,12 +1267,6 @@ abstract class AppL10n {
   /// **'Giá bạn nhập ngày {date}'**
   String priceAsOf(String date);
 
-  /// No description provided for @priceDisclaimer.
-  ///
-  /// In vi, this message translates to:
-  /// **'Giá do bạn nhập, chỉ để tham khảo. App không tự lấy giá.'**
-  String get priceDisclaimer;
-
   /// No description provided for @assetsEmpty.
   ///
   /// In vi, this message translates to:
@@ -1734,6 +1728,30 @@ abstract class AppL10n {
   /// In vi, this message translates to:
   /// **'Giấy phép mã nguồn mở'**
   String get licenses;
+
+  /// No description provided for @goldNow.
+  ///
+  /// In vi, this message translates to:
+  /// **'Vàng SJC nay: {amount}/lượng (giá tiệm mua vào)'**
+  String goldNow(String amount);
+
+  /// No description provided for @goldAsOf.
+  ///
+  /// In vi, this message translates to:
+  /// **'Giá ngày {date} · nguồn {source}'**
+  String goldAsOf(String date, String source);
+
+  /// No description provided for @goldGain.
+  ///
+  /// In vi, this message translates to:
+  /// **'Vàng đang giữ: {text}'**
+  String goldGain(String text);
+
+  /// No description provided for @priceDisclaimer.
+  ///
+  /// In vi, this message translates to:
+  /// **'Giá vàng tự cập nhật khi bạn bật trong Cài đặt, còn lại do bạn nhập. Chỉ để tham khảo.'**
+  String get priceDisclaimer;
 
   /// No description provided for @goldAuto.
   ///

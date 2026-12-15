@@ -420,7 +420,6 @@
       }
     }
   },
-  "priceDisclaimer": "Giá do bạn nhập, chỉ để tham khảo. App không tự lấy giá.",
   "assetsEmpty": "Ghi vàng, đất, nhà để thấy tài sản ròng của cả nhà.",
   "sold": "Đã bán, bỏ khỏi sổ",
   "depositsTitle": "Sổ tiết kiệm",
@@ -613,6 +612,13 @@
   "aboutBody": "Túi Ấm giúp gia đình ghi thu chi nhanh, biết tháng này còn được tiêu bao nhiêu và thấy tài sản tích luỹ theo thời gian.",
   "version": "Phiên bản {v}",
   "licenses": "Giấy phép mã nguồn mở",
+  "goldNow": "Vàng SJC nay: {amount}/lượng (giá tiệm mua vào)",
+  "goldAsOf": "Giá ngày {date} · nguồn {source}",
+  "goldGain": "Vàng đang giữ: {text}",
+  "priceDisclaimer": "Giá vàng tự cập nhật khi bạn bật trong Cài đặt, còn lại do bạn nhập. Chỉ để tham khảo.",
+  "@goldNow": {"placeholders": {"amount": {"type": "String"}}},
+  "@goldAsOf": {"placeholders": {"date": {"type": "String"}, "source": {"type": "String"}}},
+  "@goldGain": {"placeholders": {"text": {"type": "String"}}},
   "goldAuto": "Tự cập nhật giá vàng",
   "goldAutoSub": "Mỗi ngày tải giá vàng SJC (không gửi dữ liệu của bạn). Tắt thì app không dùng mạng.",
   "@version": {
