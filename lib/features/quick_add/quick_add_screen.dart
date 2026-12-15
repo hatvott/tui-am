@@ -3,6 +3,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../core/labels.dart';
 import '../../core/money.dart';
+import '../../core/note_suggest.dart';
 import '../../core/theme.dart';
 import '../../data/database.dart';
 import '../../l10n/app_localizations.dart';
@@ -53,6 +54,14 @@ class _QuickAddScreenState extends ConsumerState<QuickAddScreen> {
   final _text = TextEditingController();
   bool _saving = false;
 
+  List<NoteHistoryItem> _history = const [];
+
+  Future<void> _loadHistory() async {
+    final kind = _kind;
+    final h = await ref.read(databaseProvider).recentNoteHistory(kind);
+    if (mounted && kind == _kind) setState(() => _history = h);
+  }
+
   bool get _isEdit => widget.editing != null;
 
   static DateTime _today() {
@@ -78,6 +87,7 @@ class _QuickAddScreenState extends ConsumerState<QuickAddScreen> {
     } else {
       _loadDefaultCategory();
     }
+    _loadHistory();
   }
 
   @override
@@ -103,6 +113,7 @@ class _QuickAddScreenState extends ConsumerState<QuickAddScreen> {
       _categoryTouched = false;
     });
     _loadDefaultCategory();
+    _loadHistory();
   }
 
   void _onText(String value) {
@@ -452,6 +463,34 @@ class _QuickAddScreenState extends ConsumerState<QuickAddScreen> {
                       _CatCell(icon: Icons.more_horiz, label: l.more, selected: false, onTap: () => _openAllCategories(cats)),
                     ],
                   ),
+                  if (_text.text.trim().isEmpty)
+                    Builder(builder: (_) {
+                      final sugs = suggestNotes(
+                        _history,
+                        amount: int.tryParse(_digits),
+                        categoryId: _categoryTouched ? _categoryId : null,
+                        now: DateTime.now(),
+                      );
+                      if (sugs.isEmpty) return const SizedBox.shrink();
+                      return Align(
+                        alignment: Alignment.centerLeft,
+                        child: Wrap(
+                          spacing: 8,
+                          children: [
+                            for (final n in sugs)
+                              ActionChip(
+                                key: ValueKey('note_sug_$n'),
+                                label: Text(n),
+                                visualDensity: VisualDensity.compact,
+                                onPressed: () {
+                                  setState(() => _text.text = n);
+                                  _suggestFromNote(n);
+                                },
+                              ),
+                          ],
+                        ),
+                      );
+                    }),
                   const SizedBox(height: 4),
                   Row(
                     children: [

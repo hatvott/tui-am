@@ -4,6 +4,7 @@ import 'package:drift/drift.dart';
 
 import '../core/bank_parse.dart';
 import '../core/category_suggest.dart';
+import '../core/note_suggest.dart';
 import '../core/search.dart';
 
 part 'database.g.dart';
@@ -976,6 +977,20 @@ class AppDatabase extends _$AppDatabase {
               ..limit(1))
             .getSingleOrNull();
     return row?.categoryId;
+  }
+
+  /// Lịch sử ghi chú gần đây (cùng chiều thu/chi) để gợi ý ghi chú khi nhập nhanh.
+  Future<List<NoteHistoryItem>> recentNoteHistory(int kind, {int limit = 300}) async {
+    final rows =
+        await (select(transactions)
+              ..where((t) => t.deletedAt.isNull() & t.kind.equals(kind) & t.note.length.isBiggerThanValue(0))
+              ..orderBy([(t) => OrderingTerm.desc(t.occurredAt)])
+              ..limit(limit))
+            .get();
+    return [
+      for (final r in rows)
+        NoteHistoryItem(note: r.note, amount: r.amount, categoryId: r.categoryId, occurredAt: r.occurredAt),
+    ];
   }
 
   /// Gợi ý danh mục: đã học từ lựa chọn trước, rồi từ khoá, rồi "Khác".
