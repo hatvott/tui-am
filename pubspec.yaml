@@ -86,6 +86,7 @@ flutter:
   assets:
     - assets/fonts/NotoSans-Regular.ttf
     - assets/fonts/NotoSans-Bold.ttf
+    - assets/fonts/OFL.txt
   generate: true
 
   # To add assets to your application, add an assets section, like this:

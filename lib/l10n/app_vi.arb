@@ -612,6 +612,7 @@
   "aboutTitle": "Giới thiệu",
   "aboutBody": "Túi Ấm giúp gia đình ghi thu chi nhanh, biết tháng này còn được tiêu bao nhiêu và thấy tài sản tích luỹ theo thời gian.",
   "version": "Phiên bản {v}",
+  "licenses": "Giấy phép mã nguồn mở",
   "@version": {
     "placeholders": {
       "v": {

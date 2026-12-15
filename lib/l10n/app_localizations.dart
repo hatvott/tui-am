@@ -1729,6 +1729,12 @@ abstract class AppL10n {
   /// **'Phiên bản {v}'**
   String version(String v);
 
+  /// No description provided for @licenses.
+  ///
+  /// In vi, this message translates to:
+  /// **'Giấy phép mã nguồn mở'**
+  String get licenses;
+
   /// No description provided for @exportHint.
   ///
   /// In vi, this message translates to:

@@ -927,6 +927,9 @@ class AppL10nEn extends AppL10n {
   }
 
   @override
+  String get licenses => 'Open-source licences';
+
+  @override
   String get exportHint =>
       'Pick a period, then a format. The file is made on this phone; you choose where to save or send it.';
 

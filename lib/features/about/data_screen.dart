@@ -1,4 +1,6 @@
+import 'package:flutter/foundation.dart' show LicenseRegistry, LicenseEntryWithLineBreaks;
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:package_info_plus/package_info_plus.dart';
 
@@ -55,9 +57,21 @@ class DataScreen extends ConsumerWidget {
                 style: TextStyle(color: c.mute),
               ),
             ),
+            TextButton(
+              onPressed: () => showLicensePage(context: context, applicationName: 'Túi Ấm'),
+              child: Text(l.licenses),
+            ),
           ],
         ),
       ),
     );
   }
+}
+
+/// Đăng ký giấy phép SIL OFL 1.1 của font Noto Sans để hiện trong trang giấy phép.
+void registerFontLicense() {
+  LicenseRegistry.addLicense(() async* {
+    final text = await rootBundle.loadString('assets/fonts/OFL.txt');
+    yield LicenseEntryWithLineBreaks(['Noto Sans'], text);
+  });
 }

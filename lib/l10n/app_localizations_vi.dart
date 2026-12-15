@@ -926,6 +926,9 @@ class AppL10nVi extends AppL10n {
   }
 
   @override
+  String get licenses => 'Giấy phép mã nguồn mở';
+
+  @override
   String get exportHint =>
       'Chọn kỳ rồi chọn định dạng. Tệp tạo ngay trên máy, bạn tự chọn nơi lưu hoặc gửi.';
 
