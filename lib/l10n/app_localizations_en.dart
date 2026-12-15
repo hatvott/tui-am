@@ -436,6 +436,16 @@ class AppL10nEn extends AppL10n {
   }
 
   @override
+  String statsShiftUp(String name, int pct) {
+    return '$name up $pct% vs the 3-month average';
+  }
+
+  @override
+  String statsShiftDown(String name, int pct) {
+    return '$name down $pct% vs the 3-month average';
+  }
+
+  @override
   String get statsMonthExpense => 'Spent this month';
 
   @override

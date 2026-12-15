@@ -889,6 +889,18 @@ abstract class AppL10n {
   /// **'Để dành {pct}% thu nhập'**
   String statsSaveRate(int pct);
 
+  /// No description provided for @statsShiftUp.
+  ///
+  /// In vi, this message translates to:
+  /// **'{name} tăng {pct}% so với trung bình 3 tháng trước'**
+  String statsShiftUp(String name, int pct);
+
+  /// No description provided for @statsShiftDown.
+  ///
+  /// In vi, this message translates to:
+  /// **'{name} giảm {pct}% so với trung bình 3 tháng trước'**
+  String statsShiftDown(String name, int pct);
+
   /// No description provided for @statsMonthExpense.
   ///
   /// In vi, this message translates to:

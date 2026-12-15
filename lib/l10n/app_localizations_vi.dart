@@ -435,6 +435,16 @@ class AppL10nVi extends AppL10n {
   }
 
   @override
+  String statsShiftUp(String name, int pct) {
+    return '$name tăng $pct% so với trung bình 3 tháng trước';
+  }
+
+  @override
+  String statsShiftDown(String name, int pct) {
+    return '$name giảm $pct% so với trung bình 3 tháng trước';
+  }
+
+  @override
   String get statsMonthExpense => 'Chi trong tháng';
 
   @override

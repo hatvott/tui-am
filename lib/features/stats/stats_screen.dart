@@ -4,6 +4,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../core/labels.dart';
 import '../../core/money.dart';
 import '../../core/theme.dart';
+import '../../core/trend.dart';
 import '../../data/database.dart';
 import '../../l10n/app_localizations.dart';
 import '../../providers.dart';
@@ -43,6 +44,19 @@ class _StatsScreenState extends ConsumerState<StatsScreen> {
       final pct = ((totals.expense - prevTotals.expense) * 100 / prevTotals.expense).round();
       compare = pct > 0 ? l.statsUp(pct) : (pct < 0 ? l.statsDown(-pct) : l.statsSame);
     }
+    final shifts = categoryShifts(
+      current: {for (final t in byCat) t.categoryId: t.total},
+      previous: [
+        for (var i = 1; i <= 3; i++)
+          {
+            for (final t in ref.watch(categoryTotalsForProvider(DateTime(month.year, month.month - i))).value ??
+                const <CategoryTotal>[])
+              t.categoryId: t.total
+          }
+      ],
+      monthDone: DateTime(month.year, month.month + 1).isBefore(DateTime(now.year, now.month)) ||
+          DateTime(month.year, month.month) .isBefore(DateTime(now.year, now.month)),
+    );
     final saveRate = totals.income > 0 ? (totals.balance * 100 / totals.income).round() : null;
 
     return SafeArea(
@@ -92,6 +106,17 @@ class _StatsScreenState extends ConsumerState<StatsScreen> {
                     ),
                   ),
                 ),
+                for (final sh in shifts)
+                  if (cats[sh.categoryId] case final cat?)
+                    Padding(
+                      padding: const EdgeInsets.only(top: 8),
+                      child: Text(
+                        sh.isUp
+                            ? l.statsShiftUp(categoryName(l, cat), sh.pct)
+                            : l.statsShiftDown(categoryName(l, cat), -sh.pct),
+                        style: TextStyle(fontWeight: FontWeight.w600, color: sh.isUp ? c.chi : c.thu),
+                      ),
+                    ),
                 SectionTitle(l.statsByCategory),
                 if (byCat.isEmpty)
                   Padding(

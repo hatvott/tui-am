@@ -139,6 +139,8 @@
   "statsDown": "Spending down {pct}% vs last month",
   "statsSame": "Spending same as last month",
   "statsSaveRate": "Saved {pct}% of income",
+  "statsShiftUp": "{name} up {pct}% vs the 3-month average",
+  "statsShiftDown": "{name} down {pct}% vs the 3-month average",
   "statsMonthExpense": "Spent this month",
   "statsTapBar": "Tap a bar to see that month",
   "statsBarDetail": "Month {month}: in {income}, out {expense}",

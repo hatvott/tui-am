@@ -235,6 +235,10 @@
       }
     }
   },
+  "statsShiftUp": "{name} tăng {pct}% so với trung bình 3 tháng trước",
+  "@statsShiftUp": {"placeholders": {"name": {"type": "String"}, "pct": {"type": "int"}}},
+  "statsShiftDown": "{name} giảm {pct}% so với trung bình 3 tháng trước",
+  "@statsShiftDown": {"placeholders": {"name": {"type": "String"}, "pct": {"type": "int"}}},
   "statsMonthExpense": "Chi trong tháng",
   "statsTapBar": "Chạm vào cột để xem số từng tháng",
   "statsBarDetail": "Tháng {month}: thu {income}, chi {expense}",
