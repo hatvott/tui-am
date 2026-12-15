@@ -125,6 +125,7 @@ Future<void> showGiftForm(BuildContext context, WidgetRef ref, {String person = 
       date: date,
       note: note.text,
       alsoTransaction: also,
+      transactionNote: '${eventLabel(l, event)} · ${name.text.trim()}',
     ),
     fields: (ctx, setState) {
       // Tra "lần trước họ mừng mình" khi tên đổi.

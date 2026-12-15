@@ -116,9 +116,23 @@ void main() {
       expect((last!.amount, last.given), (500000, false));
       final tx = await db.watchTransactions().first;
       expect((tx.single.amount, tx.single.categoryId), (300000, 'seed_gift'));
+      expect(tx.single.note, 'Lan'); // không có nhãn thì giữ tên người
       await db.deleteGift(id);
       expect(await db.watchTransactions().first, isEmpty);
       expect((await db.watchGifts().first).length, 1);
+    });
+
+    test('hiếu hỷ: nhãn tự động vào ghi chú giao dịch', () async {
+      await db.addGift(
+        person: 'Nam',
+        event: 'wedding',
+        given: true,
+        amount: 500000,
+        date: DateTime(2026, 12, 2),
+        alsoTransaction: true,
+        transactionNote: 'Mừng cưới · Nam',
+      );
+      expect((await db.watchTransactions().first).single.note, 'Mừng cưới · Nam');
     });
 
     test('mục tiêu: thêm tiền, quỹ khẩn cấp là duy nhất', () async {

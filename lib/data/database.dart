@@ -848,6 +848,7 @@ class AppDatabase extends _$AppDatabase {
     required DateTime date,
     String note = '',
     bool alsoTransaction = false,
+    String? transactionNote, // nhãn tự động theo ngôn ngữ, vd. "Mừng cưới · Lan"
     DateTime? now,
   }) async {
     if (person.trim().isEmpty || amount <= 0) throw ArgumentError('khoản hiếu hỷ không hợp lệ');
@@ -858,7 +859,7 @@ class AppDatabase extends _$AppDatabase {
           amount: amount,
           kind: given ? kindExpense : kindIncome,
           categoryId: given ? 'seed_gift' : 'seed_otherIn',
-          note: person.trim(),
+          note: (transactionNote ?? '').trim().isEmpty ? person.trim() : transactionNote!.trim(),
           occurredAt: date,
           now: now,
         );
