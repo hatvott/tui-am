@@ -1,0 +1,6 @@
+tinh-nang|0e8a16|Tính năng
+loi|d73a4a|Lỗi
+P0|b60205|Chặn phát hành
+P1|fbca04|Cần làm sớm
+P2|c5def5|Làm sau
+cho-nguoi|5319e7|Việc của người, không phải dev

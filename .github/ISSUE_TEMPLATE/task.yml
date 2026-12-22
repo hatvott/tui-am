@@ -1,0 +1,20 @@
+name: Việc cần làm
+description: Một task có tiêu chí chấp nhận rõ ràng
+labels: ["tinh-nang"]
+body:
+  - type: textarea
+    id: boi-canh
+    attributes: {label: Bối cảnh, description: Vì sao làm, liên kết đặc tả hoặc mã YC-xx}
+    validations: {required: true}
+  - type: textarea
+    id: tieu-chi
+    attributes:
+      label: Tiêu chí chấp nhận (Given/When/Then)
+      placeholder: "Given ... When ... Then ..."
+    validations: {required: true}
+  - type: input
+    id: nhanh
+    attributes: {label: Nhánh, placeholder: "feature/<số issue>-<tên>"}
+  - type: textarea
+    id: ngoai
+    attributes: {label: Ngoài phạm vi}

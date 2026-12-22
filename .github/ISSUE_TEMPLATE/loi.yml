@@ -1,0 +1,12 @@
+name: Báo lỗi
+description: Lỗi cần sửa
+labels: ["loi"]
+body:
+  - type: textarea
+    id: tai-hien
+    attributes: {label: Các bước tái hiện, description: Máy, hệ điều hành, phiên bản app}
+    validations: {required: true}
+  - type: textarea
+    id: mong-doi
+    attributes: {label: Kết quả mong đợi và thực tế}
+    validations: {required: true}
