@@ -84,7 +84,7 @@ class GoalsScreen extends ConsumerWidget {
                             Expanded(
                               child: Text(
                                 money(g.saved),
-                                style: const TextStyle(fontWeight: FontWeight.w800, fontFeatures: tabular),
+                                style: const TextStyle(fontWeight: FontWeight.w700, fontFeatures: tabular),
                               ),
                             ),
                             TextButton(

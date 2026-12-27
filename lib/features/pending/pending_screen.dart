@@ -212,7 +212,7 @@ class _PendingScreenState extends ConsumerState<PendingScreen> {
                               formatDong(p.kind == kindIncome ? p.amount : -p.amount, locale: locale, sign: true),
                               style: TextStyle(
                                   fontSize: 20,
-                                  fontWeight: FontWeight.w800,
+                                  fontWeight: FontWeight.w700,
                                   fontFeatures: tabular,
                                   color: p.kind == kindIncome ? c.thu : c.chi),
                             ),

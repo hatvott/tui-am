@@ -51,7 +51,7 @@ class AssetsScreen extends ConsumerWidget {
                   FittedBox(
                     fit: BoxFit.scaleDown,
                     child: Text(money(total),
-                        style: const TextStyle(fontSize: 32, fontWeight: FontWeight.w800, fontFeatures: tabular)),
+                        style: const TextStyle(fontSize: 32, fontWeight: FontWeight.w700, fontFeatures: tabular)),
                   ),
                   if (hasGold) ...[
                     const SizedBox(height: 8),
@@ -108,7 +108,7 @@ class AssetsScreen extends ConsumerWidget {
                         ),
                         Column(crossAxisAlignment: CrossAxisAlignment.end, children: [
                           Text(money(assetValue(a.quantity, a.unitPrice)),
-                              style: const TextStyle(fontWeight: FontWeight.w800, fontFeatures: tabular)),
+                              style: const TextStyle(fontWeight: FontWeight.w700, fontFeatures: tabular)),
                           if (a.cost > 0)
                             Builder(builder: (_) {
                               final diff = assetValue(a.quantity, a.unitPrice) - a.cost;

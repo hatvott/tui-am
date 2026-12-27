@@ -54,7 +54,7 @@ class DepositsScreen extends ConsumerWidget {
                             Expanded(
                                 child: Text(d.bank, style: const TextStyle(fontSize: 17, fontWeight: FontWeight.w700))),
                             Text(money(d.principal),
-                                style: const TextStyle(fontSize: 18, fontWeight: FontWeight.w800, fontFeatures: tabular)),
+                                style: const TextStyle(fontSize: 18, fontWeight: FontWeight.w700, fontFeatures: tabular)),
                           ]),
                           const SizedBox(height: 4),
                           Text(

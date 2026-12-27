@@ -139,7 +139,7 @@ class BookScreen extends ConsumerWidget {
                               money(nw.total),
                               style: const TextStyle(
                                 fontSize: 34,
-                                fontWeight: FontWeight.w800,
+                                fontWeight: FontWeight.w700,
                                 fontFeatures: tabular,
                               ),
                             ),

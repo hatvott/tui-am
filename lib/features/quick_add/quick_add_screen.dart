@@ -414,7 +414,7 @@ class _QuickAddScreenState extends ConsumerState<QuickAddScreen> {
                         formatDong(amount, locale: locale),
                         style: TextStyle(
                           fontSize: 48,
-                          fontWeight: FontWeight.w800,
+                          fontWeight: FontWeight.w700,
                           fontFeatures: tabular,
                           color: amount == 0 ? c.mute : kindColor,
                         ),

@@ -41,7 +41,7 @@ class LoansScreen extends ConsumerWidget {
                   child: Padding(
                     padding: const EdgeInsets.all(16),
                     child: Text(l.toCollect(money(collect)),
-                        style: TextStyle(fontWeight: FontWeight.w800, color: c.thu, fontFeatures: tabular)),
+                        style: TextStyle(fontWeight: FontWeight.w700, color: c.thu, fontFeatures: tabular)),
                   ),
                 ),
               ),
@@ -51,7 +51,7 @@ class LoansScreen extends ConsumerWidget {
                   child: Padding(
                     padding: const EdgeInsets.all(16),
                     child: Text(l.toPay(money(pay)),
-                        style: TextStyle(fontWeight: FontWeight.w800, color: c.chi, fontFeatures: tabular)),
+                        style: TextStyle(fontWeight: FontWeight.w700, color: c.chi, fontFeatures: tabular)),
                   ),
                 ),
               ),

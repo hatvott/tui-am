@@ -74,7 +74,7 @@ class _GiftsScreenState extends ConsumerState<GiftsScreen> {
                       trailing: Text(
                         formatDong(g.given ? -g.amount : g.amount, locale: locale, sign: true),
                         style: TextStyle(
-                            fontWeight: FontWeight.w800, fontFeatures: tabular, color: g.given ? c.chi : c.thu),
+                            fontWeight: FontWeight.w700, fontFeatures: tabular, color: g.given ? c.chi : c.thu),
                       ),
                       onTap: () async {
                         final ok = await showDialog<bool>(

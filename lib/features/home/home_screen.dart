@@ -341,7 +341,7 @@ class _BudgetHero extends StatelessWidget {
                 money(status.remaining),
                 style: TextStyle(
                   fontSize: 40,
-                  fontWeight: FontWeight.w800,
+                  fontWeight: FontWeight.w700,
                   fontFeatures: tabular,
                   color: over ? c.chi : null,
                 ),
@@ -394,7 +394,7 @@ class _BalanceHero extends StatelessWidget {
               alignment: Alignment.centerLeft,
               child: Text(
                 money(balance),
-                style: const TextStyle(fontSize: 40, fontWeight: FontWeight.w800, fontFeatures: tabular),
+                style: const TextStyle(fontSize: 40, fontWeight: FontWeight.w700, fontFeatures: tabular),
               ),
             ),
             const SizedBox(height: 8),

@@ -91,7 +91,7 @@ class _StatsScreenState extends ConsumerState<StatsScreen> {
                           fit: BoxFit.scaleDown,
                           child: Text(money(-totals.expense),
                               style: TextStyle(
-                                  fontSize: 34, fontWeight: FontWeight.w800, fontFeatures: tabular, color: c.chi)),
+                                  fontSize: 34, fontWeight: FontWeight.w700, fontFeatures: tabular, color: c.chi)),
                         ),
                         if (compare != null) ...[
                           const SizedBox(height: 4),
@@ -205,7 +205,7 @@ class _StatsScreenState extends ConsumerState<StatsScreen> {
                                             Text('${i + 1}',
                                                 style: TextStyle(
                                                     fontSize: 12,
-                                                    fontWeight: i + 1 == month.month ? FontWeight.w800 : null)),
+                                                    fontWeight: i + 1 == month.month ? FontWeight.w700 : null)),
                                           ]),
                                         ),
                                       ),
