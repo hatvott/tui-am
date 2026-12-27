@@ -1096,4 +1096,66 @@ class AppL10nVi extends AppL10n {
 
   @override
   String get reportFooter => 'Túi Ấm · dữ liệu chỉ trên máy';
+
+  @override
+  String get iosAutoTitle => 'Tự ghi khi nhận tin (iPhone)';
+
+  @override
+  String get iosAutoIntro =>
+      'Dùng Tự động hóa của app Phím tắt để mỗi tin ngân hàng đến là có một khoản chờ xác nhận. Tin vẫn xử lý trên máy, không gửi đi đâu.';
+
+  @override
+  String get iosAutoStep1 =>
+      'Mở app Phím tắt, chọn thẻ Tự động hóa, bấm dấu +.';
+
+  @override
+  String get iosAutoStep2 =>
+      'Chọn “Tin nhắn”, điền tên người gửi là ngân hàng của bạn (ví dụ Vietcombank).';
+
+  @override
+  String get iosAutoStep3 =>
+      'Chọn “Chạy ngay”, rồi thêm hành động ”Thêm tin ngân hàng” của Túi Ấm, đưa vào ”Nội dung tin nhắn”.';
+
+  @override
+  String get iosAutoStep4 =>
+      'Gửi thử một tin: khoản mới hiện ở Chờ xác nhận. Túi Ấm không tự ghi sổ, bạn vẫn bấm Ghi hoặc Bỏ.';
+
+  @override
+  String get iosAutoNote =>
+      'Chỉ đọc được tin nhắn SMS. Thông báo từ app ngân hàng thì iPhone không cho đọc; hãy dùng Dán tin hoặc Chia sẻ.';
+
+  @override
+  String get iosAutoOpen => 'Mở app Phím tắt';
+
+  @override
+  String get notifTitle => 'Tự ghi từ thông báo ngân hàng';
+
+  @override
+  String get notifStep1 =>
+      '1. Giải thích: Túi Ấm đọc thông báo của app ngân hàng bạn chọn, xử lý ngay trên máy, chỉ tạo khoản chờ xác nhận, không tự ghi sổ và không gửi đi đâu.';
+
+  @override
+  String get notifStep2 =>
+      '2. Đồng ý: thông báo ngân hàng có thể chứa thông tin nhạy cảm. Bạn đồng ý cho Túi Ấm đọc các app ở bước 3; tắt công tắc bất cứ lúc nào để rút lại.';
+
+  @override
+  String get notifStep3 => '3. Chọn app ngân hàng cần đọc';
+
+  @override
+  String get notifStep4 =>
+      '4. Cấp quyền: bấm nút bên dưới, tìm Túi Ấm trong danh sách và bật.';
+
+  @override
+  String get notifStep5 =>
+      '5. Kiểm tra: nhờ ngân hàng gửi một biến động nhỏ, khoản mới sẽ hiện ở Chờ xác nhận.';
+
+  @override
+  String get notifConsent =>
+      'Tôi đồng ý cho Túi Ấm đọc thông báo của các app đã chọn';
+
+  @override
+  String get notifGrant => 'Mở cài đặt quyền thông báo';
+
+  @override
+  String get notifPkgHint => 'Mã app, cách nhau dấu phẩy (ví dụ com.vcb.app)';
 }

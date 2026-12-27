@@ -1097,4 +1097,66 @@ class AppL10nEn extends AppL10n {
 
   @override
   String get reportFooter => 'Túi Ấm · data stays on this phone';
+
+  @override
+  String get iosAutoTitle => 'Auto-add on new message (iPhone)';
+
+  @override
+  String get iosAutoIntro =>
+      'Use the Shortcuts app Automation so every bank message creates a pending item. Messages are handled on this phone and never sent anywhere.';
+
+  @override
+  String get iosAutoStep1 => 'Open Shortcuts, go to the Automation tab, tap +.';
+
+  @override
+  String get iosAutoStep2 =>
+      'Choose “Message” and enter your bank as the sender (for example Vietcombank).';
+
+  @override
+  String get iosAutoStep3 =>
+      'Choose “Run Immediately”, then add the Túi Ấm action ”Add bank message” and pass it the ”Message content”.';
+
+  @override
+  String get iosAutoStep4 =>
+      'Send a test message: a new item appears in Pending. Túi Ấm never books it on its own; you still tap Save or Discard.';
+
+  @override
+  String get iosAutoNote =>
+      'Only SMS can be read. iPhone does not let apps read bank app notifications; use Paste or Share instead.';
+
+  @override
+  String get iosAutoOpen => 'Open Shortcuts';
+
+  @override
+  String get notifTitle => 'Auto-add from bank notifications';
+
+  @override
+  String get notifStep1 =>
+      '1. What it does: Túi Ấm reads notifications from the bank apps you choose, on this phone only, and only creates pending items. It never books on its own and sends nothing out.';
+
+  @override
+  String get notifStep2 =>
+      '2. Consent: bank notifications may contain sensitive data. You allow Túi Ấm to read the apps in step 3; turn the switch off any time to withdraw.';
+
+  @override
+  String get notifStep3 => '3. Pick the bank apps to read';
+
+  @override
+  String get notifStep4 =>
+      '4. Permission: tap the button below, find Túi Ấm in the list and turn it on.';
+
+  @override
+  String get notifStep5 =>
+      '5. Check: ask your bank for a small transaction; a new item shows up in Pending.';
+
+  @override
+  String get notifConsent =>
+      'I allow Túi Ấm to read notifications from the chosen apps';
+
+  @override
+  String get notifGrant => 'Open notification access settings';
+
+  @override
+  String get notifPkgHint =>
+      'App ids, comma separated (for example com.vcb.app)';
 }

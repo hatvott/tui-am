@@ -336,5 +336,22 @@
   "colMonth": "Month",
   "reportNet": "Left",
   "reportGenerated": "Made on",
-  "reportFooter": "Túi Ấm · data stays on this phone"
+  "reportFooter": "Túi Ấm · data stays on this phone",
+  "iosAutoTitle": "Auto-add on new message (iPhone)",
+  "iosAutoIntro": "Use the Shortcuts app Automation so every bank message creates a pending item. Messages are handled on this phone and never sent anywhere.",
+  "iosAutoStep1": "Open Shortcuts, go to the Automation tab, tap +.",
+  "iosAutoStep2": "Choose “Message” and enter your bank as the sender (for example Vietcombank).",
+  "iosAutoStep3": "Choose “Run Immediately”, then add the Túi Ấm action ”Add bank message” and pass it the ”Message content”.",
+  "iosAutoStep4": "Send a test message: a new item appears in Pending. Túi Ấm never books it on its own; you still tap Save or Discard.",
+  "iosAutoNote": "Only SMS can be read. iPhone does not let apps read bank app notifications; use Paste or Share instead.",
+  "iosAutoOpen": "Open Shortcuts",
+  "notifTitle": "Auto-add from bank notifications",
+  "notifStep1": "1. What it does: Túi Ấm reads notifications from the bank apps you choose, on this phone only, and only creates pending items. It never books on its own and sends nothing out.",
+  "notifStep2": "2. Consent: bank notifications may contain sensitive data. You allow Túi Ấm to read the apps in step 3; turn the switch off any time to withdraw.",
+  "notifStep3": "3. Pick the bank apps to read",
+  "notifStep4": "4. Permission: tap the button below, find Túi Ấm in the list and turn it on.",
+  "notifStep5": "5. Check: ask your bank for a small transaction; a new item shows up in Pending.",
+  "notifConsent": "I allow Túi Ấm to read notifications from the chosen apps",
+  "notifGrant": "Open notification access settings",
+  "notifPkgHint": "App ids, comma separated (for example com.vcb.app)"
 }

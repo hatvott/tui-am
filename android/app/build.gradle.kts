@@ -9,6 +9,13 @@ android {
     compileSdk = flutter.compileSdkVersion
     ndkVersion = flutter.ndkVersion
 
+    // core: không có quyền đọc thông báo; full: có (YC-11). Build: flutter build apk --flavor full --dart-define=NOTIF_LISTENER=true
+    flavorDimensions += "edition"
+    productFlavors {
+        create("core") { dimension = "edition" }
+        create("full") { dimension = "edition" }
+    }
+
     compileOptions {
         sourceCompatibility = JavaVersion.VERSION_17
         targetCompatibility = JavaVersion.VERSION_17

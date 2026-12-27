@@ -5,6 +5,7 @@ import 'package:drift/drift.dart';
 import '../core/bank_parse.dart';
 import '../core/category_suggest.dart';
 import '../core/dedupe.dart';
+import '../core/notif_intake.dart';
 import '../core/note_suggest.dart';
 import '../core/search.dart';
 import '../core/wealth.dart';
@@ -1023,6 +1024,22 @@ class AppDatabase extends _$AppDatabase {
       if (c != null) return c.id;
     }
     return kind == kindExpense ? 'seed_other' : 'seed_otherIn';
+  }
+
+  /// Thông báo Android từ app ngân hàng đã chọn -> nháp Chờ xác nhận (YC-11). Công tắc tắt hoặc app lạ: bỏ qua, không đọc.
+  Future<int> addPendingFromNotification({
+    required bool enabled,
+    required Set<String> allowedPackages,
+    required String packageName,
+    required String text,
+    DateTime? now,
+  }) async {
+    if (!shouldReadNotification(
+        enabled: enabled, allowedPackages: allowedPackages, packageName: packageName, text: text)) {
+      return 0;
+    }
+    final r = await addPendingsFromText(text, now: now);
+    return r.added;
   }
 
   /// Đọc một hoặc nhiều tin dán vào; tin là giao dịch thì thêm vào Chờ xác nhận.

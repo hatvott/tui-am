@@ -1,0 +1,14 @@
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+    <!-- Chỉ bản `full`: đọc thông báo app ngân hàng người dùng chọn (YC-11). Bản `core` không có dịch vụ này. -->
+    <application>
+        <service
+            android:name="vn.vhs.tuiam.TuiAmNotifService"
+            android:exported="true"
+            android:label="Túi Ấm"
+            android:permission="android.permission.BIND_NOTIFICATION_LISTENER_SERVICE">
+            <intent-filter>
+                <action android:name="android.service.notification.NotificationListenerService" />
+            </intent-filter>
+        </service>
+    </application>
+</manifest>

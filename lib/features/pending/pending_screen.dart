@@ -1,3 +1,6 @@
+import 'dart:io' show Platform;
+
+import 'package:flutter/foundation.dart' show kIsWeb;
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -8,6 +11,7 @@ import '../../core/theme.dart';
 import '../../data/database.dart';
 import '../../l10n/app_localizations.dart';
 import '../../providers.dart';
+import 'ios_auto_screen.dart';
 
 /// Chờ xác nhận: dán tin ngân hàng -> app bóc số tiền, chiều, thời điểm, gợi ý danh mục -> người dùng Ghi hoặc Bỏ.
 class PendingScreen extends ConsumerStatefulWidget {
@@ -120,6 +124,15 @@ class _PendingScreenState extends ConsumerState<PendingScreen> {
               alignment: Alignment.centerRight,
               child: TextButton(onPressed: () => _read(_text.text), child: Text(l.readMessages)),
             ),
+            if (!kIsWeb && Platform.isIOS)
+              Align(
+                alignment: Alignment.centerLeft,
+                child: TextButton.icon(
+                  onPressed: () => Navigator.of(context).push(MaterialPageRoute(builder: (_) => const IosAutoScreen())),
+                  icon: const Icon(Icons.bolt_outlined),
+                  label: Text(l.iosAutoTitle),
+                ),
+              ),
             Row(children: [
               Icon(Icons.lock_outline, size: 16, color: c.mute),
               const SizedBox(width: 6),

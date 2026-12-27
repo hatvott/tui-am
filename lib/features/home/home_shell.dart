@@ -1,7 +1,9 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import '../../core/notif_sync.dart';
 import '../../core/theme.dart';
+import '../../providers.dart';
 import '../../l10n/app_localizations.dart';
 import '../quick_add/quick_add_screen.dart';
 import '../book/book_screen.dart';
@@ -17,7 +19,22 @@ class HomeShell extends ConsumerStatefulWidget {
   ConsumerState<HomeShell> createState() => _HomeShellState();
 }
 
-class _HomeShellState extends ConsumerState<HomeShell> {
+class _HomeShellState extends ConsumerState<HomeShell> with WidgetsBindingObserver {
+  @override
+  void initState() {
+    super.initState();
+    WidgetsBinding.instance.addObserver(this);
+    _drain();
+  }
+
+  @override
+  void didChangeAppLifecycleState(AppLifecycleState state) {
+    if (state == AppLifecycleState.resumed) _drain();
+  }
+
+  /// Mở app hoặc quay lại: nhận thông báo ngân hàng đã chờ ở phía native thành nháp (YC-11).
+  Future<void> _drain() => drainNotifications(ref.read(databaseProvider), ref.read(prefsProvider));
+
   int _index = 0;
   final _searchSignal = ValueNotifier<int>(0);
 
@@ -38,6 +55,7 @@ class _HomeShellState extends ConsumerState<HomeShell> {
 
   @override
   void dispose() {
+    WidgetsBinding.instance.removeObserver(this);
     _searchSignal.dispose();
     super.dispose();
   }

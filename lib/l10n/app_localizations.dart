@@ -2028,6 +2028,108 @@ abstract class AppL10n {
   /// In vi, this message translates to:
   /// **'Túi Ấm · dữ liệu chỉ trên máy'**
   String get reportFooter;
+
+  /// No description provided for @iosAutoTitle.
+  ///
+  /// In vi, this message translates to:
+  /// **'Tự ghi khi nhận tin (iPhone)'**
+  String get iosAutoTitle;
+
+  /// No description provided for @iosAutoIntro.
+  ///
+  /// In vi, this message translates to:
+  /// **'Dùng Tự động hóa của app Phím tắt để mỗi tin ngân hàng đến là có một khoản chờ xác nhận. Tin vẫn xử lý trên máy, không gửi đi đâu.'**
+  String get iosAutoIntro;
+
+  /// No description provided for @iosAutoStep1.
+  ///
+  /// In vi, this message translates to:
+  /// **'Mở app Phím tắt, chọn thẻ Tự động hóa, bấm dấu +.'**
+  String get iosAutoStep1;
+
+  /// No description provided for @iosAutoStep2.
+  ///
+  /// In vi, this message translates to:
+  /// **'Chọn “Tin nhắn”, điền tên người gửi là ngân hàng của bạn (ví dụ Vietcombank).'**
+  String get iosAutoStep2;
+
+  /// No description provided for @iosAutoStep3.
+  ///
+  /// In vi, this message translates to:
+  /// **'Chọn “Chạy ngay”, rồi thêm hành động ”Thêm tin ngân hàng” của Túi Ấm, đưa vào ”Nội dung tin nhắn”.'**
+  String get iosAutoStep3;
+
+  /// No description provided for @iosAutoStep4.
+  ///
+  /// In vi, this message translates to:
+  /// **'Gửi thử một tin: khoản mới hiện ở Chờ xác nhận. Túi Ấm không tự ghi sổ, bạn vẫn bấm Ghi hoặc Bỏ.'**
+  String get iosAutoStep4;
+
+  /// No description provided for @iosAutoNote.
+  ///
+  /// In vi, this message translates to:
+  /// **'Chỉ đọc được tin nhắn SMS. Thông báo từ app ngân hàng thì iPhone không cho đọc; hãy dùng Dán tin hoặc Chia sẻ.'**
+  String get iosAutoNote;
+
+  /// No description provided for @iosAutoOpen.
+  ///
+  /// In vi, this message translates to:
+  /// **'Mở app Phím tắt'**
+  String get iosAutoOpen;
+
+  /// No description provided for @notifTitle.
+  ///
+  /// In vi, this message translates to:
+  /// **'Tự ghi từ thông báo ngân hàng'**
+  String get notifTitle;
+
+  /// No description provided for @notifStep1.
+  ///
+  /// In vi, this message translates to:
+  /// **'1. Giải thích: Túi Ấm đọc thông báo của app ngân hàng bạn chọn, xử lý ngay trên máy, chỉ tạo khoản chờ xác nhận, không tự ghi sổ và không gửi đi đâu.'**
+  String get notifStep1;
+
+  /// No description provided for @notifStep2.
+  ///
+  /// In vi, this message translates to:
+  /// **'2. Đồng ý: thông báo ngân hàng có thể chứa thông tin nhạy cảm. Bạn đồng ý cho Túi Ấm đọc các app ở bước 3; tắt công tắc bất cứ lúc nào để rút lại.'**
+  String get notifStep2;
+
+  /// No description provided for @notifStep3.
+  ///
+  /// In vi, this message translates to:
+  /// **'3. Chọn app ngân hàng cần đọc'**
+  String get notifStep3;
+
+  /// No description provided for @notifStep4.
+  ///
+  /// In vi, this message translates to:
+  /// **'4. Cấp quyền: bấm nút bên dưới, tìm Túi Ấm trong danh sách và bật.'**
+  String get notifStep4;
+
+  /// No description provided for @notifStep5.
+  ///
+  /// In vi, this message translates to:
+  /// **'5. Kiểm tra: nhờ ngân hàng gửi một biến động nhỏ, khoản mới sẽ hiện ở Chờ xác nhận.'**
+  String get notifStep5;
+
+  /// No description provided for @notifConsent.
+  ///
+  /// In vi, this message translates to:
+  /// **'Tôi đồng ý cho Túi Ấm đọc thông báo của các app đã chọn'**
+  String get notifConsent;
+
+  /// No description provided for @notifGrant.
+  ///
+  /// In vi, this message translates to:
+  /// **'Mở cài đặt quyền thông báo'**
+  String get notifGrant;
+
+  /// No description provided for @notifPkgHint.
+  ///
+  /// In vi, this message translates to:
+  /// **'Mã app, cách nhau dấu phẩy (ví dụ com.vcb.app)'**
+  String get notifPkgHint;
 }
 
 class _AppL10nDelegate extends LocalizationsDelegate<AppL10n> {

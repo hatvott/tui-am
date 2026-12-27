@@ -1,8 +1,11 @@
+import 'dart:async';
+
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import 'core/biometrics.dart';
 import 'core/pin.dart';
+import 'core/notif_sync.dart';
 import 'core/prefs.dart';
 import 'core/secure_store.dart';
 import 'core/store.dart';
@@ -49,6 +52,19 @@ class PrefsNotifier extends Notifier<Prefs> {
   Future<void> setTextScale(double scale) async {
     state = state.copyWith(textScale: scale);
     await _db.setSetting('textScale', scale.toString());
+  }
+
+  /// Rút đồng ý: tắt công tắc là app ngừng đọc ngay (YC-11).
+  Future<void> setNotifEnabled(bool on) async {
+    state = state.copyWith(notifEnabled: on);
+    await _db.setSetting('notifEnabled', on ? '1' : '0');
+    unawaited(pushNotifConfig(state));
+  }
+
+  Future<void> setNotifPackages(Set<String> pkgs) async {
+    state = state.copyWith(notifPackages: pkgs);
+    await _db.setSetting('notifPackages', pkgs.join(','));
+    unawaited(pushNotifConfig(state));
   }
 }
 

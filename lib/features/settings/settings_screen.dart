@@ -1,3 +1,6 @@
+import 'dart:io' show Platform;
+
+import 'package:flutter/foundation.dart' show kIsWeb;
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
@@ -12,6 +15,7 @@ import '../premium/premium_screen.dart';
 import '../backup/backup_screen.dart';
 import '../budget/budget_screen.dart';
 import '../categories/categories_screen.dart';
+import 'notif_setup_screen.dart';
 import 'recurring_screen.dart';
 
 class SettingsScreen extends ConsumerWidget {
@@ -88,6 +92,16 @@ class SettingsScreen extends ConsumerWidget {
                 n.setTextScale,
               ),
             ),
+            // Bản `full` (--dart-define=NOTIF_LISTENER=true), chỉ Android.
+            if (const bool.fromEnvironment('NOTIF_LISTENER') && !kIsWeb && Platform.isAndroid)
+              ListTile(
+                contentPadding: EdgeInsets.zero,
+                leading: const Icon(Icons.notifications_active_outlined),
+                title: Text(l.notifTitle),
+                trailing: const Icon(Icons.chevron_right),
+                onTap: () =>
+                    Navigator.of(context).push(MaterialPageRoute<void>(builder: (_) => const NotifSetupScreen())),
+              ),
             ListTile(
               contentPadding: EdgeInsets.zero,
               leading: const Icon(Icons.flag_outlined),
