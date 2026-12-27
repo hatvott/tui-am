@@ -39,6 +39,43 @@ class _PendingScreenState extends ConsumerState<PendingScreen> {
     super.dispose();
   }
 
+  void _undoSnack(String text, VoidCallback onUndo) {
+    final l = AppL10n.of(context);
+    ScaffoldMessenger.of(context)
+      ..clearSnackBars()
+      ..showSnackBar(SnackBar(
+        content: Text(text),
+        duration: const Duration(seconds: 5),
+        action: SnackBarAction(label: l.undo, onPressed: onUndo),
+      ));
+  }
+
+  Future<void> _confirm(Pending p) async {
+    final db = ref.read(databaseProvider);
+    final txId = await db.confirmPending(p.id);
+    if (mounted) _undoSnack(AppL10n.of(context).confirm, () => db.restorePending(p, txId: txId));
+  }
+
+  Future<void> _dismiss(Pending p) async {
+    final db = ref.read(databaseProvider);
+    await db.dismissPending(p.id);
+    if (mounted) _undoSnack(AppL10n.of(context).dismiss, () => db.restorePending(p));
+  }
+
+  Future<void> _confirmAll(List<Pending> items) async {
+    final db = ref.read(databaseProvider);
+    final done = <(Pending, String)>[];
+    for (final p in items) {
+      done.add((p, await db.confirmPending(p.id)));
+    }
+    if (!mounted) return;
+    _undoSnack(AppL10n.of(context).confirmAll, () async {
+      for (final (p, id) in done) {
+        await db.restorePending(p, txId: id);
+      }
+    });
+  }
+
   void _snack(String s) => ScaffoldMessenger.of(context)
     ..clearSnackBars()
     ..showSnackBar(SnackBar(content: Text(s)));
@@ -97,7 +134,6 @@ class _PendingScreenState extends ConsumerState<PendingScreen> {
     final l = AppL10n.of(context);
     final c = context.colors;
     final locale = Localizations.localeOf(context).languageCode;
-    final db = ref.read(databaseProvider);
     final items = ref.watch(pendingsProvider).value ?? const <Pending>[];
     final cats = ref.watch(categoriesProvider).value ?? const <Category>[];
     final byId = {for (final x in cats) x.id: x};
@@ -148,11 +184,7 @@ class _PendingScreenState extends ConsumerState<PendingScreen> {
               Row(children: [
                 Expanded(child: Text(l.pendingBanner(items.length), style: Theme.of(context).textTheme.titleMedium)),
                 TextButton(
-                  onPressed: () async {
-                    for (final p in items) {
-                      await db.confirmPending(p.id);
-                    }
-                  },
+                  onPressed: () => _confirmAll(items),
                   child: Text(l.confirmAll),
                 ),
               ]),
@@ -199,11 +231,11 @@ class _PendingScreenState extends ConsumerState<PendingScreen> {
                                 onPressed: () => _pickCategory(p, cats),
                               ),
                             const Spacer(),
-                            TextButton(onPressed: () => db.dismissPending(p.id), child: Text(l.dismiss)),
-                            const SizedBox(width: 4),
+                            TextButton(onPressed: () => _dismiss(p), child: Text(l.dismiss)),
+                            const SizedBox(width: 8),
                             FilledButton(
-                              style: FilledButton.styleFrom(minimumSize: const Size(88, 44)),
-                              onPressed: () => db.confirmPending(p.id),
+                              style: FilledButton.styleFrom(minimumSize: const Size(88, 48)),
+                              onPressed: () => _confirm(p),
                               child: Text(l.confirm),
                             ),
                           ]),

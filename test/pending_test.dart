@@ -39,6 +39,19 @@ void main() {
     expect((await db.addPendingsFromText(vcb)).duplicate, 1);
   });
 
+  test('hoàn tác Nhận và Bỏ: khoản chờ trở lại, giao dịch vừa ghi bị xoá mềm', () async {
+    await db.addPendingsFromText(vcb);
+    final p = (await db.watchPendings().first).single;
+    final txId = await db.confirmPending(p.id);
+    await db.restorePending(p, txId: txId);
+    expect((await db.watchPendings().first).single.id, p.id);
+    expect(await db.watchTransactions().first, isEmpty);
+    await db.dismissPending(p.id);
+    expect(await db.watchPendings().first, isEmpty);
+    await db.restorePending(p);
+    expect((await db.watchPendings().first).single.amount, 45000);
+  });
+
   test('học danh mục từ lựa chọn trước; bỏ khoản chờ', () async {
     await db.addTransaction(amount: 1, kind: kindExpense, categoryId: 'seed_kids', note: 'ca phe sang');
     await db.addPendingsFromText(vcb);

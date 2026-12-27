@@ -1115,6 +1115,12 @@ class AppDatabase extends _$AppDatabase {
 
   Future<void> dismissPending(String id) => (delete(pendings)..where((x) => x.id.equals(id))).go();
 
+  /// Hoàn tác Nhận/Bỏ: đưa khoản chờ trở lại; nếu đã ghi giao dịch thì xoá mềm giao dịch đó.
+  Future<void> restorePending(Pending p, {String? txId}) => transaction(() async {
+    if (txId != null) await softDelete(txId);
+    await into(pendings).insertOnConflictUpdate(p);
+  });
+
   // ---- Mẫu nhanh ----
 
   /// Khoản lặp từ 2 lần trong 90 ngày (cùng ghi chú không phân biệt hoa thường, số tiền, danh mục),
