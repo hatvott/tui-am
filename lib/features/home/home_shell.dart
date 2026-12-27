@@ -19,7 +19,8 @@ class HomeShell extends ConsumerStatefulWidget {
   ConsumerState<HomeShell> createState() => _HomeShellState();
 }
 
-class _HomeShellState extends ConsumerState<HomeShell> with WidgetsBindingObserver {
+class _HomeShellState extends ConsumerState<HomeShell>
+    with WidgetsBindingObserver {
   @override
   void initState() {
     super.initState();
@@ -33,16 +34,19 @@ class _HomeShellState extends ConsumerState<HomeShell> with WidgetsBindingObserv
   }
 
   /// Mở app hoặc quay lại: nhận thông báo ngân hàng đã chờ ở phía native thành nháp (YC-11).
-  Future<void> _drain() => drainNotifications(ref.read(databaseProvider), ref.read(prefsProvider));
+  Future<void> _drain() =>
+      drainNotifications(ref.read(databaseProvider), ref.read(prefsProvider));
 
   int _index = 0;
   final _searchSignal = ValueNotifier<int>(0);
 
   void _openQuickAdd() {
-    Navigator.of(context).push(MaterialPageRoute<void>(
-      fullscreenDialog: true,
-      builder: (_) => const QuickAddScreen(),
-    ));
+    Navigator.of(context).push(
+      MaterialPageRoute<void>(
+        fullscreenDialog: true,
+        builder: (_) => const QuickAddScreen(),
+      ),
+    );
   }
 
   void _go(int i) => setState(() => _index = i);
@@ -64,7 +68,8 @@ class _HomeShellState extends ConsumerState<HomeShell> with WidgetsBindingObserv
   Widget build(BuildContext context) {
     final l = AppL10n.of(context);
     final c = context.colors;
-    Widget item(int i, IconData icon, IconData selected, String label) => Expanded(
+    Widget item(int i, IconData icon, IconData selected, String label) =>
+        Expanded(
           child: _NavItem(
             icon: icon,
             selectedIcon: selected,
@@ -91,28 +96,41 @@ class _HomeShellState extends ConsumerState<HomeShell> with WidgetsBindingObserv
         child: SafeArea(
           top: false,
           child: SizedBox(
-            height: MediaQuery.textScalerOf(context).scale(12) > 14 ? 84 + MediaQuery.textScalerOf(context).scale(12) : 76,
+            height: MediaQuery.textScalerOf(context).scale(12) > 14
+                ? 84 + MediaQuery.textScalerOf(context).scale(12)
+                : 76,
             child: Row(
               children: [
                 item(0, Icons.home_outlined, Icons.home, l.tabHome),
-                item(1, Icons.receipt_long_outlined, Icons.receipt_long, l.tabTransactions),
+                item(
+                  1,
+                  Icons.receipt_long_outlined,
+                  Icons.receipt_long,
+                  l.tabTransactions,
+                ),
                 Expanded(
                   child: Center(
                     child: Semantics(
                       button: true,
                       label: l.addTransaction,
                       excludeSemantics: true,
-                      child: GestureDetector(
-                        onTap: _openQuickAdd,
-                        child: Container(
-                          width: 60,
-                          height: 60,
-                          decoration: BoxDecoration(
-                            color: Theme.of(context).colorScheme.primary,
-                            shape: BoxShape.circle,
-                            border: Border.all(color: c.accBorder, width: 3),
+                      child: Material(
+                        color: Theme.of(context).colorScheme.primary,
+                        shape: CircleBorder(
+                          side: BorderSide(color: c.accBorder, width: 3),
+                        ),
+                        child: InkWell(
+                          customBorder: const CircleBorder(),
+                          onTap: _openQuickAdd,
+                          child: SizedBox(
+                            width: 60,
+                            height: 60,
+                            child: Icon(
+                              Icons.add,
+                              size: 34,
+                              color: Theme.of(context).colorScheme.onPrimary,
+                            ),
                           ),
-                          child: Icon(Icons.add, size: 34, color: Theme.of(context).colorScheme.onPrimary),
                         ),
                       ),
                     ),
@@ -163,15 +181,23 @@ class _NavItem extends StatelessWidget {
                       borderRadius: BorderRadius.circular(16),
                     )
                   : null,
-              child: Icon(selected ? selectedIcon : icon,
-                  color: selected ? Theme.of(context).colorScheme.onPrimary : ink),
+              child: Icon(
+                selected ? selectedIcon : icon,
+                color: selected ? Theme.of(context).colorScheme.onPrimary : ink,
+              ),
             ),
             const SizedBox(height: 2),
-            Text(label,
-                maxLines: 2,
-                textAlign: TextAlign.center,
-                overflow: TextOverflow.ellipsis,
-                style: TextStyle(fontSize: 12, fontWeight: FontWeight.w700, color: ink)),
+            Text(
+              label,
+              maxLines: 2,
+              textAlign: TextAlign.center,
+              overflow: TextOverflow.ellipsis,
+              style: TextStyle(
+                fontSize: 12,
+                fontWeight: FontWeight.w700,
+                color: ink,
+              ),
+            ),
           ],
         ),
       ),
