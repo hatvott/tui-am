@@ -575,7 +575,7 @@ class _CatCell extends StatelessWidget {
           color: selected ? scheme.surfaceContainerHighest : Colors.transparent,
           shape: RoundedRectangleBorder(
             borderRadius: BorderRadius.circular(16),
-            side: selected ? BorderSide(color: c.chi, width: 2) : BorderSide.none,
+            side: selected ? BorderSide(color: scheme.onSurface, width: 2) : BorderSide.none,
           ),
           child: InkWell(
             borderRadius: BorderRadius.circular(16),
@@ -643,7 +643,7 @@ class _PadKey extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Padding(
-      padding: const EdgeInsets.all(3),
+      padding: const EdgeInsets.all(4),
       child: Semantics(
         button: true,
         label: label,
@@ -655,7 +655,7 @@ class _PadKey extends StatelessWidget {
             borderRadius: BorderRadius.circular(18),
             onTap: onTap,
             child: SizedBox(
-              height: 54,
+              height: 56,
               child: Center(
                 child: icon != null
                     ? Icon(icon, size: 26)

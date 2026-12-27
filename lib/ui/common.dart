@@ -100,13 +100,20 @@ class Meter extends StatelessWidget {
   final double height;
 
   @override
-  Widget build(BuildContext context) => ClipRRect(
-    borderRadius: BorderRadius.circular(height),
-    child: LinearProgressIndicator(
-      value: value.clamp(0, 1).toDouble(),
-      minHeight: height,
-      backgroundColor: context.colors.track,
-      color: color ?? Theme.of(context).colorScheme.primary,
+  Widget build(BuildContext context) => DecoratedBox(
+    // Viền nâu (chế độ sáng) để thanh cam đạt tương phản 3:1 với nền.
+    decoration: BoxDecoration(
+      borderRadius: BorderRadius.circular(height),
+      border: Border.all(color: context.colors.accBorder, width: 1.5),
+    ),
+    child: ClipRRect(
+      borderRadius: BorderRadius.circular(height),
+      child: LinearProgressIndicator(
+        value: value.clamp(0, 1).toDouble(),
+        minHeight: height,
+        backgroundColor: context.colors.track,
+        color: color ?? Theme.of(context).colorScheme.primary,
+      ),
     ),
   );
 }
