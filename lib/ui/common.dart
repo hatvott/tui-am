@@ -6,7 +6,12 @@ import '../l10n/app_localizations.dart';
 
 /// Đầu màn thống nhất: tiêu đề trái, phụ đề (tháng), các nút bên phải (lỗi #10 rà soát).
 class ScreenHeader extends StatelessWidget {
-  const ScreenHeader({super.key, required this.title, this.subtitle, this.actions = const []});
+  const ScreenHeader({
+    super.key,
+    required this.title,
+    this.subtitle,
+    this.actions = const [],
+  });
   final String title;
   final Widget? subtitle;
   final List<Widget> actions;
@@ -39,7 +44,12 @@ class ScreenHeader extends StatelessWidget {
 }
 
 class HeaderIcon extends StatelessWidget {
-  const HeaderIcon({super.key, required this.icon, required this.tooltip, required this.onPressed});
+  const HeaderIcon({
+    super.key,
+    required this.icon,
+    required this.tooltip,
+    required this.onPressed,
+  });
   final IconData icon;
   final String tooltip;
   final VoidCallback? onPressed;
@@ -55,7 +65,12 @@ class HeaderIcon extends StatelessWidget {
 
 /// Chọn tháng: ‹ Tháng 12/2026 ›
 class MonthSwitcher extends StatelessWidget {
-  const MonthSwitcher({super.key, required this.label, required this.onShift, required this.canNext});
+  const MonthSwitcher({
+    super.key,
+    required this.label,
+    required this.onShift,
+    required this.canNext,
+  });
   final String label;
   final void Function(int) onShift;
   final bool canNext;
@@ -65,11 +80,23 @@ class MonthSwitcher extends StatelessWidget {
     final l = AppL10n.of(context);
     return Row(
       children: [
-        HeaderIcon(icon: Icons.chevron_left, tooltip: l.previousMonth, onPressed: () => onShift(-1)),
-        Expanded(
-          child: Text(label, textAlign: TextAlign.center, style: Theme.of(context).textTheme.titleMedium),
+        HeaderIcon(
+          icon: Icons.chevron_left,
+          tooltip: l.previousMonth,
+          onPressed: () => onShift(-1),
         ),
-        HeaderIcon(icon: Icons.chevron_right, tooltip: l.nextMonth, onPressed: canNext ? () => onShift(1) : null),
+        Expanded(
+          child: Text(
+            label,
+            textAlign: TextAlign.center,
+            style: Theme.of(context).textTheme.titleMedium,
+          ),
+        ),
+        HeaderIcon(
+          icon: Icons.chevron_right,
+          tooltip: l.nextMonth,
+          onPressed: canNext ? () => onShift(1) : null,
+        ),
       ],
     );
   }
@@ -85,7 +112,9 @@ class SectionTitle extends StatelessWidget {
     padding: const EdgeInsets.only(top: 20, bottom: 8),
     child: Row(
       children: [
-        Expanded(child: Text(text, style: Theme.of(context).textTheme.titleMedium)),
+        Expanded(
+          child: Text(text, style: Theme.of(context).textTheme.titleMedium),
+        ),
         ?action,
       ],
     ),
@@ -100,29 +129,40 @@ class Meter extends StatelessWidget {
   final double height;
 
   @override
-  Widget build(BuildContext context) => DecoratedBox(
-    // Viền nâu (chế độ sáng) để thanh cam đạt tương phản 3:1 với nền.
-    decoration: BoxDecoration(
-      borderRadius: BorderRadius.circular(height),
-      border: Border.all(color: context.colors.accBorder, width: 1.5),
-    ),
-    child: ClipRRect(
-      borderRadius: BorderRadius.circular(height),
-      child: LinearProgressIndicator(
-        value: value.clamp(0, 1).toDouble(),
-        minHeight: height,
-        backgroundColor: context.colors.track,
-        color: color ?? Theme.of(context).colorScheme.primary,
+  Widget build(BuildContext context) => Semantics(
+    label: '${(value.clamp(0, 1) * 100).round()}%',
+    excludeSemantics: true,
+    child: DecoratedBox(
+      // Viền nâu (chế độ sáng) để thanh cam đạt tương phản 3:1 với nền.
+      decoration: BoxDecoration(
+        borderRadius: BorderRadius.circular(height),
+        border: Border.all(color: context.colors.accBorder, width: 1.5),
+      ),
+      child: ClipRRect(
+        borderRadius: BorderRadius.circular(height),
+        child: LinearProgressIndicator(
+          value: value.clamp(0, 1).toDouble(),
+          minHeight: height,
+          backgroundColor: context.colors.track,
+          color: color ?? Theme.of(context).colorScheme.primary,
+        ),
       ),
     ),
   );
 }
 
 /// Hỏi một số tiền (gõ "5tr", "500k", "1.200.000"). Trả 0 khi bấm "Bỏ", null khi huỷ.
-Future<int?> askAmount(BuildContext context, {required String title, int? initial, bool allowRemove = false}) {
+Future<int?> askAmount(
+  BuildContext context, {
+  required String title,
+  int? initial,
+  bool allowRemove = false,
+}) {
   final l = AppL10n.of(context);
   final ctl = TextEditingController(
-    text: initial == null || initial == 0 ? '' : formatDong(initial).replaceAll('đ', ''),
+    text: initial == null || initial == 0
+        ? ''
+        : formatDong(initial).replaceAll('đ', ''),
   );
   return showDialog<int>(
     context: context,
@@ -141,7 +181,10 @@ Future<int?> askAmount(BuildContext context, {required String title, int? initia
                   controller: ctl,
                   autofocus: true,
                   keyboardType: TextInputType.text,
-                  decoration: InputDecoration(labelText: l.amountLabel, hintText: l.amountHint),
+                  decoration: InputDecoration(
+                    labelText: l.amountLabel,
+                    hintText: l.amountHint,
+                  ),
                   onChanged: (_) => setState(() {}),
                   onSubmitted: (_) {
                     if (v != null) Navigator.of(ctx).pop(v);
@@ -150,15 +193,28 @@ Future<int?> askAmount(BuildContext context, {required String title, int? initia
                 const SizedBox(height: 8),
                 Text(
                   v == null ? ' ' : formatDong(v),
-                  style: const TextStyle(fontSize: 20, fontWeight: FontWeight.w700, fontFeatures: tabular),
+                  style: const TextStyle(
+                    fontSize: 20,
+                    fontWeight: FontWeight.w700,
+                    fontFeatures: tabular,
+                  ),
                 ),
               ],
             ),
             actions: [
               if (allowRemove && (initial ?? 0) > 0)
-                TextButton(onPressed: () => Navigator.of(ctx).pop(0), child: Text(l.removeLimit)),
-              TextButton(onPressed: () => Navigator.of(ctx).pop(), child: Text(l.cancel)),
-              FilledButton(onPressed: v == null ? null : () => Navigator.of(ctx).pop(v), child: Text(l.save)),
+                TextButton(
+                  onPressed: () => Navigator.of(ctx).pop(0),
+                  child: Text(l.removeLimit),
+                ),
+              TextButton(
+                onPressed: () => Navigator.of(ctx).pop(),
+                child: Text(l.cancel),
+              ),
+              FilledButton(
+                onPressed: v == null ? null : () => Navigator.of(ctx).pop(v),
+                child: Text(l.save),
+              ),
             ],
           );
         },

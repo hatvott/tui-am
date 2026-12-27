@@ -80,7 +80,9 @@ ThemeData buildTheme(Brightness b) {
   );
 
   final borderAcc = BorderSide(color: c.accBorder, width: dark ? 0 : 2.5);
-  const shape = RoundedRectangleBorder(borderRadius: BorderRadius.all(Radius.circular(kRadius)));
+  const shape = RoundedRectangleBorder(
+    borderRadius: BorderRadius.all(Radius.circular(kRadius)),
+  );
 
   return ThemeData(
     useMaterial3: true,
@@ -89,12 +91,19 @@ ThemeData buildTheme(Brightness b) {
     scaffoldBackgroundColor: bg,
     canvasColor: bg,
     extensions: [c],
-    textTheme: Typography.material2021(platform: TargetPlatform.android)
-        .black
+    textTheme: Typography.material2021(platform: TargetPlatform.android).black
         .apply(bodyColor: ink, displayColor: ink, fontFamily: null)
         .copyWith(
-          headlineMedium: TextStyle(fontSize: 24, fontWeight: FontWeight.w700, color: ink),
-          titleMedium: TextStyle(fontSize: 18, fontWeight: FontWeight.w700, color: ink),
+          headlineMedium: TextStyle(
+            fontSize: 24,
+            fontWeight: FontWeight.w700,
+            color: ink,
+          ),
+          titleMedium: TextStyle(
+            fontSize: 18,
+            fontWeight: FontWeight.w700,
+            color: ink,
+          ),
           bodyLarge: TextStyle(fontSize: 16, color: ink),
           bodyMedium: TextStyle(fontSize: 16, color: ink),
           bodySmall: TextStyle(fontSize: 13, color: c.mute),
@@ -104,7 +113,11 @@ ThemeData buildTheme(Brightness b) {
       foregroundColor: ink,
       elevation: 0,
       scrolledUnderElevation: 0,
-      titleTextStyle: TextStyle(fontSize: 24, fontWeight: FontWeight.w700, color: ink),
+      titleTextStyle: TextStyle(
+        fontSize: 24,
+        fontWeight: FontWeight.w700,
+        color: ink,
+      ),
     ),
     cardTheme: CardThemeData(
       color: card,
@@ -144,8 +157,16 @@ ThemeData buildTheme(Brightness b) {
       backgroundColor: card,
       selectedColor: _acc,
       side: BorderSide(color: c.edge),
-      labelStyle: TextStyle(fontSize: 15, fontWeight: FontWeight.w700, color: ink),
-      secondaryLabelStyle: const TextStyle(fontSize: 15, fontWeight: FontWeight.w700, color: _onAcc),
+      labelStyle: TextStyle(
+        fontSize: 15,
+        fontWeight: FontWeight.w700,
+        color: ink,
+      ),
+      secondaryLabelStyle: const TextStyle(
+        fontSize: 15,
+        fontWeight: FontWeight.w700,
+        color: _onAcc,
+      ),
       shape: const StadiumBorder(),
       padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 12),
     ),
@@ -188,8 +209,14 @@ ThemeData buildTheme(Brightness b) {
     dividerColor: c.line,
     switchTheme: SwitchThemeData(
       trackColor: WidgetStateProperty.resolveWith(
-          (s) => s.contains(WidgetState.selected) ? _acc : c.edge),
+        (s) => s.contains(WidgetState.selected) ? _acc : c.edge,
+      ),
       thumbColor: const WidgetStatePropertyAll(Colors.white),
+      // Viền nâu khi bật để công tắc cam đạt tương phản 3:1 (rà soát UX S1).
+      trackOutlineColor: WidgetStateProperty.resolveWith(
+        (s) => s.contains(WidgetState.selected) ? c.accBorder : null,
+      ),
+      trackOutlineWidth: const WidgetStatePropertyAll(1.5),
     ),
   );
 }
