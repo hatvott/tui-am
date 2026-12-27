@@ -130,7 +130,7 @@ class _StatsScreenState extends ConsumerState<StatsScreen> {
                           child: Text(
                             money(-totals.expense),
                             style: TextStyle(
-                              fontSize: 34,
+                              fontSize: 38,
                               fontWeight: FontWeight.w700,
                               fontFeatures: tabular,
                               color: c.chi,

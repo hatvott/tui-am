@@ -51,7 +51,7 @@ class AssetsScreen extends ConsumerWidget {
                   FittedBox(
                     fit: BoxFit.scaleDown,
                     child: Text(money(total),
-                        style: const TextStyle(fontSize: 32, fontWeight: FontWeight.w700, fontFeatures: tabular)),
+                        style: const TextStyle(fontSize: 38, fontWeight: FontWeight.w700, fontFeatures: tabular)),
                   ),
                   if (hasGold) ...[
                     const SizedBox(height: 8),
