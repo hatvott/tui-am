@@ -520,7 +520,8 @@ class _QuickAddScreenState extends ConsumerState<QuickAddScreen> {
                 ],
               ),
             ),
-            _MoneyPad(
+            // Bàn phím chữ đang mở: ẩn bàn phím số để ô ghi chú không bị che (máy thấp).
+            if (MediaQuery.viewInsetsOf(context).bottom == 0) _MoneyPad(
               onInput: (s) => setState(() => _digits = appendDigits(_digits, s)),
               onBackspace: () => setState(() => _digits = backspaceDigits(_digits)),
               backspaceLabel: l.backspace,
