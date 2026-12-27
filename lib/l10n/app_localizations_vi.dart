@@ -411,6 +411,15 @@ class AppL10nVi extends AppL10n {
   String get amountLabel => 'Số tiền';
 
   @override
+  String get discardTitle => 'Bỏ khoản đang nhập?';
+
+  @override
+  String get discardYes => 'Bỏ';
+
+  @override
+  String get discardKeep => 'Nhập tiếp';
+
+  @override
   String get cancel => 'Huỷ';
 
   @override

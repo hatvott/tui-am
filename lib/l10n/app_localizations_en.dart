@@ -412,6 +412,15 @@ class AppL10nEn extends AppL10n {
   String get amountLabel => 'Amount';
 
   @override
+  String get discardTitle => 'Discard this entry?';
+
+  @override
+  String get discardYes => 'Discard';
+
+  @override
+  String get discardKeep => 'Keep editing';
+
+  @override
   String get cancel => 'Cancel';
 
   @override

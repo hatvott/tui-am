@@ -119,7 +119,7 @@ class HomeScreen extends ConsumerWidget {
             actions: [
               HeaderIcon(icon: Icons.search, tooltip: l.search, onPressed: onSearch),
               HeaderIcon(
-                icon: Icons.tune,
+                icon: Icons.settings_outlined,
                 tooltip: l.settings,
                 onPressed: () => Navigator.of(
                   context,

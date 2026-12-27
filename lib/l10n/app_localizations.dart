@@ -853,6 +853,24 @@ abstract class AppL10n {
   /// **'Số tiền'**
   String get amountLabel;
 
+  /// No description provided for @discardTitle.
+  ///
+  /// In vi, this message translates to:
+  /// **'Bỏ khoản đang nhập?'**
+  String get discardTitle;
+
+  /// No description provided for @discardYes.
+  ///
+  /// In vi, this message translates to:
+  /// **'Bỏ'**
+  String get discardYes;
+
+  /// No description provided for @discardKeep.
+  ///
+  /// In vi, this message translates to:
+  /// **'Nhập tiếp'**
+  String get discardKeep;
+
   /// No description provided for @cancel.
   ///
   /// In vi, this message translates to:
