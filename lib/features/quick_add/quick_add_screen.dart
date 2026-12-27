@@ -361,27 +361,30 @@ class _QuickAddScreenState extends ConsumerState<QuickAddScreen> {
             ? l.yesterday
             : '${_date.day}/${_date.month}${_date.year == today.year ? '' : '/${_date.year}'}';
 
-    return Scaffold(
+    return PopScope(
+      // Đang gõ dở số tiền: hỏi trước khi bỏ, cả nút X lẫn cử chỉ back (rà soát UX T3).
+      canPop: _isEdit || _digits.isEmpty,
+      onPopInvokedWithResult: (didPop, _) async {
+        if (didPop) return;
+        final nav = Navigator.of(context);
+        final ok = await showDialog<bool>(
+          context: context,
+          builder: (ctx) => AlertDialog(
+            title: Text(l.discardTitle),
+            actions: [
+              TextButton(onPressed: () => Navigator.pop(ctx, false), child: Text(l.discardKeep)),
+              TextButton(onPressed: () => Navigator.pop(ctx, true), child: Text(l.discardYes)),
+            ],
+          ),
+        );
+        if (ok == true) nav.pop();
+      },
+      child: Scaffold(
       appBar: AppBar(
         leading: IconButton(
           tooltip: l.close,
           icon: const Icon(Icons.close),
-          onPressed: () async {
-            final nav = Navigator.of(context);
-            if (_isEdit || _digits.isEmpty) return nav.pop();
-            // Đang gõ dở số tiền: hỏi trước khi bỏ (rà soát UX T3).
-            final ok = await showDialog<bool>(
-              context: context,
-              builder: (ctx) => AlertDialog(
-                title: Text(l.discardTitle),
-                actions: [
-                  TextButton(onPressed: () => Navigator.pop(ctx, false), child: Text(l.discardKeep)),
-                  TextButton(onPressed: () => Navigator.pop(ctx, true), child: Text(l.discardYes)),
-                ],
-              ),
-            );
-            if (ok == true) nav.pop();
-          },
+          onPressed: () => Navigator.of(context).maybePop(),
         ),
         centerTitle: true,
         title: Text(_isEdit ? l.editTransaction : l.addTransaction),
@@ -467,7 +470,7 @@ class _QuickAddScreenState extends ConsumerState<QuickAddScreen> {
                     shrinkWrap: true,
                     physics: const NeverScrollableScrollPhysics(),
                     crossAxisCount: 4,
-                    childAspectRatio: MediaQuery.textScalerOf(context).scale(16) > 20 ? 0.8 : 1.15,
+                    childAspectRatio: MediaQuery.textScalerOf(context).scale(16) > 20 ? 0.8 : 1.0,
                     children: [
                       for (final cat in grid)
                         _CatCell(
@@ -563,6 +566,7 @@ class _QuickAddScreenState extends ConsumerState<QuickAddScreen> {
             ),
           ],
         ),
+      ),
       ),
     );
   }
