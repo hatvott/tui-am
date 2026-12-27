@@ -282,7 +282,7 @@ class _QuickAddScreenState extends ConsumerState<QuickAddScreen> {
                 child: GridView.count(
                   shrinkWrap: true,
                   crossAxisCount: 4,
-                  childAspectRatio: 0.95,
+                  childAspectRatio: MediaQuery.textScalerOf(ctx).scale(13) > 15 ? 0.7 : 0.95,
                   children: [
                     for (final cat in cats)
                       _CatCell(
@@ -591,7 +591,7 @@ class _CatCell extends StatelessWidget {
                 ),
                 const SizedBox(height: 4),
                 Text(label,
-                    maxLines: 1,
+                    maxLines: 2,
                     overflow: TextOverflow.ellipsis,
                     textAlign: TextAlign.center,
                     style: const TextStyle(fontSize: 13, fontWeight: FontWeight.w600)),

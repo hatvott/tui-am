@@ -91,7 +91,7 @@ class _HomeShellState extends ConsumerState<HomeShell> with WidgetsBindingObserv
         child: SafeArea(
           top: false,
           child: SizedBox(
-            height: 76,
+            height: MediaQuery.textScalerOf(context).scale(12) > 14 ? 76 + MediaQuery.textScalerOf(context).scale(12) : 76,
             child: Row(
               children: [
                 item(0, Icons.home_outlined, Icons.home, l.tabHome),
@@ -168,7 +168,8 @@ class _NavItem extends StatelessWidget {
             ),
             const SizedBox(height: 2),
             Text(label,
-                maxLines: 1,
+                maxLines: 2,
+                textAlign: TextAlign.center,
                 overflow: TextOverflow.ellipsis,
                 style: TextStyle(fontSize: 12, fontWeight: FontWeight.w700, color: ink)),
           ],
