@@ -430,7 +430,7 @@ class _QuickAddScreenState extends ConsumerState<QuickAddScreen> {
                     Text(l.templates, style: Theme.of(context).textTheme.bodySmall),
                     const SizedBox(height: 4),
                     SizedBox(
-                      height: 48,
+                      height: MediaQuery.textScalerOf(context).scale(48),
                       child: ListView.separated(
                         scrollDirection: Axis.horizontal,
                         itemCount: templates.length,

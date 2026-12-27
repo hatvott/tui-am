@@ -20,15 +20,16 @@ class ScreenHeader extends StatelessWidget {
         child: Row(
           children: [
             Flexible(
+              flex: 3,
               child: Text(
                 title,
-                maxLines: 1,
+                maxLines: 2,
                 overflow: TextOverflow.ellipsis,
                 style: Theme.of(context).textTheme.headlineMedium,
               ),
             ),
             const Spacer(),
-            ?subtitle,
+            if (subtitle != null) Flexible(flex: 2, child: subtitle!),
             ...actions,
           ],
         ),

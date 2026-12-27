@@ -40,7 +40,7 @@ class TuiAmApp extends ConsumerWidget {
         // Cỡ chữ app nhân với cỡ chữ hệ thống.
         final system = mq.textScaler.scale(100) / 100;
         return MediaQuery(
-          data: mq.copyWith(textScaler: TextScaler.linear(system * prefs.textScale)),
+          data: mq.copyWith(textScaler: TextScaler.linear((system * prefs.textScale).clamp(1.0, 2.0))),
           child: LockGate(child: child!),
         );
       },

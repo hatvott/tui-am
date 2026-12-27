@@ -157,7 +157,7 @@ class _TransactionsScreenState extends ConsumerState<TransactionsScreen> {
               ),
             ),
           SizedBox(
-            height: 52,
+            height: MediaQuery.textScalerOf(context).scale(52),
             child: ListView(
               scrollDirection: Axis.horizontal,
               padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 4),
