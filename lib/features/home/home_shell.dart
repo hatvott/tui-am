@@ -91,7 +91,7 @@ class _HomeShellState extends ConsumerState<HomeShell> with WidgetsBindingObserv
         child: SafeArea(
           top: false,
           child: SizedBox(
-            height: MediaQuery.textScalerOf(context).scale(12) > 14 ? 76 + MediaQuery.textScalerOf(context).scale(12) : 76,
+            height: MediaQuery.textScalerOf(context).scale(12) > 14 ? 84 + MediaQuery.textScalerOf(context).scale(12) : 76,
             child: Row(
               children: [
                 item(0, Icons.home_outlined, Icons.home, l.tabHome),
