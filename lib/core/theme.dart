@@ -181,7 +181,7 @@ ThemeData buildTheme(Brightness b) {
         color: dark ? const Color(0xFF4A2C17) : const Color(0xFFFFF6E6),
         fontSize: 16,
       ),
-      actionTextColor: _acc,
+      actionTextColor: dark ? const Color(0xFF4A2C17) : _acc,
       behavior: SnackBarBehavior.floating,
       shape: const StadiumBorder(),
     ),

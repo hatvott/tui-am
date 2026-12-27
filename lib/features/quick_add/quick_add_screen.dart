@@ -318,6 +318,7 @@ class _QuickAddScreenState extends ConsumerState<QuickAddScreen> {
     final c = context.colors;
     final amount = digitsToAmount(_digits);
     final kindColor = _kind == kindIncome ? c.thu : c.chi;
+    final onKind = Theme.of(context).brightness == Brightness.dark ? const Color(0xFF2B1E17) : Colors.white;
     final allCats = ref.watch(categoriesProvider).value ?? const <Category>[];
     final cats = allCats.where((x) => x.kind == _kind && (!x.hidden || x.id == _categoryId)).toList();
     final catById = {for (final x in allCats) x.id: x};
@@ -399,7 +400,7 @@ class _QuickAddScreenState extends ConsumerState<QuickAddScreen> {
                     style: SegmentedButton.styleFrom(
                       minimumSize: const Size(0, 52),
                       selectedBackgroundColor: kindColor,
-                      selectedForegroundColor: Colors.white,
+                      selectedForegroundColor: onKind,
                       textStyle: const TextStyle(fontSize: 18, fontWeight: FontWeight.w700),
                       side: BorderSide(color: c.edge, width: 1.5),
                     ),
@@ -533,7 +534,7 @@ class _QuickAddScreenState extends ConsumerState<QuickAddScreen> {
                     ? FilledButton(
                         style: FilledButton.styleFrom(
                           backgroundColor: kindColor,
-                          foregroundColor: Colors.white,
+                          foregroundColor: onKind,
                           side: BorderSide.none,
                         ),
                         onPressed: _saving ? null : _save,
