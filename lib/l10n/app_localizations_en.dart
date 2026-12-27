@@ -105,7 +105,7 @@ class AppL10nEn extends AppL10n {
   String get lockSubtitle => 'Your data stays on this device.';
 
   @override
-  String get lockUseBiometric => 'Use Face ID or fingerprint';
+  String get lockUseBiometric => 'Use fingerprint or face unlock';
 
   @override
   String get lockBiometricReason => 'Open Túi Ấm';
@@ -125,7 +125,7 @@ class AppL10nEn extends AppL10n {
 
   @override
   String get setupSubtitle =>
-      'Used when Face ID or fingerprint is unavailable. Remember it.';
+      'Used when fingerprint or face unlock is unavailable. Remember it.';
 
   @override
   String get setupConfirmTitle => 'Enter the code again';

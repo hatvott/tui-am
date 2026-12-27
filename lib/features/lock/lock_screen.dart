@@ -34,7 +34,9 @@ class _LockScreenState extends ConsumerState<LockScreen> {
   void _onShown() {
     if (!mounted) return;
     final l = AppL10n.of(context);
-    ref.read(lockControllerProvider.notifier).onLockShown(l.lockBiometricReason);
+    ref
+        .read(lockControllerProvider.notifier)
+        .onLockShown(l.lockBiometricReason);
   }
 
   Future<void> _press(String d) async {
@@ -82,7 +84,9 @@ class _LockScreenState extends ConsumerState<LockScreen> {
     final setup = st.phase == LockPhase.setup;
     final confirming = setup && ctrl.isConfirmingSetup;
 
-    final title = !setup ? l.lockTitle : (confirming ? l.setupConfirmTitle : l.setupTitle);
+    final title = !setup
+        ? l.lockTitle
+        : (confirming ? l.setupConfirmTitle : l.setupTitle);
     final sub = !setup ? l.lockSubtitle : l.setupSubtitle;
 
     String? error;
@@ -105,40 +109,59 @@ class _LockScreenState extends ConsumerState<LockScreen> {
                 children: [
                   Icon(Icons.lock_outline, size: 40, color: c.mute),
                   const SizedBox(height: 16),
-                  Text(title,
-                      textAlign: TextAlign.center,
-                      style: Theme.of(context).textTheme.headlineMedium),
-                  const SizedBox(height: 8),
-                  Text(sub, textAlign: TextAlign.center, style: Theme.of(context).textTheme.bodySmall),
-                  const SizedBox(height: 24),
-                  Row(
-                    mainAxisAlignment: MainAxisAlignment.center,
-                    children: [
-                      for (var i = 0; i < 4; i++)
-                        Container(
-                          margin: const EdgeInsets.symmetric(horizontal: 10),
-                          width: 20,
-                          height: 20,
-                          decoration: BoxDecoration(
-                            shape: BoxShape.circle,
-                            color: i < _pin.length ? Theme.of(context).colorScheme.onSurface : null,
-                            border: Border.all(color: c.edge, width: 2),
-                          ),
-                        ),
-                    ],
+                  Text(
+                    title,
+                    textAlign: TextAlign.center,
+                    style: Theme.of(context).textTheme.headlineMedium,
                   ),
-                  SizedBox(
-                    height: 48,
+                  const SizedBox(height: 8),
+                  Text(
+                    sub,
+                    textAlign: TextAlign.center,
+                    style: Theme.of(context).textTheme.bodySmall,
+                  ),
+                  const SizedBox(height: 24),
+                  Semantics(
+                    label: '${_pin.length}/4',
+                    excludeSemantics: true,
+                    child: Row(
+                      mainAxisAlignment: MainAxisAlignment.center,
+                      children: [
+                        for (var i = 0; i < 4; i++)
+                          Container(
+                            margin: const EdgeInsets.symmetric(horizontal: 10),
+                            width: 20,
+                            height: 20,
+                            decoration: BoxDecoration(
+                              shape: BoxShape.circle,
+                              color: i < _pin.length
+                                  ? Theme.of(context).colorScheme.onSurface
+                                  : null,
+                              border: Border.all(color: c.edge, width: 2),
+                            ),
+                          ),
+                      ],
+                    ),
+                  ),
+                  ConstrainedBox(
+                    constraints: const BoxConstraints(minHeight: 48),
                     child: Center(
                       child: error == null
                           ? null
-                          : Text(error, textAlign: TextAlign.center, semanticsLabel: error),
+                          : Text(
+                              error,
+                              textAlign: TextAlign.center,
+                              semanticsLabel: error,
+                            ),
                     ),
                   ),
                   _Keypad(
                     onDigit: _press,
                     onBackspace: () => setState(
-                        () => _pin = _pin.isEmpty ? _pin : _pin.substring(0, _pin.length - 1)),
+                      () => _pin = _pin.isEmpty
+                          ? _pin
+                          : _pin.substring(0, _pin.length - 1),
+                    ),
                     onBiometric: !setup && st.biometricAvailable
                         ? () => ctrl.tryBiometric(l.lockBiometricReason)
                         : null,
@@ -178,18 +201,30 @@ class _Keypad extends StatelessWidget {
         for (final row in const [
           ['1', '2', '3'],
           ['4', '5', '6'],
-          ['7', '8', '9']
+          ['7', '8', '9'],
         ])
           Row(children: [for (final d in row) Expanded(child: key(d))]),
-        Row(children: [
-          Expanded(
-            child: onBiometric == null
-                ? const SizedBox(height: 64)
-                : _Key(icon: Icons.fingerprint, semantic: biometricLabel, onTap: onBiometric!),
-          ),
-          Expanded(child: key('0')),
-          Expanded(child: _Key(icon: Icons.backspace_outlined, semantic: backspaceLabel, onTap: onBackspace)),
-        ]),
+        Row(
+          children: [
+            Expanded(
+              child: onBiometric == null
+                  ? const SizedBox(height: 64)
+                  : _Key(
+                      icon: Icons.fingerprint,
+                      semantic: biometricLabel,
+                      onTap: onBiometric!,
+                    ),
+            ),
+            Expanded(child: key('0')),
+            Expanded(
+              child: _Key(
+                icon: Icons.backspace_outlined,
+                semantic: backspaceLabel,
+                onTap: onBackspace,
+              ),
+            ),
+          ],
+        ),
       ],
     );
   }
@@ -212,7 +247,9 @@ class _Key extends StatelessWidget {
         excludeSemantics: true,
         child: Material(
           color: Theme.of(context).colorScheme.surfaceContainerHighest,
-          shape: const RoundedRectangleBorder(borderRadius: BorderRadius.all(Radius.circular(18))),
+          shape: const RoundedRectangleBorder(
+            borderRadius: BorderRadius.all(Radius.circular(18)),
+          ),
           child: InkWell(
             borderRadius: BorderRadius.circular(18),
             onTap: onTap,
@@ -220,7 +257,13 @@ class _Key extends StatelessWidget {
               height: 64,
               child: Center(
                 child: label != null
-                    ? Text(label!, style: const TextStyle(fontSize: 28, fontWeight: FontWeight.w700))
+                    ? Text(
+                        label!,
+                        style: const TextStyle(
+                          fontSize: 28,
+                          fontWeight: FontWeight.w700,
+                        ),
+                      )
                     : Icon(icon, size: 28),
               ),
             ),

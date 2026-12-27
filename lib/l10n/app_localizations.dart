@@ -292,7 +292,7 @@ abstract class AppL10n {
   /// No description provided for @lockUseBiometric.
   ///
   /// In vi, this message translates to:
-  /// **'Dùng Face ID hoặc vân tay'**
+  /// **'Dùng vân tay hoặc khuôn mặt'**
   String get lockUseBiometric;
 
   /// No description provided for @lockBiometricReason.
@@ -322,7 +322,7 @@ abstract class AppL10n {
   /// No description provided for @setupSubtitle.
   ///
   /// In vi, this message translates to:
-  /// **'Mã dùng khi không mở được bằng Face ID hoặc vân tay. Nhớ kỹ mã này.'**
+  /// **'Mã dùng khi không mở được bằng vân tay hoặc khuôn mặt. Nhớ kỹ mã này.'**
   String get setupSubtitle;
 
   /// No description provided for @setupConfirmTitle.

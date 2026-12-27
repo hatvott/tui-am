@@ -105,7 +105,7 @@ class AppL10nVi extends AppL10n {
   String get lockSubtitle => 'Dữ liệu chỉ nằm trên máy này.';
 
   @override
-  String get lockUseBiometric => 'Dùng Face ID hoặc vân tay';
+  String get lockUseBiometric => 'Dùng vân tay hoặc khuôn mặt';
 
   @override
   String get lockBiometricReason => 'Mở Túi Ấm';
@@ -125,7 +125,7 @@ class AppL10nVi extends AppL10n {
 
   @override
   String get setupSubtitle =>
-      'Mã dùng khi không mở được bằng Face ID hoặc vân tay. Nhớ kỹ mã này.';
+      'Mã dùng khi không mở được bằng vân tay hoặc khuôn mặt. Nhớ kỹ mã này.';
 
   @override
   String get setupConfirmTitle => 'Nhập lại mã';

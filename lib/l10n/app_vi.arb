@@ -32,7 +32,7 @@
   "nextMonth": "Tháng sau",
   "lockTitle": "Nhập mã để mở Túi Ấm",
   "lockSubtitle": "Dữ liệu chỉ nằm trên máy này.",
-  "lockUseBiometric": "Dùng Face ID hoặc vân tay",
+  "lockUseBiometric": "Dùng vân tay hoặc khuôn mặt",
   "lockBiometricReason": "Mở Túi Ấm",
   "lockWrong": "Sai mã. Còn {left} lần thử.",
   "@lockWrong": {
@@ -51,7 +51,7 @@
     }
   },
   "setupTitle": "Đặt mã 4 số",
-  "setupSubtitle": "Mã dùng khi không mở được bằng Face ID hoặc vân tay. Nhớ kỹ mã này.",
+  "setupSubtitle": "Mã dùng khi không mở được bằng vân tay hoặc khuôn mặt. Nhớ kỹ mã này.",
   "setupConfirmTitle": "Nhập lại mã",
   "setupMismatch": "Hai mã không khớp. Đặt lại nhé.",
   "settings": "Cài đặt",
